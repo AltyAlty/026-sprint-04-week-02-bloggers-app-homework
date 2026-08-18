@@ -82,7 +82,6 @@
 25. Установка nodemailer: pnpm add nodemailer
 26. Установка типов для nodemailer: pnpm add -D @types/nodemailer
 27. Установка @nestjs-modules/mailer: pnpm add @nestjs-modules/mailer
-Далее пока не установлены:
 28. Установка cookie-parser: pnpm add cookie-parser
 29. Установка типов для cookie-parser: pnpm add -D @types/cookie-parser
 
