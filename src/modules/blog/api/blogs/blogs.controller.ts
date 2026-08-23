@@ -30,9 +30,9 @@ export class BlogsController {
   @Post(SETTINGS.CREATE_BLOG_PATH)
   @HttpCode(HttpStatus.CREATED)
   public async createBlog(@Body() body: CreateBlogInputDTO): Promise<BlogOutputDTO> {
-    /*Просим сервис "blogsService" создать блог.*/
+    /*Просим сервис "BlogsService" создать блог.*/
     const blogId: string = await this.blogsService.create(body);
-    /*Просим сервис "blogsService" найти созданный блог по ID.*/
+    /*Просим сервис "BlogsService" найти созданный блог по ID.*/
     return await this.blogsService.findById(blogId);
   }
 
@@ -44,9 +44,9 @@ export class BlogsController {
     @Param('blogId') id: string,
     @Body() body: CreatePostForBlogInputDTO
   ): Promise<PostOutputDTO> {
-    /*Просим сервис "postsService" создать пост в блоге.*/
+    /*Просим сервис "PostsService" создать пост в блоге.*/
     const postId: string = await this.postsService.createForBlog(body, id);
-    /*Просим сервис "postsService" найти созданный пост по ID.*/
+    /*Просим сервис "PostsService" найти созданный пост по ID.*/
     return await this.postsService.findById(postId);
   }
 
@@ -55,7 +55,7 @@ export class BlogsController {
   @Get(SETTINGS.GET_BLOG_BY_ID_PATH)
   @HttpCode(HttpStatus.OK)
   public async getBlogById(@Param('id') id: string): Promise<BlogOutputDTO> {
-    /*Просим query-сервис "blogsQueryService" найти блог по ID.*/
+    /*Просим query-сервис "BlogsQueryService" найти блог по ID.*/
     return await this.blogsQueryService.findById(id);
   }
 
@@ -64,7 +64,7 @@ export class BlogsController {
   public async getBlogList(
     @Query() query: GetBlogListQueryInputDTO
   ): Promise<PaginationMetaDataOutputDTO<BlogListOutputDTO>> {
-    /*Просим query-сервис "blogsQueryService" найти блоги.*/
+    /*Просим query-сервис "BlogsQueryService" найти блоги.*/
     return await this.blogsQueryService.findAll(query);
   }
 
@@ -75,7 +75,7 @@ export class BlogsController {
     @Param('blogId') id: string,
     @Query() query: GetPostListByBlogIdQueryInputDTO
   ): Promise<PaginationMetaDataOutputDTO<PostListOutputDTO>> {
-    /*Просим query-сервис "postsQueryService" найти посты по ID блога.*/
+    /*Просим query-сервис "PostsQueryService" найти посты по ID блога.*/
     return await this.postsQueryService.findAll(query, id);
   }
 
@@ -84,8 +84,8 @@ export class BlogsController {
   @Put(SETTINGS.UPDATE_BLOG_BY_ID_PATH)
   @HttpCode(HttpStatus.NO_CONTENT)
   public async updateBlogById(@Param('id') id: string, @Body() body: UpdateBlogInputDTO): Promise<void> {
-    /*Просим сервис "blogsService" изменить блог по ID.*/
-    await this.blogsService.update(id, body);
+    /*Просим сервис "BlogsService" изменить блог по ID.*/
+    await this.blogsService.updateById(id, body);
   }
 
   /*007. DELETE-запрос по удалению блога по ID, используя URI-параметры.*/
@@ -93,7 +93,7 @@ export class BlogsController {
   @Delete(SETTINGS.DELETE_BLOG_BY_ID_PATH)
   @HttpCode(HttpStatus.NO_CONTENT)
   public async deleteBlogById(@Param('id') id: string): Promise<void> {
-    /*Просим сервис "blogsService" удалить блог по ID.*/
-    await this.blogsService.delete(id);
+    /*Просим сервис "BlogsService" удалить блог по ID.*/
+    await this.blogsService.deleteById(id);
   }
 }

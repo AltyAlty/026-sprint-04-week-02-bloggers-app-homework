@@ -26,7 +26,7 @@ export class CommentsQueryRepository {
   }
 
   /*Метод для поиска данных о лайке комментария по ID комментария и ID пользователя в БД.*/
-  public async findCommentLikeDataByPostIdAndUserId(
+  public async findCommentLikeDataByCommentIdAndUserId(
     commentId: string,
     userId: string
   ): Promise<CommentLikeDataDocumentType | null> {

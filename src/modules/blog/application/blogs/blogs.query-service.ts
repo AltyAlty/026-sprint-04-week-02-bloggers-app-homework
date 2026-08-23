@@ -14,7 +14,7 @@ export class BlogsQueryService {
 
   /*Метод для поиска блога по ID.*/
   public async findById(id: string): Promise<BlogOutputDTO> {
-    /*Просим query-репозиторий "blogsQueryRepository" найти блог по ID в БД.*/
+    /*Просим query-репозиторий "BlogsQueryRepository" найти блог по ID в БД.*/
     const blog: BlogDocumentType | null = await this.blogsQueryRepository.findById(id);
     /*Если блог не был найден, то выбрасываем исключение с информацией об этом.*/
     if (!blog) throw new NotFoundException('Blog not found');
@@ -24,7 +24,7 @@ export class BlogsQueryService {
 
   /*Метод для поиска блогов.*/
   public async findAll(dto: GetBlogListQueryInputDTO): Promise<PaginationMetaDataOutputDTO<BlogListOutputDTO>> {
-    /*Просим query-репозиторий "blogsQueryRepository" найти блоги в БД.*/
+    /*Просим query-репозиторий "BlogsQueryRepository" найти блоги в БД.*/
     const { items, totalCount }: { items: BlogListDocumentType; totalCount: number } =
       await this.blogsQueryRepository.findAll(dto);
 

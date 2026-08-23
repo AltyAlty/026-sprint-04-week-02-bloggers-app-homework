@@ -65,7 +65,7 @@ export class PostOutputDTO {
 
     /*Если был передан ID пользователя, то получаем статусы лайков пользователя каждого поста.*/
     if (userId) {
-      /*Просим query-репозиторий "postsQueryRepository" найти данные о лайках постов по ID постов и ID пользователя в
+      /*Просим query-репозиторий "PostsQueryRepository" найти данные о лайках постов по ID постов и ID пользователя в
       БД.*/
       const postLikesData: PostLikeDataListDocumentType =
         await postsQueryRepository.findAllPostLikesDataByPostIdsAndUserId(postIds, userId);
@@ -82,7 +82,7 @@ export class PostOutputDTO {
     /*Создаем Map формата "postId: PostLikeDataListDocumentType", чтобы избежать многочисленных запросов в БД для
     получения данных о трех последних лайках каждого поста.*/
     const newestLikesMap: Map<string, PostLikeDataListDocumentType> =
-      /*Просим query-репозиторий "postsQueryRepository" найти данные о трех последних лайках постов по ID постов в БД.*/
+      /*Просим query-репозиторий "PostsQueryRepository" найти данные о трех последних лайках постов по ID постов в БД.*/
       await postsQueryRepository.findLastThreeLikesForPostsByPostIds(postIds);
 
     /*Формируем массив подготовленных для отправки клиенту постов.*/

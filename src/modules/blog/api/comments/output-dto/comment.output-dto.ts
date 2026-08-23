@@ -52,7 +52,7 @@ export class CommentOutputDTO {
 
     /*Если был передан ID пользователя, то получаем статусы лайков пользователя каждого комментария.*/
     if (userId) {
-      /*Просим query-репозиторий "commentsQueryRepository" найти данные о лайках комментариев по ID комментариев и ID
+      /*Просим query-репозиторий "CommentsQueryRepository" найти данные о лайках комментариев по ID комментариев и ID
       пользователя в БД.*/
       const commentLikesData: CommentLikeDataListDocumentType =
         await commentsQueryRepository.findAllCommentLikesDataByCommentIdsAndUserId(commentIds, userId);

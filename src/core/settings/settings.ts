@@ -1,9 +1,18 @@
+import 'dotenv/config';
+
 export const SETTINGS = {
   PORT: Number(process.env.PORT || 5003),
 
   MONGO_URL: 'mongodb://localhost:27017/?maxPoolSize=50',
   DB_NAME: process.env.DB_NAME || '026-s-04-w-02-bloggers-app-hw',
   TEST_DB_NAME: process.env.DB_NAME || '026-s-04-w-02-bloggers-app-hw-test',
+
+  BASIC_AUTH_ADMIN_LOGIN: process.env.BASIC_AUTH_ADMIN_LOGIN,
+  BASIC_AUTH_ADMIN_PASSWORD: process.env.BASIC_AUTH_ADMIN_PASSWORD,
+  AT_SECRET: String(process.env.AT_SECRET),
+  AT_TIME: process.env.AT_TIME,
+  RT_SECRET: String(process.env.RT_SECRET),
+  RT_TIME: process.env.RT_TIME,
 
   GLOBAL_PREFIX: 'api',
 
@@ -32,6 +41,31 @@ export const SETTINGS = {
   GET_USER_LIST_PATH: '',
   DELETE_USER_BY_ID_PATH: ':id',
 
+  AUTH_PREFIX: 'auth',
+  REGISTER_USER_PATH: 'registration',
+  RESEND_CONFIRMATION_EMAIL_PATH: 'registration-email-resending',
+  CONFIRM_USER_BY_CODE_PATH: 'registration-confirmation',
+  SEND_PASSWORD_RECOVERY_CODE_PATH: 'password-recovery',
+  SET_NEW_PASSWORD_BY_PASSWORD_RECOVERY_CODE_PATH: 'new-password',
+  AUTH_USER_BY_LOGIN_OR_EMAIL_PATH: 'login',
+  GET_USER_DATA_BY_ACCESS_TOKEN_PATH: 'me',
+
   TESTING_PREFIX: 'testing',
   CLEAR_DB_PATH: 'all-data',
+
+  EMAIL: process.env.EMAIL,
+  EMAIL_PASS: process.env.EMAIL_PASS,
+  EMAIL_APP_PASS: process.env.EMAIL_APP_PASS,
+
+  COMPLETE_REGISTRATION_CODE_EXPIRATION_TIME: {
+    minutes: Number(process.env.COMPLETE_REGISTRATION_CODE_EXPIRATION_TIME),
+  },
+  COMPLETE_REGISTRATION_CODE_EXPIRATION_TIME_IN_DB_IN_SECONDS: Number(
+    process.env.COMPLETE_REGISTRATION_CODE_EXPIRATION_TIME_IN_DB_IN_SECONDS
+  ),
+
+  PASSWORD_RECOVERY_CODE_EXPIRATION_TIME: { minutes: Number(process.env.PASSWORD_RECOVERY_CODE_EXPIRATION_TIME) },
+  PASSWORD_RECOVERY_CODE_EXPIRATION_TIME_IN_DB_IN_SECONDS: Number(
+    process.env.PASSWORD_RECOVERY_CODE_EXPIRATION_TIME_IN_DB_IN_SECONDS
+  ),
 };

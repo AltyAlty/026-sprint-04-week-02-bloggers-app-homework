@@ -21,7 +21,7 @@ export class PostsQueryService {
 
   /*Метод для поиска поста по ID.*/
   public async findById(id: string, userId?: string): Promise<PostOutputDTO> {
-    /*Просим query-репозиторий "postsQueryRepository" найти пост по ID в БД.*/
+    /*Просим query-репозиторий "PostsQueryRepository" найти пост по ID в БД.*/
     const post: PostDocumentType | null = await this.postsQueryRepository.findById(id);
     /*Если пост не был найден, то выбрасываем исключение с информацией об этом.*/
     if (!post) throw new NotFoundException('Post not found');
@@ -30,7 +30,7 @@ export class PostsQueryService {
 
     /*Если в запросе был указан AT.*/
     if (userId) {
-      /*Просим query-репозиторий "postsQueryRepository" найти данные о лайке поста в БД.*/
+      /*Просим query-репозиторий "PostsQueryRepository" найти данные о лайке поста в БД.*/
       const postLikeData: PostLikeDataDocumentType | null =
         await this.postsQueryRepository.findPostLikeDataByPostIdAndUserId(id, userId);
 
@@ -38,7 +38,7 @@ export class PostsQueryService {
       if (postLikeData) likeStatus = postLikeData.likeStatus as unknown as PostLikeStatusOutputDTO;
     }
 
-    /*Просим query-репозиторий "postsQueryRepository" найти данные о трех последних лайках поста по ID поста в БД.*/
+    /*Просим query-репозиторий "PostsQueryRepository" найти данные о трех последних лайках поста по ID поста в БД.*/
     const newestLikes: NewestPostLikeListOutputDTO = await this.postsQueryRepository.findLastThreePostLikes(id);
     /*Преобразовываем пост из БД в подготовленный для отправки клиенту пост и возвращаем его.*/
     return PostOutputDTO.mapFromPostDocumentTypeToPostOutputDTO(post, likeStatus, newestLikes);
@@ -50,10 +50,10 @@ export class PostsQueryService {
     blogId?: string,
     userId?: string
   ): Promise<PaginationMetaDataOutputDTO<PostListOutputDTO>> {
-    /*Если был указан ID блога, то просим query-сервис "blogsQueryService" найти блог по ID.*/
+    /*Если был указан ID блога, то просим query-сервис "BlogsQueryService" найти блог по ID.*/
     if (blogId) await this.blogsQueryService.findById(blogId);
 
-    /*Просим query-репозиторий "postsQueryRepository" найти посты в БД.*/
+    /*Просим query-репозиторий "PostsQueryRepository" найти посты в БД.*/
     const { items, totalCount }: { items: PostListDocumentType; totalCount: number } =
       await this.postsQueryRepository.findAll(dto, blogId);
 

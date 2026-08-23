@@ -20,7 +20,7 @@ export class CommentsQueryService {
 
   /*Метод для поиска комментария по ID.*/
   public async findById(id: string, userId?: string): Promise<CommentOutputDTO> {
-    /*Просим query-репозиторий "commentsQueryRepository" найти комментарий по ID в БД.*/
+    /*Просим query-репозиторий "CommentsQueryRepository" найти комментарий по ID в БД.*/
     const comment: CommentDocumentType | null = await this.commentsQueryRepository.findById(id);
     /*Если комментарий не был найден, то выбрасываем исключение с информацией об этом.*/
     if (!comment) throw new NotFoundException('Comment not found');
@@ -29,9 +29,9 @@ export class CommentsQueryService {
 
     /*Если в запросе был указан AT.*/
     if (userId) {
-      /*Просим query-репозиторий "commentsQueryRepository" найти данные о лайке комментария в БД.*/
+      /*Просим query-репозиторий "CommentsQueryRepository" найти данные о лайке комментария в БД.*/
       const commentLikeData: CommentLikeDataDocumentType | null =
-        await this.commentsQueryRepository.findCommentLikeDataByPostIdAndUserId(id, userId);
+        await this.commentsQueryRepository.findCommentLikeDataByCommentIdAndUserId(id, userId);
 
       /*Если данные о лайке комментария были найдены, то получаем статус лайка.*/
       if (commentLikeData) likeStatus = commentLikeData.likeStatus as unknown as CommentLikeStatusOutputDTO;
@@ -47,10 +47,10 @@ export class CommentsQueryService {
     dto: GetCommentListByPostIdQueryInputDTO,
     userId?: string
   ): Promise<PaginationMetaDataOutputDTO<CommentListOutputDTO>> {
-    /*Просим query-сервис "postsQueryService" найти пост по ID.*/
+    /*Просим query-сервис "PostsQueryService" найти пост по ID.*/
     await this.postsQueryService.findById(postId);
 
-    /*Просим query-репозиторий "commentsQueryRepository" найти комментарии по ID поста в БД.*/
+    /*Просим query-репозиторий "CommentsQueryRepository" найти комментарии по ID поста в БД.*/
     const { items, totalCount }: { items: CommentListDocumentType; totalCount: number } =
       await this.commentsQueryRepository.findAllByPostId(postId, dto);
 

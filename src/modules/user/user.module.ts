@@ -1,19 +1,47 @@
 import { Module } from '@nestjs/common';
+import { JwtService } from '@nestjs/jwt';
 import { MongooseModule } from '@nestjs/mongoose';
+import { AuthController } from './api/auth/auth.controller';
 import { UsersController } from './api/users/users.controller';
-import { Argon2Service } from '../../core/security/argon2.service';
-import { BcryptService } from '../../core/security/bcrypt.service';
+import { AuthService } from './application/auth/auth.service';
 import { UsersService } from './application/users/users.service';
+import { AuthQueryService } from './application/auth/auth.query-service';
 import { UsersQueryService } from './application/users/users.query-service';
+import { AuthRepository } from './infrastructure/auth/auth.repository';
 import { UsersRepository } from './infrastructure/users/users.repository';
 import { UsersQueryRepository } from './infrastructure/users/users.query-repository';
 import { CoreModule } from '../../core/core.module';
+import { JwtAuthStrategy } from '../../core/guards/jwt/jwt-auth.strategy';
+import { LocalAuthStrategy } from '../../core/guards/local/local-auth.strategy';
+import { EmailConfirmation, EmailConfirmationSchema } from './domain/auth/email-confirmation.entity';
+import {
+  PasswordRecoveryCodeData,
+  PasswordRecoveryCodeDataSchema,
+} from './domain/auth/password-recovery-code-data.entity';
 import { User, UserSchema } from './domain/users/user.entity';
 
 /*Модуль для пользователей.*/
 @Module({
-  imports: [MongooseModule.forFeature([{ name: User.name, schema: UserSchema }]), CoreModule],
-  controllers: [UsersController],
-  providers: [Argon2Service, BcryptService, UsersService, UsersQueryService, UsersRepository, UsersQueryRepository],
+  imports: [
+    MongooseModule.forFeature([
+      { name: User.name, schema: UserSchema },
+      { name: EmailConfirmation.name, schema: EmailConfirmationSchema },
+      { name: PasswordRecoveryCodeData.name, schema: PasswordRecoveryCodeDataSchema },
+    ]),
+    CoreModule,
+  ],
+  controllers: [UsersController, AuthController],
+  providers: [
+    JwtService,
+    LocalAuthStrategy,
+    JwtAuthStrategy,
+    UsersService,
+    AuthService,
+    UsersQueryService,
+    AuthQueryService,
+    UsersRepository,
+    UsersQueryRepository,
+    AuthRepository,
+  ],
 })
 export class UserModule {}

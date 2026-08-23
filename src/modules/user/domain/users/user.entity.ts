@@ -2,6 +2,7 @@ import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { normalizeEmail } from '../../../../core/utils/email/normalize-email.util';
 import { UserDocumentType } from './document-types/user.document-type';
 import { CreateUserDomainDTO } from './domain-dto/create-user.domain-dto';
+import { UpdateUserPasswordHashDomainDTO } from './domain-dto/update-user-password-hash.domain-dto';
 
 /*Класс для сущности пользователя.*/
 @Schema({ timestamps: true })
@@ -33,13 +34,24 @@ export class User {
   }
 
   /*Метод для создания пользователя.*/
-  public static createInstance(dto: CreateUserDomainDTO): UserDocumentType {
+  public static createInstance(dto: CreateUserDomainDTO, isConfirmed?: boolean): UserDocumentType {
     const user = new this();
     user.login = dto.login;
     user.originalEmail = dto.email;
     user.email = normalizeEmail(dto.email);
     user.passwordHash = dto.passwordHash;
+    if (isConfirmed) user.isConfirmed = isConfirmed;
     return user as UserDocumentType;
+  }
+
+  /*Метод для подтверждения регистрации пользователя.*/
+  public confirmUser(): void {
+    this.isConfirmed = true;
+  }
+
+  /*Метод для изменения хеша для пароля пользователя.*/
+  public updateUserPasswordHash(dto: UpdateUserPasswordHashDomainDTO): void {
+    this.passwordHash = dto.passwordHash;
   }
 
   /*Метод для soft удаления пользователя.*/

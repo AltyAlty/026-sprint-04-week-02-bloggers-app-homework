@@ -14,7 +14,7 @@ export class CommentsController {
   @Get(SETTINGS.GET_COMMENT_BY_ID_PATH)
   @HttpCode(HttpStatus.OK)
   public async getPostById(@Param('id') id: string): Promise<CommentOutputDTO> {
-    /*Просим query-сервис "commentsQueryService" найти комментарий по ID.*/
+    /*Просим query-сервис "CommentsQueryService" найти комментарий по ID.*/
     return await this.commentsQueryService.findById(id);
   }
 }

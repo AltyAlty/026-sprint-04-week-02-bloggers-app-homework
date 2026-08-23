@@ -1,0 +1,4 @@
+/*DTO для данных о пользователе, который прошел авторизацию по JWT.*/
+export class UserJwtAuthContextDTO {
+  id: string;
+}

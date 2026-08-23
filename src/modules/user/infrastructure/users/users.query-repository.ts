@@ -12,6 +12,12 @@ import { User } from '../../domain/users/user.entity';
 export class UsersQueryRepository {
   constructor(@InjectModel(User.name) private readonly UserModel: UserModelType) {}
 
+  /*Метод для поиска пользователя по ID в БД.*/
+  public async findById(id: string): Promise<UserDocumentType | null> {
+    /*Просим модель "UserModel" найти пользователя по ID в БД.*/
+    return await this.UserModel.findOne({ _id: id, deletedAt: null });
+  }
+
   /*Метод для поиска пользователей в БД.*/
   public async findAll(dto: GetUserListQueryInputDTO): Promise<{ items: UserListDocumentType; totalCount: number }> {
     /*Переменная "skip" обозначает сколько записей надо пропустить перед тем, как начать отдавать запрошенную страницу
@@ -34,7 +40,7 @@ export class UsersQueryRepository {
       this.UserModel.countDocuments(filter),
     ]);
 
-    /*Возвращаем данные по блогам.*/
+    /*Возвращаем данные по пользователям.*/
     return { items, totalCount };
   }
 }

@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, Post, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, Post, Query, UseGuards } from '@nestjs/common';
 import { ApiParam } from '@nestjs/swagger';
 import { UsersService } from '../../application/users/users.service';
 import { UsersQueryService } from '../../application/users/users.query-service';
@@ -7,10 +7,13 @@ import { GetUserListQueryInputDTO } from './input-dto/query/get-user-list-query.
 import { PaginationMetaDataOutputDTO } from '../../../../core/pagination/output-dto/pagination-meta-data.output-dto';
 import { UserOutputDTO } from './output-dto/user.output-dto';
 import { UserListOutputDTO } from './output-dto/user-list.output-dto';
+import { BasicAuthGuard } from '../../../../core/guards/basic-auth/basic-auth.guard';
 import { SETTINGS } from '../../../../core/settings/settings';
 
-/*Контроллер для постов.*/
+/*Контроллер для пользователей.*/
 @Controller(SETTINGS.USERS_PREFIX)
+/*Подключаем гард для basic авторизации ко всем методам контроллера.*/
+@UseGuards(BasicAuthGuard)
 export class UsersController {
   constructor(
     private readonly usersService: UsersService,
@@ -21,9 +24,9 @@ export class UsersController {
   @Post(SETTINGS.CREATE_USER_PATH)
   @HttpCode(HttpStatus.CREATED)
   public async createUser(@Body() body: CreateUserInputDTO): Promise<UserOutputDTO> {
-    /*Просим сервис "usersService" создать пользователя.*/
-    const userId: string = await this.usersService.create(body);
-    /*Просим сервис "usersService" найти созданного пользователя по ID.*/
+    /*Просим сервис "UsersService" создать пользователя.*/
+    const userId: string = await this.usersService.createConfirmedUser(body);
+    /*Просим сервис "UsersService" найти созданного пользователя по ID.*/
     return await this.usersService.findById(userId);
   }
 
@@ -32,7 +35,7 @@ export class UsersController {
   public async getUserList(
     @Query() query: GetUserListQueryInputDTO
   ): Promise<PaginationMetaDataOutputDTO<UserListOutputDTO>> {
-    /*Просим query-сервис "usersQueryService" найти блоги.*/
+    /*Просим query-сервис "UsersQueryService" найти пользователей.*/
     return await this.usersQueryService.findAll(query);
   }
 
@@ -41,7 +44,7 @@ export class UsersController {
   @Delete(SETTINGS.DELETE_USER_BY_ID_PATH)
   @HttpCode(HttpStatus.NO_CONTENT)
   public async deleteUserById(@Param('id') id: string): Promise<void> {
-    /*Просим сервис "usersService" удалить блог по ID.*/
+    /*Просим сервис "UsersService" удалить блог по ID.*/
     await this.usersService.delete(id);
   }
 }
