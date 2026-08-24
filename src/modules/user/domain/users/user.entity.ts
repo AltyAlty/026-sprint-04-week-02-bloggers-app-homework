@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { normalizeEmail } from '../../../../core/utils/email/normalize-email.util';
+import { USER_VALIDATION_CONSTRAINTS } from '../../../../core/validation/constraints/user.validation-constraints';
 import { UserDocumentType } from './document-types/user.document-type';
 import { CreateUserDomainDTO } from './domain-dto/create-user.domain-dto';
 import { UpdateUserPasswordHashDomainDTO } from './domain-dto/update-user-password-hash.domain-dto';
@@ -7,16 +8,42 @@ import { UpdateUserPasswordHashDomainDTO } from './domain-dto/update-user-passwo
 /*Класс для сущности пользователя.*/
 @Schema({ timestamps: true })
 export class User {
-  @Prop({ type: String, required: true, unique: true, trim: true, minlength: 1, maxlength: 100 })
+  @Prop({
+    type: String,
+    required: true,
+    unique: true,
+    trim: true,
+    minlength: USER_VALIDATION_CONSTRAINTS.LOGIN.MIN_LENGTH,
+    maxlength: USER_VALIDATION_CONSTRAINTS.LOGIN.MAX_LENGTH,
+  })
   login: string;
 
-  @Prop({ type: String, required: true, unique: true, trim: true, minlength: 1, maxlength: 1000 })
+  @Prop({
+    type: String,
+    required: true,
+    unique: true,
+    trim: true,
+    minlength: USER_VALIDATION_CONSTRAINTS.EMAIL.MIN_LENGTH,
+    maxlength: USER_VALIDATION_CONSTRAINTS.EMAIL.MAX_LENGTH,
+  })
   originalEmail: string;
 
-  @Prop({ type: String, required: true, unique: true, trim: true, minlength: 1, maxlength: 1000 })
+  @Prop({
+    type: String,
+    required: true,
+    unique: true,
+    trim: true,
+    minlength: USER_VALIDATION_CONSTRAINTS.EMAIL.MIN_LENGTH,
+    maxlength: USER_VALIDATION_CONSTRAINTS.EMAIL.MAX_LENGTH,
+  })
   email: string;
 
-  @Prop({ type: String, required: true, minlength: 1, maxlength: 100 })
+  @Prop({
+    type: String,
+    required: true,
+    minlength: USER_VALIDATION_CONSTRAINTS.PASSWORD_HASH.MIN_LENGTH,
+    maxlength: USER_VALIDATION_CONSTRAINTS.PASSWORD_HASH.MAX_LENGTH,
+  })
   passwordHash: string;
 
   @Prop({ type: Boolean, default: false })

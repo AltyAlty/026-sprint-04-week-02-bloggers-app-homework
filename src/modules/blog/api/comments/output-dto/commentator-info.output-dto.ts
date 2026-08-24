@@ -1,5 +1,5 @@
 /*Output DTO для данных о комментаторе.*/
-export type CommentatorInfoOutputDTO = {
+export class CommentatorInfoOutputDTO {
   userId: string;
   userLogin: string;
-};
+}

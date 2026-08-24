@@ -1,4 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { COMMENT_VALIDATION_CONSTRAINTS } from '../../../../core/validation/constraints/comment.validation-constraints';
+import { POST_VALIDATION_CONSTRAINTS } from '../../../../core/validation/constraints/post.validation-constraints';
 import { CommentDocumentType } from './document-types/comment.document-type';
 import { CreateCommentDomainDTO } from './domain-dto/create-comment.domain-dto';
 import { UpdateCommentDomainDTO } from './domain-dto/update-comment.domain-dto';
@@ -8,10 +10,22 @@ import { LikesInfo, LikesInfoSchema } from './schemas/likes-info.schema';
 /*Класс для сущности комментария.*/
 @Schema({ timestamps: true })
 export class Comment {
-  @Prop({ type: String, required: true, trim: true, minlength: 1, maxlength: 1000 })
+  @Prop({
+    type: String,
+    required: true,
+    trim: true,
+    minlength: COMMENT_VALIDATION_CONSTRAINTS.CONTENT.MIN_LENGTH,
+    maxlength: COMMENT_VALIDATION_CONSTRAINTS.CONTENT.MAX_LENGTH,
+  })
   content: string;
 
-  @Prop({ type: String, required: true, trim: true, minlength: 1, maxlength: 100 })
+  @Prop({
+    type: String,
+    required: true,
+    trim: true,
+    minlength: POST_VALIDATION_CONSTRAINTS.ID.MIN_LENGTH,
+    maxlength: POST_VALIDATION_CONSTRAINTS.ID.MAX_LENGTH,
+  })
   postId: string;
 
   @Prop({ type: CommentatorInfoSchema })

@@ -45,7 +45,7 @@ export class AuthService {
     /*Генерируем код подтверждения регистрации пользователя.*/
     const confirmationCode: string = randomUUID();
     /*Генерируем дату истечения кода подтверждения регистрации пользователя.*/
-    const expirationDate: Date = add(new Date(), SETTINGS.COMPLETE_REGISTRATION_CODE_EXPIRATION_TIME);
+    const expirationDate: Date = add(new Date(), SETTINGS.CONFIRMATION_REGISTRATION_CODE_EXPIRATION_TIME);
     /*Просим сервис "UsersService" создать пользователя.*/
     const userId: string = await this.usersService.create(dto);
 
@@ -101,7 +101,7 @@ export class AuthService {
     пользователя.*/
     const confirmationCode: string = randomUUID();
     /*Генерируем дату истечения кода подтверждения регистрации пользователя.*/
-    const expirationDate: Date = add(new Date(), SETTINGS.COMPLETE_REGISTRATION_CODE_EXPIRATION_TIME);
+    const expirationDate: Date = add(new Date(), SETTINGS.CONFIRMATION_REGISTRATION_CODE_EXPIRATION_TIME);
     /*Получаем ID пользователя.*/
     const userId: string = user.id;
 

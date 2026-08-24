@@ -1,4 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { BLOG_VALIDATION_CONSTRAINTS } from '../../../../core/validation/constraints/blog.validation-constraints';
 import { BlogDocumentType } from './document-types/blog.document-type';
 import { CreateBlogDomainDTO } from './domain-dto/create-blog.domain-dto';
 import { UpdateBlogDomainDTO } from './domain-dto/update-blog.domain-dto';
@@ -6,13 +7,31 @@ import { UpdateBlogDomainDTO } from './domain-dto/update-blog.domain-dto';
 /*Класс для сущности блога.*/
 @Schema({ timestamps: true })
 export class Blog {
-  @Prop({ type: String, required: true, trim: true, minlength: 1, maxlength: 100 })
+  @Prop({
+    type: String,
+    required: true,
+    trim: true,
+    minlength: BLOG_VALIDATION_CONSTRAINTS.NAME.MIN_LENGTH,
+    maxlength: BLOG_VALIDATION_CONSTRAINTS.NAME.MAX_LENGTH,
+  })
   name: string;
 
-  @Prop({ type: String, required: true, trim: true, minlength: 1, maxlength: 1000 })
+  @Prop({
+    type: String,
+    required: true,
+    trim: true,
+    minlength: BLOG_VALIDATION_CONSTRAINTS.DESCRIPTION.MIN_LENGTH,
+    maxlength: BLOG_VALIDATION_CONSTRAINTS.DESCRIPTION.MAX_LENGTH,
+  })
   description: string;
 
-  @Prop({ type: String, required: true, trim: true, minlength: 1, maxlength: 1000 })
+  @Prop({
+    type: String,
+    required: true,
+    trim: true,
+    minlength: BLOG_VALIDATION_CONSTRAINTS.WEBSITE_URL.MIN_LENGTH,
+    maxlength: BLOG_VALIDATION_CONSTRAINTS.WEBSITE_URL.MAX_LENGTH,
+  })
   websiteUrl: string;
 
   @Prop({ type: Boolean, default: false })

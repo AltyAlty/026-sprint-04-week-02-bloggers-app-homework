@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { SETTINGS } from '../../../../core/settings/settings';
+import { USER_VALIDATION_CONSTRAINTS } from '../../../../core/validation/constraints/user.validation-constraints';
 import { EmailConfirmationDocumentType } from './document-types/email-confirmation.document-type';
 import { CreateEmailConfirmationDomainDTO } from './domain-dto/create-email-confirmation.domain-dto';
 import { UpdateEmailConfirmationDomainDTO } from './domain-dto/update-email-confirmation.domain-dto';
@@ -7,13 +8,29 @@ import { UpdateEmailConfirmationDomainDTO } from './domain-dto/update-email-conf
 /*Класс для сущности данных о подтверждении регистрации пользователя.*/
 @Schema({ timestamps: true })
 export class EmailConfirmation {
-  @Prop({ type: String, required: true, trim: true, minlength: 1, maxlength: 100 })
+  @Prop({
+    type: String,
+    required: true,
+    trim: true,
+    minlength: USER_VALIDATION_CONSTRAINTS.ID.MIN_LENGTH,
+    maxlength: USER_VALIDATION_CONSTRAINTS.ID.MAX_LENGTH,
+  })
   userId: string;
 
-  @Prop({ type: String, required: true, trim: true, minlength: 1, maxlength: 100 })
+  @Prop({
+    type: String,
+    required: true,
+    trim: true,
+    minlength: USER_VALIDATION_CONSTRAINTS.CONFIRMATION_REGISTRATION_CODE.MIN_LENGTH,
+    maxlength: USER_VALIDATION_CONSTRAINTS.CONFIRMATION_REGISTRATION_CODE.MAX_LENGTH,
+  })
   confirmationCode: string;
 
-  @Prop({ type: Date, required: true, expires: SETTINGS.COMPLETE_REGISTRATION_CODE_EXPIRATION_TIME_IN_DB_IN_SECONDS })
+  @Prop({
+    type: Date,
+    required: true,
+    expires: SETTINGS.CONFIRMATION_REGISTRATION_CODE_EXPIRATION_TIME_IN_DB_IN_SECONDS,
+  })
   expirationDate: Date;
 
   createdAt: Date;

@@ -1,27 +1,34 @@
 import { IsNotEmpty, IsString, IsUrl, Length, Matches } from 'class-validator';
 import { Trim } from '../../../../../core/decorators/transformation/trim.transformation-decorator';
+import { BLOG_VALIDATION_CONSTRAINTS } from '../../../../../core/validation/constraints/blog.validation-constraints';
 
 /*Валидационный Input DTO для изменения блога.*/
 export class UpdateBlogInputDTO {
-  @Length(1, 15, { message: 'Field "name" must be between 1 and 15 characters' })
-  @IsNotEmpty({ message: 'Field "name" must not be empty' })
-  @IsString({ message: 'Field "name" must be a string' })
+  @Length(BLOG_VALIDATION_CONSTRAINTS.NAME.MIN_LENGTH, BLOG_VALIDATION_CONSTRAINTS.NAME.MAX_LENGTH, {
+    message: 'Field "$property" must be between $constraint1 and $constraint2 characters',
+  })
+  @IsNotEmpty({ message: 'Field "$property" must not be empty' })
+  @IsString({ message: 'Field "$property$property" must be a string' })
   @Trim()
   name: string;
 
-  @Length(1, 500, { message: 'Field "description" must be between 1 and 500 characters' })
-  @IsNotEmpty({ message: 'Field "description" must not be empty' })
-  @IsString({ message: 'Field "description" must be a string' })
+  @Length(BLOG_VALIDATION_CONSTRAINTS.DESCRIPTION.MIN_LENGTH, BLOG_VALIDATION_CONSTRAINTS.DESCRIPTION.MAX_LENGTH, {
+    message: 'Field "$property" must be between $constraint1 and $constraint2 characters',
+  })
+  @IsNotEmpty({ message: 'Field "$property" must not be empty' })
+  @IsString({ message: 'Field "$property" must be a string' })
   @Trim()
   description: string;
 
-  @IsUrl({}, { message: 'Field "websiteUrl" is invalid' })
-  @Matches(/^https:\/\/([a-zA-Z0-9_-]+\.)+[a-zA-Z0-9_-]+(\/[a-zA-Z0-9_-]+)*\/?$/, {
-    message: 'Field "websiteUrl" is invalid',
+  @IsUrl({}, { message: 'Field "$property" is invalid' })
+  @Matches(BLOG_VALIDATION_CONSTRAINTS.WEBSITE_URL.MATCHES, {
+    message: 'Field "$property" is invalid',
   })
-  @Length(5, 100, { message: 'Field "websiteUrl" must be between 5 and 100 characters' })
-  @IsNotEmpty({ message: 'Field "websiteUrl" must not be empty' })
-  @IsString({ message: 'Field "websiteUrl" must be a string' })
+  @Length(BLOG_VALIDATION_CONSTRAINTS.WEBSITE_URL.MIN_LENGTH, BLOG_VALIDATION_CONSTRAINTS.WEBSITE_URL.MAX_LENGTH, {
+    message: 'Field "$property" must be between $constraint1 and $constraint2 characters',
+  })
+  @IsNotEmpty({ message: 'Field "$property" must not be empty' })
+  @IsString({ message: 'Field "$property" must be a string' })
   @Trim()
   websiteUrl: string;
 }

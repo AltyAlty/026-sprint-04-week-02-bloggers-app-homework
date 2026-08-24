@@ -1,25 +1,32 @@
 import { IsEmail, IsNotEmpty, IsString, Length, Matches } from 'class-validator';
 import { Trim } from '../../../../../../core/decorators/transformation/trim.transformation-decorator';
+import { USER_VALIDATION_CONSTRAINTS } from '../../../../../../core/validation/constraints/user.validation-constraints';
 
 /*Валидационный Input DTO для регистрации пользователя.*/
 export class RegisterUserInputDTO {
-  @Matches(/^[a-zA-Z0-9_-]*$/, { message: 'Field "login" can only contain letters, numbers, underscores and hyphens' })
-  @Length(3, 10, { message: 'Field "login" must be between 3 and 10 characters' })
-  @IsNotEmpty({ message: 'Field "login" must not be empty' })
-  @IsString({ message: 'Field "login" must be a string' })
+  @Matches(USER_VALIDATION_CONSTRAINTS.LOGIN.MATCHES, {
+    message: 'Field "$property" can only contain letters, numbers, underscores and hyphens',
+  })
+  @Length(USER_VALIDATION_CONSTRAINTS.LOGIN.MIN_LENGTH, USER_VALIDATION_CONSTRAINTS.LOGIN.MAX_LENGTH, {
+    message: 'Field "$property" must be between $constraint1 and $constraint2 characters',
+  })
+  @IsNotEmpty({ message: 'Field "$property" must not be empty' })
+  @IsString({ message: 'Field "$property" must be a string' })
   @Trim()
   login: string;
 
-  @Length(6, 20, { message: 'Field "password" must be between 6 and 20 characters' })
-  @IsNotEmpty({ message: 'Field "password" must not be empty' })
-  @IsString({ message: 'Field "password" must be a string' })
+  @Length(USER_VALIDATION_CONSTRAINTS.PASSWORD.MIN_LENGTH, USER_VALIDATION_CONSTRAINTS.PASSWORD.MAX_LENGTH, {
+    message: 'Field "$property" must be between $constraint1 and $constraint2 characters',
+  })
+  @IsNotEmpty({ message: 'Field "$property" must not be empty' })
+  @IsString({ message: 'Field "$property" must be a string' })
   @Trim()
   password: string;
 
-  @IsEmail({}, { message: 'Field "email" is invalid' })
-  @Matches(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/, { message: 'Field "email" is invalid' })
-  @IsNotEmpty({ message: 'Field "email" must not be empty' })
-  @IsString({ message: 'Field "email" must be a string' })
+  @IsEmail({}, { message: 'Field "$property" is invalid' })
+  @Matches(USER_VALIDATION_CONSTRAINTS.EMAIL.MATCHES, { message: 'Field "$property" is invalid' })
+  @IsNotEmpty({ message: 'Field "$property" must not be empty' })
+  @IsString({ message: 'Field "$property" must be a string' })
   @Trim()
   email: string;
 }

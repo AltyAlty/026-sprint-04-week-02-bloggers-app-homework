@@ -1,23 +1,34 @@
 import { IsNotEmpty, IsString, Length } from 'class-validator';
 import { Trim } from '../../../../../core/decorators/transformation/trim.transformation-decorator';
+import { POST_VALIDATION_CONSTRAINTS } from '../../../../../core/validation/constraints/post.validation-constraints';
 
 /*Валидационный Input DTO для создания поста в блоге.*/
 export class CreatePostForBlogInputDTO {
-  @Length(1, 30, { message: 'Field "title" must be between 1 and 30 characters' })
-  @IsNotEmpty({ message: 'Field "title" must not be empty' })
-  @IsString({ message: 'Field "title" must be a string' })
+  @Length(POST_VALIDATION_CONSTRAINTS.TITLE.MIN_LENGTH, POST_VALIDATION_CONSTRAINTS.TITLE.MAX_LENGTH, {
+    message: 'Field "$property" must be between $constraint1 and $constraint2 characters',
+  })
+  @IsNotEmpty({ message: 'Field "$property" must not be empty' })
+  @IsString({ message: 'Field "$property" must be a string' })
   @Trim()
   title: string;
 
-  @Length(1, 100, { message: 'Field "shortDescription" must be between 1 and 100 characters' })
-  @IsNotEmpty({ message: 'Field "shortDescription" must not be empty' })
-  @IsString({ message: 'Field "shortDescription" must be a string' })
+  @Length(
+    POST_VALIDATION_CONSTRAINTS.SHORT_DESCRIPTION.MIN_LENGTH,
+    POST_VALIDATION_CONSTRAINTS.SHORT_DESCRIPTION.MAX_LENGTH,
+    {
+      message: 'Field "$property" must be between $constraint1 and $constraint2 characters',
+    }
+  )
+  @IsNotEmpty({ message: 'Field "$property" must not be empty' })
+  @IsString({ message: 'Field "$property" must be a string' })
   @Trim()
   shortDescription: string;
 
-  @Length(1, 1000, { message: 'Field "content" must be between 1 and 1000 characters' })
-  @IsNotEmpty({ message: 'Field "content" must not be empty' })
-  @IsString({ message: 'Field "content" must be a string' })
+  @Length(POST_VALIDATION_CONSTRAINTS.CONTENT.MIN_LENGTH, POST_VALIDATION_CONSTRAINTS.CONTENT.MAX_LENGTH, {
+    message: 'Field "$property" must be between $constraint1 and $constraint2 characters',
+  })
+  @IsNotEmpty({ message: 'Field "$property" must not be empty' })
+  @IsString({ message: 'Field "$property" must be a string' })
   @Trim()
   content: string;
 }

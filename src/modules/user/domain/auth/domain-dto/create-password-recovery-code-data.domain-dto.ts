@@ -1,6 +1,6 @@
 /*Domain DTO для создания данных о коде восстановления пароля пользователя.*/
-export type CreatePasswordRecoveryCodeDataDomainDTO = {
+export class CreatePasswordRecoveryCodeDataDomainDTO {
   userId: string;
   passwordRecoveryCode: string;
   expirationDate: Date;
-};
+}

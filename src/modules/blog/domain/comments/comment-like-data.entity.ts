@@ -1,13 +1,27 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { COMMENT_VALIDATION_CONSTRAINTS } from '../../../../core/validation/constraints/comment.validation-constraints';
+import { USER_VALIDATION_CONSTRAINTS } from '../../../../core/validation/constraints/user.validation-constraints';
 import { CommentLikeStatusDomainDTO } from './domain-dto/comment-like-status.domain-dto';
 
 /*Класс для сущности данных о лайке комментария.*/
 @Schema()
 export class CommentLikeData {
-  @Prop({ type: String, required: true, trim: true, minlength: 1, maxlength: 100 })
+  @Prop({
+    type: String,
+    required: true,
+    trim: true,
+    minlength: COMMENT_VALIDATION_CONSTRAINTS.ID.MIN_LENGTH,
+    maxlength: COMMENT_VALIDATION_CONSTRAINTS.ID.MAX_LENGTH,
+  })
   commentId: string;
 
-  @Prop({ type: String, required: true, trim: true, minlength: 1, maxlength: 100 })
+  @Prop({
+    type: String,
+    required: true,
+    trim: true,
+    minlength: USER_VALIDATION_CONSTRAINTS.ID.MIN_LENGTH,
+    maxlength: USER_VALIDATION_CONSTRAINTS.ID.MAX_LENGTH,
+  })
   userId: string;
 
   @Prop({ type: String, required: true, enum: Object.values(CommentLikeStatusDomainDTO) })

@@ -6,6 +6,7 @@ import {
   ValidatorConstraintInterface,
 } from 'class-validator';
 import { normalizeEmail } from '../../../../../../core/utils/email/normalize-email.util';
+import { USER_VALIDATION_CONSTRAINTS } from '../../../../../../core/validation/constraints/user.validation-constraints';
 
 /*Регистрируем класс "IsEmailOrLoginValidatorConstraint" как кастомный валидационный декоратор свойства, используя
 декоратор "@ValidatorConstraint()".*/
@@ -35,16 +36,21 @@ export class IsEmailOrLoginValidatorConstraint implements ValidatorConstraintInt
       /*Нормализуем email перед проверкой.*/
       const normalizedEmail: string = normalizeEmail(trimmedValue);
       /*Регулярное выражение для проверки формата email.*/
-      const emailRegex: RegExp = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+      const emailRegex: RegExp = USER_VALIDATION_CONSTRAINTS.EMAIL.MATCHES;
       /*Валидируем значение свойства на формат email.*/
       return emailRegex.test(normalizedEmail);
     }
 
     /*Если значение свойства не похоже на email, то валидируем его по правилам валидации логина. Сначала проверяем длину
     значения свойства.*/
-    if (trimmedValue.length < 3 || trimmedValue.length > 10) return false;
+    if (
+      trimmedValue.length < USER_VALIDATION_CONSTRAINTS.LOGIN.MIN_LENGTH ||
+      trimmedValue.length > USER_VALIDATION_CONSTRAINTS.LOGIN.MAX_LENGTH
+    )
+      return false;
+
     /*Регулярное выражение для проверки формата логина.*/
-    const loginRegex: RegExp = /^[a-zA-Z0-9_-]*$/;
+    const loginRegex: RegExp = USER_VALIDATION_CONSTRAINTS.LOGIN.MATCHES;
     /*Валидируем значение свойства на формат логина.*/
     return loginRegex.test(trimmedValue);
   }
@@ -56,7 +62,7 @@ export class IsEmailOrLoginValidatorConstraint implements ValidatorConstraintInt
     (Параметр "args" здесь не используем, но он доступен: "args.value", "args.property" и т.д.)*/
     return this.isEmailValue
       ? 'Email is invalid'
-      : 'Login must be between 3 and 10 characters and can contain only letters, numbers, underscores and hyphens';
+      : `Login must be between ${USER_VALIDATION_CONSTRAINTS.LOGIN.MIN_LENGTH} and ${USER_VALIDATION_CONSTRAINTS.LOGIN.MAX_LENGTH} characters and can contain only letters, numbers, underscores and hyphens`;
   }
 }
 

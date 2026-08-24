@@ -1,5 +1,6 @@
 import { registerDecorator, ValidationArguments, ValidationOptions } from 'class-validator';
 import { normalizeEmail } from '../../../../../../core/utils/email/normalize-email.util';
+import { USER_VALIDATION_CONSTRAINTS } from '../../../../../../core/validation/constraints/user.validation-constraints';
 
 /*Функция "IsEmailOrLogin()" - это фабрика декораторов, которая принимает необязательные настройки валидации, например,
 кастомное сообщение об ошибке в формате "{ message: 'text' }".*/
@@ -40,16 +41,21 @@ export function IsEmailOrLogin(validationOptions?: ValidationOptions) {
             /*Нормализуем email перед проверкой.*/
             const normalizedEmail: string = normalizeEmail(trimmedValue);
             /*Регулярное выражение для проверки формата email.*/
-            const emailRegex: RegExp = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+            const emailRegex: RegExp = USER_VALIDATION_CONSTRAINTS.EMAIL.MATCHES;
             /*Валидируем значение свойства на формат email.*/
             return emailRegex.test(normalizedEmail);
           }
 
           /*Если значение свойства не похоже на email, то валидируем его по правилам валидации логина. Сначала проверяем
           длину значения свойства.*/
-          if (trimmedValue.length < 3 || trimmedValue.length > 10) return false;
+          if (
+            trimmedValue.length < USER_VALIDATION_CONSTRAINTS.LOGIN.MIN_LENGTH ||
+            trimmedValue.length > USER_VALIDATION_CONSTRAINTS.LOGIN.MAX_LENGTH
+          )
+            return false;
+
           /*Регулярное выражение для проверки формата логина.*/
-          const loginRegex: RegExp = /^[a-zA-Z0-9_-]*$/;
+          const loginRegex: RegExp = USER_VALIDATION_CONSTRAINTS.LOGIN.MATCHES;
           /*Валидируем значение свойства на формат логина.*/
           return loginRegex.test(trimmedValue);
         },
@@ -59,10 +65,10 @@ export function IsEmailOrLogin(validationOptions?: ValidationOptions) {
           /*Получаем значение свойства.*/
           const value: string = args.value as string;
           /*Определяем, является ли значение свойства email.*/
-          const isEmail = value?.includes('@') && value?.includes('.');
+          const isEmail: boolean = value?.includes('@') && value?.includes('.');
           /*Возвращаем разные сообщения об ошибках в зависимости от того чем является значение свойства.*/
           if (isEmail) return 'Email is invalid';
-          return 'Login must be between 3 and 10 characters and can contain only letters, numbers, underscores and hyphens';
+          return `Login must be between ${USER_VALIDATION_CONSTRAINTS.LOGIN.MIN_LENGTH} and ${USER_VALIDATION_CONSTRAINTS.LOGIN.MAX_LENGTH} characters and can contain only letters, numbers, underscores and hyphens`;
         },
       },
     });

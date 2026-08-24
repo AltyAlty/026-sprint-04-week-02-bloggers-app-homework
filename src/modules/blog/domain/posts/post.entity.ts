@@ -1,4 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { BLOG_VALIDATION_CONSTRAINTS } from '../../../../core/validation/constraints/blog.validation-constraints';
+import { POST_VALIDATION_CONSTRAINTS } from '../../../../core/validation/constraints/post.validation-constraints';
 import { PostDocumentType } from './document-types/post.document-type';
 import { CreatePostDomainDTO } from './domain-dto/create-post.domain-dto';
 import { UpdatePostDomainDTO } from './domain-dto/update-post.domain-dto';
@@ -7,19 +9,49 @@ import { ExtendedLikesInfo, ExtendedLikesInfoSchema } from './schemas/extended-l
 /*Класс для сущности поста.*/
 @Schema({ timestamps: true })
 export class Post {
-  @Prop({ type: String, required: true, trim: true, minlength: 1, maxlength: 100 })
+  @Prop({
+    type: String,
+    required: true,
+    trim: true,
+    minlength: POST_VALIDATION_CONSTRAINTS.TITLE.MIN_LENGTH,
+    maxlength: POST_VALIDATION_CONSTRAINTS.TITLE.MAX_LENGTH,
+  })
   title: string;
 
-  @Prop({ type: String, required: true, trim: true, minlength: 1, maxlength: 1000 })
+  @Prop({
+    type: String,
+    required: true,
+    trim: true,
+    minlength: POST_VALIDATION_CONSTRAINTS.SHORT_DESCRIPTION.MIN_LENGTH,
+    maxlength: POST_VALIDATION_CONSTRAINTS.SHORT_DESCRIPTION.MAX_LENGTH,
+  })
   shortDescription: string;
 
-  @Prop({ type: String, required: true, trim: true, minlength: 1, maxlength: 2000 })
+  @Prop({
+    type: String,
+    required: true,
+    trim: true,
+    minlength: POST_VALIDATION_CONSTRAINTS.CONTENT.MIN_LENGTH,
+    maxlength: POST_VALIDATION_CONSTRAINTS.CONTENT.MAX_LENGTH,
+  })
   content: string;
 
-  @Prop({ type: String, required: true, trim: true, minlength: 1, maxlength: 100 })
+  @Prop({
+    type: String,
+    required: true,
+    trim: true,
+    minlength: BLOG_VALIDATION_CONSTRAINTS.ID.MIN_LENGTH,
+    maxlength: BLOG_VALIDATION_CONSTRAINTS.ID.MAX_LENGTH,
+  })
   blogId: string;
 
-  @Prop({ type: String, required: true, trim: true, minlength: 1, maxlength: 100 })
+  @Prop({
+    type: String,
+    required: true,
+    trim: true,
+    minlength: BLOG_VALIDATION_CONSTRAINTS.NAME.MIN_LENGTH,
+    maxlength: BLOG_VALIDATION_CONSTRAINTS.NAME.MAX_LENGTH,
+  })
   blogName: string;
 
   @Prop({ type: ExtendedLikesInfoSchema })
