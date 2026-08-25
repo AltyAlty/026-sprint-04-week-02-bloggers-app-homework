@@ -7,6 +7,7 @@ import { NewestPostLikeListOutputDTO } from '../../api/posts/output-dto/newest-p
 import { PostOutputDTO } from '../../api/posts/output-dto/post.output-dto';
 import { PostLikeStatusOutputDTO } from '../../api/posts/output-dto/post-like-status.output-dto';
 import { PostListOutputDTO } from '../../api/posts/output-dto/post-list.output-dto';
+import { DomainException, DomainExceptionCode } from '../../../../core/exceptions/domain/domain.exception';
 import { BlogDocumentType } from '../../domain/blogs/document-types/blog.document-type';
 import { PostDocumentType } from '../../domain/posts/document-types/post.document-type';
 import { PostLikeDataDocumentType } from '../../domain/posts/document-types/post-like-data.document-type';
@@ -24,8 +25,11 @@ export class PostsQueryService {
   public async findById(id: string, userId?: string): Promise<PostOutputDTO> {
     /*Просим query-репозиторий "PostsQueryRepository" найти пост по ID в БД.*/
     const post: PostDocumentType | null = await this.postsQueryRepository.findById(id);
+
     /*Если пост не был найден, то выбрасываем исключение с информацией об этом.*/
-    if (!post) throw new NotFoundException('Post not found');
+    if (!post)
+      throw new DomainException({ code: DomainExceptionCode.PostNotFound, message: 'Post not found', field: 'id' });
+
     /*Если пост был найден, то формируем статус лайка поста.*/
     let likeStatus: PostLikeStatusOutputDTO = PostLikeStatusOutputDTO.None;
 
@@ -54,8 +58,14 @@ export class PostsQueryService {
     /*Если был указан ID блога, то просим query-репозиторий "BlogsQueryRepository" найти блог по ID.*/
     if (blogId) {
       const blog: BlogDocumentType | null = await this.blogsQueryRepository.findById(blogId);
+
       /*Если блог не был найден, то выбрасываем исключение с информацией об этом.*/
-      if (!blog) throw new NotFoundException('Blog not found');
+      if (!blog)
+        throw new DomainException({
+          code: DomainExceptionCode.BlogNotFoundWhilePostSearching,
+          message: 'Blog to find posts not found',
+          field: 'blogId',
+        });
     }
 
     /*Просим query-репозиторий "PostsQueryRepository" найти посты в БД.*/

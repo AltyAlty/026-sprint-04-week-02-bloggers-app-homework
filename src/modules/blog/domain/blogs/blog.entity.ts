@@ -1,4 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { DomainException, DomainExceptionCode } from '../../../../core/exceptions/domain/domain.exception';
 import { BLOG_VALIDATION_CONSTRAINTS } from '../../../../core/validation/constraints/blog.validation-constraints';
 import { BlogDocumentType } from './document-types/blog.document-type';
 import { CreateBlogDomainDTO } from './domain-dto/create-blog.domain-dto';
@@ -69,7 +70,13 @@ export class Blog {
 
   /*Метод для soft удаления блога.*/
   public markAsDeleted(): void {
-    if (this.deletedAt !== null) throw new Error('Blog is already deleted');
+    if (this.deletedAt !== null)
+      throw new DomainException({
+        code: DomainExceptionCode.BlogAlreadyMarkedAsDeleted,
+        message: 'Blog is already marked as deleted',
+        field: '',
+      });
+
     this.deletedAt = new Date();
   }
 }

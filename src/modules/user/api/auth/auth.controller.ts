@@ -20,10 +20,10 @@ import { SendPasswordRecoveryCodeInputDTO } from './input-dto/query/send-passwor
 import { SetNewPasswordByPasswordRecoveryCodeInputDTO } from './input-dto/query/set-new-password-by-password-recovery-code.input-dto';
 import { AuthUserByLoginOrEmailOutputDTO } from './output-dto/auth-user-by-login-or-email.output-dto';
 import { GetAuthUserDataByAccessTokenOutputDTO } from './output-dto/get-auth-user-data-by-access-token.output-dto';
-import { UserJwtAuthContextDTO } from '../../../../core/guards/jwt/dto/user-jwt-auth-context.dto';
-import { JwtAuthGuard } from '../../../../core/guards/jwt/jwt-auth.guard';
-import { UserLocalAuthContextDTO } from '../../../../core/guards/local/dto/user-local-auth-context.dto';
-import { LocalAuthGuard } from '../../../../core/guards/local/local-auth.guard';
+import { UserJwtAuthContextDTO } from '../../../../core/guards/jwt-auth/dto/user-jwt-auth-context.dto';
+import { JwtAuthGuard } from '../../../../core/guards/jwt-auth/jwt-auth.guard';
+import { UserLocalAuthContextDTO } from '../../../../core/guards/local-auth/dto/user-local-auth-context.dto';
+import { LocalAuthGuard } from '../../../../core/guards/local-auth/local-auth.guard';
 import { SETTINGS } from '../../../../core/settings/settings';
 import { ExtractUserDataFromRequest } from './decorators/param-extraction/extract-user-data-from-request.param-decorator';
 
@@ -41,7 +41,7 @@ export class AuthController {
   @ApiOperation({ summary: 'Register a user' })
   @ApiNoContentResponse({
     description:
-      'User account has been created. An email with a code to complete the registration will be sent to the user',
+      'User account has been created. An email with a code to complete the registration has been sent to the user',
   })
   @ApiBadRequestResponse({
     description: 'The input data is invalid or the user already exists',
@@ -56,7 +56,9 @@ export class AuthController {
 
   /*002. POST-запрос по повторной отправке письма для подтверждения регистрации пользователя.*/
   @ApiOperation({ summary: 'Resend an email to confirm a user registration' })
-  @ApiNoContentResponse({ description: 'An email with a code to complete the registration will be resent to the user' })
+  @ApiNoContentResponse({
+    description: 'An email with a code to complete the registration has beeen resent to the user',
+  })
   @ApiBadRequestResponse({
     description: 'The email is invalid, the user has never registered or the user is already registered',
     type: ErrorsMessagesSwaggerType,
@@ -69,7 +71,7 @@ export class AuthController {
   }
 
   /*003. POST-запрос по подтверждению регистрации пользователя по коду подтверждения регистрации пользователя.*/
-  @ApiOperation({ summary: 'Confirm a user registration by a confirmation code' })
+  @ApiOperation({ summary: 'Confirm a user registration by confirmation code' })
   @ApiNoContentResponse({ description: 'The user registration has been confirmed' })
   @ApiBadRequestResponse({
     description:
@@ -88,7 +90,7 @@ export class AuthController {
   @ApiOperation({ summary: 'Send a password recovery code' })
   @ApiNoContentResponse({
     description:
-      'An email with a password recovery code will be sent to the user (even if the user is not registered to prevent email detection)',
+      'An email with a password recovery code has been sent to the user (even if the user is not registered to prevent email detection)',
   })
   @ApiBadRequestResponse({ description: 'The email is invalid', type: ErrorsMessagesSwaggerType })
   @Post(SETTINGS.SEND_PASSWORD_RECOVERY_CODE_PATH)
@@ -99,7 +101,7 @@ export class AuthController {
   }
 
   /*005. POST-запрос по установлению нового пароля пользователя по коду восстановления пароля пользователя.*/
-  @ApiOperation({ summary: 'Set a new password by a password recovery code' })
+  @ApiOperation({ summary: 'Set a new password by password recovery code' })
   @ApiNoContentResponse({ description: `The user's password has been updated` })
   @ApiBadRequestResponse({
     description: 'The password recovery code is invalid or expired, the password is invalid or the user does not exist',
@@ -115,11 +117,11 @@ export class AuthController {
   }
 
   /*006. POST-запрос по аутентификации пользователя по логину или email и паролю.*/
-  @ApiOperation({ summary: 'Login a user by a login or an email' })
-  @ApiOkResponse({ description: 'An access token has been sent to the user', type: AuthUserByLoginOrEmailOutputDTO })
+  @ApiOperation({ summary: 'Login a user by login or email' })
+  @ApiOkResponse({ description: 'An access JWT has been sent to the user', type: AuthUserByLoginOrEmailOutputDTO })
   @ApiBadRequestResponse({ description: 'The auth credentials are invalid', type: ErrorsMessagesSwaggerType })
   @ApiUnauthorizedResponse({
-    description: 'The password is incorrect or the user does not exist',
+    description: 'The auth credentials are incorrect',
     type: ErrorsMessagesSwaggerType,
   })
   @Post(SETTINGS.AUTH_USER_BY_LOGIN_OR_EMAIL_PATH)
@@ -135,10 +137,12 @@ export class AuthController {
   }
 
   /*007. GET-запрос по получению данных пользователя по AT.*/
-  @ApiOperation({ summary: 'Get auth user data by access token' })
+  @ApiOperation({ summary: 'Get auth user data by access JWT' })
   @ApiOkResponse({ description: 'Auth data about the user has been sent to the user' })
-  @ApiBadRequestResponse({ description: 'The user does not exist', type: ErrorsMessagesSwaggerType })
-  @ApiUnauthorizedResponse({ description: 'The access token is invalid', type: ErrorsMessagesSwaggerType })
+  @ApiUnauthorizedResponse({
+    description: 'The access JWT is invalid or the user does not exist',
+    type: ErrorsMessagesSwaggerType,
+  })
   @ApiBearerAuth()
   @Get(SETTINGS.GET_USER_DATA_BY_ACCESS_TOKEN_PATH)
   @HttpCode(HttpStatus.OK)

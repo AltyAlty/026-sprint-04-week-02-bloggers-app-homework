@@ -11,8 +11,8 @@ import { AuthRepository } from './infrastructure/auth/auth.repository';
 import { UsersRepository } from './infrastructure/users/users.repository';
 import { UsersQueryRepository } from './infrastructure/users/users.query-repository';
 import { CoreModule } from '../../core/core.module';
-import { JwtAuthStrategy } from '../../core/guards/jwt/jwt-auth.strategy';
-import { LocalAuthStrategy } from '../../core/guards/local/local-auth.strategy';
+import { JwtAuthStrategy } from '../../core/guards/jwt-auth/jwt-auth.strategy';
+import { LocalAuthStrategy } from '../../core/guards/local-auth/local-auth.strategy';
 import { EmailConfirmation, EmailConfirmationSchema } from './domain/auth/email-confirmation.entity';
 import {
   PasswordRecoveryCodeData,
@@ -30,18 +30,18 @@ import { User, UserSchema } from './domain/users/user.entity';
     ]),
     CoreModule,
   ],
-  controllers: [UsersController, AuthController],
+  controllers: [AuthController, UsersController],
   providers: [
-    JwtService,
     LocalAuthStrategy,
     JwtAuthStrategy,
-    UsersService,
+    JwtService,
     AuthService,
-    UsersQueryService,
+    UsersService,
     AuthQueryService,
+    UsersQueryService,
+    AuthRepository,
     UsersRepository,
     UsersQueryRepository,
-    AuthRepository,
   ],
 })
 export class UserModule {}

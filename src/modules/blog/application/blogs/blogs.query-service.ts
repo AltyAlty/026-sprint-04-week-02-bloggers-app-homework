@@ -1,9 +1,10 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { BlogsQueryRepository } from '../../infrastructure/blogs/blogs.query-repository';
 import { GetBlogListQueryInputDTO } from '../../api/blogs/input-dto/query/get-blog-list-query.input-dto';
 import { PaginationMetaDataOutputDTO } from '../../../../core/pagination/output-dto/pagination-meta-data.output-dto';
 import { BlogOutputDTO } from '../../api/blogs/output-dto/blog.output-dto';
 import { BlogListOutputDTO } from '../../api/blogs/output-dto/blog-list.output-dto';
+import { DomainException, DomainExceptionCode } from '../../../../core/exceptions/domain/domain.exception';
 import { BlogDocumentType } from '../../domain/blogs/document-types/blog.document-type';
 import { BlogListDocumentType } from '../../domain/blogs/document-types/blog-list.document-type';
 
@@ -16,8 +17,11 @@ export class BlogsQueryService {
   public async findById(id: string): Promise<BlogOutputDTO> {
     /*Просим query-репозиторий "BlogsQueryRepository" найти блог по ID в БД.*/
     const blog: BlogDocumentType | null = await this.blogsQueryRepository.findById(id);
+
     /*Если блог не был найден, то выбрасываем исключение с информацией об этом.*/
-    if (!blog) throw new NotFoundException('Blog not found');
+    if (!blog)
+      throw new DomainException({ code: DomainExceptionCode.BlogNotFound, message: 'Blog not found', field: 'id' });
+
     /*Если блог был найден, то преобразовываем блог из БД в подготовленный для отправки клиенту блог и возвращаем его.*/
     return BlogOutputDTO.mapFromBlogDocumentTypeToBlogOutputDTO(blog);
   }
@@ -36,7 +40,7 @@ export class BlogsQueryService {
     return PaginationMetaDataOutputDTO.mapToOutputDTO({
       page: dto.pageNumber,
       pageSize: dto.pageSize,
-      totalCount: totalCount,
+      totalCount,
       items: blogListOutput,
     });
   }

@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { CommentsQueryRepository } from '../../infrastructure/comments/comments.query-repository';
 import { PostsQueryRepository } from '../../infrastructure/posts/posts.query-repository';
 import { GetCommentListByPostIdQueryInputDTO } from '../../api/posts/input-dto/query/get-comment-list-by-post-id-query.input-dto';
@@ -6,6 +6,7 @@ import { PaginationMetaDataOutputDTO } from '../../../../core/pagination/output-
 import { CommentOutputDTO } from '../../api/comments/output-dto/comment.output-dto';
 import { CommentLikeStatusOutputDTO } from '../../api/comments/output-dto/comment-like-status.output-dto';
 import { CommentListOutputDTO } from '../../api/comments/output-dto/comment-list.output-dto';
+import { DomainException, DomainExceptionCode } from '../../../../core/exceptions/domain/domain.exception';
 import { CommentDocumentType } from '../../domain/comments/document-types/comment.document-type';
 import { CommentLikeDataDocumentType } from '../../domain/comments/document-types/comment-like-data.document-type';
 import { CommentListDocumentType } from '../../domain/comments/document-types/comment-list.document-type';
@@ -23,8 +24,15 @@ export class CommentsQueryService {
   public async findById(id: string, userId?: string): Promise<CommentOutputDTO> {
     /*Просим query-репозиторий "CommentsQueryRepository" найти комментарий по ID в БД.*/
     const comment: CommentDocumentType | null = await this.commentsQueryRepository.findById(id);
+
     /*Если комментарий не был найден, то выбрасываем исключение с информацией об этом.*/
-    if (!comment) throw new NotFoundException('Comment not found');
+    if (!comment)
+      throw new DomainException({
+        code: DomainExceptionCode.CommentNotFound,
+        message: 'Comment not found',
+        field: 'id',
+      });
+
     /*Если комментарий был найден, то формируем статус лайка комментария.*/
     let likeStatus: CommentLikeStatusOutputDTO = CommentLikeStatusOutputDTO.None;
 
@@ -50,8 +58,14 @@ export class CommentsQueryService {
   ): Promise<PaginationMetaDataOutputDTO<CommentListOutputDTO>> {
     /*Просим query-сервис "PostsQueryService" найти пост по ID.*/
     const post: PostDocumentType | null = await this.postsQueryRepository.findById(postId);
+
     /*Если пост не был найден, то выбрасываем исключение с информацией об этом.*/
-    if (!post) throw new NotFoundException('Post not found');
+    if (!post)
+      throw new DomainException({
+        code: DomainExceptionCode.PostNotFoundWhileCommentSearching,
+        message: 'Post to find comments not found',
+        field: 'id',
+      });
 
     /*Если пост был найден, то просим query-репозиторий "CommentsQueryRepository" найти комментарии по ID поста в БД.*/
     const { items, totalCount }: { items: CommentListDocumentType; totalCount: number } =

@@ -44,9 +44,7 @@ export class PostsController {
   @HttpCode(HttpStatus.CREATED)
   public async createPost(@Body() body: CreatePostInputDTO): Promise<PostOutputDTO> {
     /*Просим сервис "PostsService" создать пост.*/
-    const postId: string = await this.postsService.create(body);
-    /*Просим сервис "PostsService" найти созданный пост по ID.*/
-    return await this.postsService.findById(postId);
+    return await this.postsService.create(body);
   }
 
   /*002. GET-запрос по поиску поста по ID, используя URI-параметры.*/

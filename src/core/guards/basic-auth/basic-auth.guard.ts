@@ -35,15 +35,15 @@ export class BasicAuthGuard implements CanActivate {
     if (!authHeader)
       throw new DomainException({
         code: DomainExceptionCode.NoBasicAuthHeader,
-        message: 'Authorization header not found',
+        message: 'Basic authorization header not found',
         field: 'authorization',
       });
 
     /*Если тип авторизации не "Basic", то сообщаем об отказе в авторизации клиенту.*/
     if (!authHeader.startsWith('Basic '))
       throw new DomainException({
-        code: DomainExceptionCode.WrongAuthType,
-        message: 'Wrong authorization type',
+        code: DomainExceptionCode.InvalidBasicAuthType,
+        message: 'Invalid basic authorization type',
         field: 'authorization',
       });
 
@@ -58,7 +58,7 @@ export class BasicAuthGuard implements CanActivate {
     if (username !== this.login || password !== this.password)
       throw new DomainException({
         code: DomainExceptionCode.InvalidBasicAuthCredentials,
-        message: 'Invalid basic auth credentials',
+        message: 'Invalid basic authorization credentials',
         field: 'authorization',
       });
 

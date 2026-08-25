@@ -47,9 +47,7 @@ export class BlogsController {
   @HttpCode(HttpStatus.CREATED)
   public async createBlog(@Body() body: CreateBlogInputDTO): Promise<BlogOutputDTO> {
     /*Просим сервис "BlogsService" создать блог.*/
-    const blogId: string = await this.blogsService.create(body);
-    /*Просим сервис "BlogsService" найти созданный блог по ID.*/
-    return await this.blogsService.findById(blogId);
+    return await this.blogsService.create(body);
   }
 
   /*002. POST-запрос по созданию поста в блоге.*/
@@ -65,9 +63,7 @@ export class BlogsController {
     @Body() body: CreatePostForBlogInputDTO
   ): Promise<PostOutputDTO> {
     /*Просим сервис "PostsService" создать пост в блоге.*/
-    const postId: string = await this.postsService.createForBlog(body, id);
-    /*Просим сервис "PostsService" найти созданный пост по ID.*/
-    return await this.postsService.findById(postId);
+    return await this.postsService.createForBlog(body, id);
   }
 
   /*003. GET-запрос по поиску блога по ID, используя URI-параметры.*/

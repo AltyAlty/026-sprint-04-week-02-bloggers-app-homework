@@ -18,8 +18,8 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
   public handleRequest<TUser = UserJwtAuthContextDTO>(error: any, user: TUser): TUser {
     if (error || !user) {
       throw new DomainException({
-        code: DomainExceptionCode.InvalidJwt,
-        message: 'Invalid access token',
+        code: DomainExceptionCode.InvalidAccessJwt,
+        message: 'Invalid access JWT',
         field: 'authorization',
       });
     }

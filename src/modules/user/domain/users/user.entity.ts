@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { normalizeEmail } from '../../../../core/utils/email/normalize-email.util';
+import { DomainException, DomainExceptionCode } from '../../../../core/exceptions/domain/domain.exception';
 import { USER_VALIDATION_CONSTRAINTS } from '../../../../core/validation/constraints/user.validation-constraints';
 import { UserDocumentType } from './document-types/user.document-type';
 import { CreateUserDomainDTO } from './domain-dto/create-user.domain-dto';
@@ -83,7 +84,13 @@ export class User {
 
   /*Метод для soft удаления пользователя.*/
   public markAsDeleted(): void {
-    if (this.deletedAt !== null) throw new Error('User is already deleted');
+    if (this.deletedAt !== null)
+      throw new DomainException({
+        code: DomainExceptionCode.UserAlreadyMarkedAsDeleted,
+        message: 'User is already marked as deleted',
+        field: '',
+      });
+
     this.deletedAt = new Date();
   }
 }

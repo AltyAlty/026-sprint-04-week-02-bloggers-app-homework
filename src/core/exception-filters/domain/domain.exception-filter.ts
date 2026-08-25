@@ -21,18 +21,42 @@ export class DomainExceptionFilter implements ExceptionFilter {
   private mapFromDomainExceptionCodeToHttpStatus(code: DomainExceptionCode): number {
     switch (code) {
       case DomainExceptionCode.NoBasicAuthHeader:
-      case DomainExceptionCode.WrongAuthType:
+      case DomainExceptionCode.InvalidBasicAuthType:
       case DomainExceptionCode.InvalidBasicAuthCredentials:
       case DomainExceptionCode.InvalidLocalAuthCredentials:
-      case DomainExceptionCode.InvalidJwtPayload:
-      case DomainExceptionCode.InvalidJwt:
+      case DomainExceptionCode.InvalidAccessJwtPayload:
+      case DomainExceptionCode.InvalidAccessJwt:
+      case DomainExceptionCode.UserNotFoundWhileGettingAuthData:
         return HttpStatus.UNAUTHORIZED;
 
-      case DomainExceptionCode.UserNotFoundByWrongParameter:
-      case DomainExceptionCode.CannotConfirmAlreadyConfirmedUserRegistration:
-      case DomainExceptionCode.CannotCreateAlreadyExistedUser:
       case DomainExceptionCode.InvalidUserRegistrationConfirmationCode:
+      case DomainExceptionCode.ExpiredUserRegistrationConfirmationCode:
+      case DomainExceptionCode.InvalidPasswordRecoveryCode:
+      case DomainExceptionCode.ExpiredPasswordRecoveryCode:
+      case DomainExceptionCode.NotUniqueLoginToCreateUser:
+      case DomainExceptionCode.NotUniqueEmailToCreateUser:
+      case DomainExceptionCode.UserNotFoundWhileResendingConfirmationEmail:
+      case DomainExceptionCode.UserNotFoundWhileRegistrationConfirmation:
+      case DomainExceptionCode.UserNotFoundWhilePasswordRecovery:
+      case DomainExceptionCode.AlreadyConfirmedUserRegistration:
+      case DomainExceptionCode.UserAlreadyMarkedAsDeleted:
+      case DomainExceptionCode.BlogAlreadyMarkedAsDeleted:
+      case DomainExceptionCode.PostAlreadyMarkedAsDeleted:
+      case DomainExceptionCode.CommentAlreadyMarkedAsDeleted:
         return HttpStatus.BAD_REQUEST;
+
+      case DomainExceptionCode.UserNotFoundWhileDeleting:
+      case DomainExceptionCode.BlogNotFoundWhilePostCreating:
+      case DomainExceptionCode.BlogNotFound:
+      case DomainExceptionCode.BlogNotFoundWhilePostSearching:
+      case DomainExceptionCode.BlogNotFoundWhileUpdating:
+      case DomainExceptionCode.BlogNotFoundWhileDeleting:
+      case DomainExceptionCode.PostNotFound:
+      case DomainExceptionCode.PostNotFoundWhileCommentSearching:
+      case DomainExceptionCode.PostNotFoundWhileUpdating:
+      case DomainExceptionCode.PostNotFoundWhileDeleting:
+      case DomainExceptionCode.CommentNotFound:
+        return HttpStatus.NOT_FOUND;
 
       default:
         return HttpStatus.I_AM_A_TEAPOT;

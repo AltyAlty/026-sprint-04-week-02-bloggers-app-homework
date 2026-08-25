@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { CommentsService } from '../comments/comments.service';
 import { BlogsRepository } from '../../infrastructure/blogs/blogs.repository';
@@ -6,6 +6,7 @@ import { PostsRepository } from '../../infrastructure/posts/posts.repository';
 import { NewestPostLikeListOutputDTO } from '../../api/posts/output-dto/newest-post-like-list.output-dto';
 import { PostOutputDTO } from '../../api/posts/output-dto/post.output-dto';
 import { PostLikeStatusOutputDTO } from '../../api/posts/output-dto/post-like-status.output-dto';
+import { DomainException, DomainExceptionCode } from '../../../../core/exceptions/domain/domain.exception';
 import { BlogDocumentType } from '../../domain/blogs/document-types/blog.document-type';
 import { PostDocumentType } from '../../domain/posts/document-types/post.document-type';
 import { PostLikeDataDocumentType } from '../../domain/posts/document-types/post-like-data.document-type';
@@ -27,39 +28,56 @@ export class PostsService {
   ) {}
 
   /*Метод для создания поста.*/
-  public async create(dto: CreatePostDTO): Promise<string> {
+  public async create(dto: CreatePostDTO): Promise<PostOutputDTO> {
     /*Просим репозиторий "BlogsRepository" найти блог по ID.*/
     const blog: BlogDocumentType | null = await this.blogsRepository.findById(dto.blogId);
+
     /*Если блог не был найден, то выбрасываем исключение с информацией об этом.*/
-    if (!blog) throw new NotFoundException('Blog not found');
+    if (!blog)
+      throw new DomainException({
+        code: DomainExceptionCode.BlogNotFoundWhilePostCreating,
+        message: 'Blog to create a post not found',
+        field: 'blogId',
+      });
+
     /*Если блог не был найден, то просим модель "PostModel" создать пост.*/
     const post: PostDocumentType = this.PostModel.createInstance({ ...dto, blogName: blog.name });
     /*Просим репозиторий "PostsRepository" сохранить пост в БД.*/
     await this.postsRepository.save(post);
-    /*Возвращаем ID созданного поста.*/
-    return post.id;
+    /*Преобразовываем пост из БД в подготовленный для отправки клиенту пост и возвращаем его.*/
+    return PostOutputDTO.mapFromPostDocumentTypeToPostOutputDTO(post, PostLikeStatusOutputDTO.None, []);
   }
 
   /*Метод для создания поста в блоге.*/
-  public async createForBlog(dto: CreatePostForBlogDTO, blogId: string): Promise<string> {
+  public async createForBlog(dto: CreatePostForBlogDTO, blogId: string): Promise<PostOutputDTO> {
     /*Просим репозиторий "BlogsRepository" найти блог по ID.*/
     const blog: BlogDocumentType | null = await this.blogsRepository.findById(blogId);
+
     /*Если блог не был найден, то выбрасываем исключение с информацией об этом.*/
-    if (!blog) throw new NotFoundException('Blog not found');
+    if (!blog)
+      throw new DomainException({
+        code: DomainExceptionCode.BlogNotFoundWhilePostCreating,
+        message: 'Blog to create a post not found',
+        field: 'blogId',
+      });
+
     /*Если блог не был найден, то просим модель "PostModel" создать пост в блоге.*/
     const post: PostDocumentType = this.PostModel.createInstance({ ...dto, blogId, blogName: blog.name });
     /*Просим репозиторий "PostsRepository" сохранить пост в БД.*/
     await this.postsRepository.save(post);
-    /*Возвращаем ID созданного поста.*/
-    return post.id;
+    /*Преобразовываем пост из БД в подготовленный для отправки клиенту пост и возвращаем его.*/
+    return PostOutputDTO.mapFromPostDocumentTypeToPostOutputDTO(post, PostLikeStatusOutputDTO.None, []);
   }
 
   /*Метод для поиска поста по ID.*/
   public async findById(id: string, userId?: string): Promise<PostOutputDTO> {
     /*Просим репозиторий "PostsRepository" найти пост по ID в БД.*/
     const post: PostDocumentType | null = await this.postsRepository.findById(id);
+
     /*Если пост не был найден, то выбрасываем исключение с информацией об этом.*/
-    if (!post) throw new NotFoundException('Post not found');
+    if (!post)
+      throw new DomainException({ code: DomainExceptionCode.PostNotFound, message: 'Post not found', field: 'id' });
+
     /*Если пост был найден, то формируем статус лайка поста.*/
     let likeStatus: PostLikeStatusOutputDTO = PostLikeStatusOutputDTO.None;
 
@@ -89,8 +107,15 @@ export class PostsService {
   public async updateById(id: string, dto: UpdatePostDTO): Promise<void> {
     /*Просим сервис "PostsService" найти пост по ID в БД.*/
     const post: PostDocumentType | null = await this.findByIdWithoutExceptions(id);
+
     /*Если пост не был найден, то выбрасываем исключение с информацией об этом.*/
-    if (!post) throw new NotFoundException('Post not found');
+    if (!post)
+      throw new DomainException({
+        code: DomainExceptionCode.PostNotFoundWhileUpdating,
+        message: 'Post to update not found',
+        field: 'id',
+      });
+
     /*Если пост был найден, то изменяем его.*/
     post.update(dto);
     /*Просим репозиторий "PostsRepository" сохранить измененный пост.*/
@@ -101,8 +126,15 @@ export class PostsService {
   public async markAsDeletedByID(id: string) {
     /*Просим сервис "PostsService" найти пост по ID в БД.*/
     const post: PostDocumentType | null = await this.findByIdWithoutExceptions(id);
+
     /*Если пост не был найден, то выбрасываем исключение с информацией об этом.*/
-    if (!post) throw new NotFoundException('Post not found');
+    if (!post)
+      throw new DomainException({
+        code: DomainExceptionCode.PostNotFoundWhileDeleting,
+        message: 'Post to delete not found',
+        field: 'id',
+      });
+
     /*Если пост был найден, то помечаем его как удаленный.*/
     post.markAsDeleted();
     /*Просим репозиторий "PostsRepository" сохранить удаленный пост.*/
@@ -113,8 +145,15 @@ export class PostsService {
   public async deleteById(id: string): Promise<void> {
     /*Просим сервис "PostsService" найти пост по ID в БД.*/
     const post: PostDocumentType | null = await this.findByIdWithoutExceptions(id);
+
     /*Если пост не был найден, то выбрасываем исключение с информацией об этом.*/
-    if (!post) throw new NotFoundException('Post not found');
+    if (!post)
+      throw new DomainException({
+        code: DomainExceptionCode.PostNotFoundWhileDeleting,
+        message: 'Post to delete not found',
+        field: 'id',
+      });
+
     /*Если пост был найден, то просим репозиторий "PostsRepository" удалить пост по ID в БД.*/
     await this.postsRepository.deleteById(id);
     /*Просим сервис "CommentsService" удалить комментарии по ID поста.*/

@@ -31,8 +31,8 @@ export class JwtAuthStrategy extends PassportStrategy(Strategy, 'jwt') {
     /*Если payload из JWT не был валидирован, то выбрасываем исключение "DomainException" с информацией об этом.*/
     if (!user) {
       throw new DomainException({
-        code: DomainExceptionCode.InvalidJwtPayload,
-        message: 'Invalid access token payload',
+        code: DomainExceptionCode.InvalidAccessJwtPayload,
+        message: 'Invalid access JWT payload',
         field: 'authorization',
       });
     }

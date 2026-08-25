@@ -1,4 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { DomainException, DomainExceptionCode } from '../../../../core/exceptions/domain/domain.exception';
 import { COMMENT_VALIDATION_CONSTRAINTS } from '../../../../core/validation/constraints/comment.validation-constraints';
 import { POST_VALIDATION_CONSTRAINTS } from '../../../../core/validation/constraints/post.validation-constraints';
 import { CommentDocumentType } from './document-types/comment.document-type';
@@ -62,7 +63,13 @@ export class Comment {
 
   /*Метод для soft удаления комментария.*/
   public markAsDeleted(): void {
-    if (this.deletedAt !== null) throw new Error('Comment is already deleted');
+    if (this.deletedAt !== null)
+      throw new DomainException({
+        code: DomainExceptionCode.CommentAlreadyMarkedAsDeleted,
+        message: 'Comment is already marked as deleted',
+        field: '',
+      });
+
     this.deletedAt = new Date();
   }
 }

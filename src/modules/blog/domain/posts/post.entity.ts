@@ -1,4 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { DomainException, DomainExceptionCode } from '../../../../core/exceptions/domain/domain.exception';
 import { BLOG_VALIDATION_CONSTRAINTS } from '../../../../core/validation/constraints/blog.validation-constraints';
 import { POST_VALIDATION_CONSTRAINTS } from '../../../../core/validation/constraints/post.validation-constraints';
 import { PostDocumentType } from './document-types/post.document-type';
@@ -90,7 +91,13 @@ export class Post {
 
   /*Метод для soft удаления поста.*/
   public markAsDeleted(): void {
-    if (this.deletedAt !== null) throw new Error('Post is already deleted');
+    if (this.deletedAt !== null)
+      throw new DomainException({
+        code: DomainExceptionCode.PostAlreadyMarkedAsDeleted,
+        message: 'Post is already marked as deleted',
+        field: '',
+      });
+
     this.deletedAt = new Date();
   }
 }

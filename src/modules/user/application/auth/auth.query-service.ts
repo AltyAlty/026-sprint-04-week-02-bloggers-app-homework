@@ -18,8 +18,8 @@ export class AuthQueryService {
     /*Если пользователь не был найден, то выбрасываем исключение с информацией об этом.*/
     if (!user)
       throw new DomainException({
-        code: DomainExceptionCode.UserNotFoundByWrongParameter,
-        message: 'User not found',
+        code: DomainExceptionCode.UserNotFoundWhileGettingAuthData,
+        message: 'User to get auth data not found',
         field: 'id',
       });
 

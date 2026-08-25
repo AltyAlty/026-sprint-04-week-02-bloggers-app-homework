@@ -1,7 +1,7 @@
 import { createParamDecorator, ExecutionContext } from '@nestjs/common';
 import { Request } from 'express';
 import { DomainException, DomainExceptionCode } from '../../../../../../core/exceptions/domain/domain.exception';
-import { UserLocalAuthContextDTO } from '../../../../../../core/guards/local/dto/user-local-auth-context.dto';
+import { UserLocalAuthContextDTO } from '../../../../../../core/guards/local-auth/dto/user-local-auth-context.dto';
 
 /*Кастомный декоратор для получения из объекта запроса данных о пользователе.*/
 export const ExtractUserDataFromRequest = createParamDecorator(
@@ -14,8 +14,8 @@ export const ExtractUserDataFromRequest = createParamDecorator(
     /*Если данные о пользователе не были найдены, то выбрасываем исключение "DomainException" с информацией об этом.*/
     if (!user)
       throw new DomainException({
-        code: DomainExceptionCode.NoUserDataInRequest,
-        message: 'No user data in request',
+        code: DomainExceptionCode.NoUserDataToExtractInRequest,
+        message: 'No user data to extract in request',
         field: 'user',
       });
 

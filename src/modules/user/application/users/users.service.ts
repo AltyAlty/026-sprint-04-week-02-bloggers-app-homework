@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Argon2Service } from '../../../../core/security/cryptography/argon2.service';
 import { AuthRepository } from '../../infrastructure/auth/auth.repository';
@@ -33,7 +33,7 @@ export class UsersService {
     /*Если пользователь был найден, то выбрасываем исключение с информацией об этом.*/
     if (user)
       throw new DomainException({
-        code: DomainExceptionCode.CannotCreateAlreadyExistedUser,
+        code: DomainExceptionCode.NotUniqueLoginToCreateUser,
         message: 'Login must be unique',
         field: 'login',
       });
@@ -44,7 +44,7 @@ export class UsersService {
     /*Если пользователь был найден, то выбрасываем исключение с информацией об этом.*/
     if (user)
       throw new DomainException({
-        code: DomainExceptionCode.CannotCreateAlreadyExistedUser,
+        code: DomainExceptionCode.NotUniqueEmailToCreateUser,
         message: 'Email must be unique',
         field: 'email',
       });
@@ -60,14 +60,14 @@ export class UsersService {
   }
 
   /*Метод для создания подтвержденного пользователя.*/
-  public async createConfirmedUser(dto: CreateUserDTO): Promise<string> {
+  public async createConfirmedUser(dto: CreateUserDTO): Promise<UserOutputDTO> {
     /*Просим сервис "UsersService" найти пользователя по логину без выброса исключений.*/
     let user: UserDocumentType | null = await this.findByLoginWithoutExceptions(dto.login);
 
     /*Если пользователь был найден, то выбрасываем исключение с информацией об этом.*/
     if (user)
       throw new DomainException({
-        code: DomainExceptionCode.CannotCreateAlreadyExistedUser,
+        code: DomainExceptionCode.NotUniqueLoginToCreateUser,
         message: 'Login must be unique',
         field: 'login',
       });
@@ -78,7 +78,7 @@ export class UsersService {
     /*Если пользователь был найден, то выбрасываем исключение с информацией об этом.*/
     if (user)
       throw new DomainException({
-        code: DomainExceptionCode.CannotCreateAlreadyExistedUser,
+        code: DomainExceptionCode.NotUniqueEmailToCreateUser,
         message: 'Email must be unique',
         field: 'email',
       });
@@ -89,17 +89,7 @@ export class UsersService {
     user = this.UserModel.createInstance({ login: dto.login, email: dto.email, passwordHash }, true);
     /*Просим репозиторий "UsersRepository" сохранить пользователя в БД.*/
     await this.usersRepository.save(user);
-    /*Возвращаем ID созданного пользователя.*/
-    return user.id;
-  }
-
-  /*Метод для поиска пользователя по ID.*/
-  public async findById(id: string): Promise<UserOutputDTO> {
-    /*Просим репозиторий "UsersRepository" найти пользователя по ID в БД.*/
-    const user: UserDocumentType | null = await this.usersRepository.findById(id);
-    /*Если пользователь не был найден, то выбрасываем исключение с информацией об этом.*/
-    if (!user) throw new NotFoundException('User not found');
-    /*Если пользователь был найден, то преобразовываем пользователя из БД в подготовленного для отправки клиенту
+    /*Преобразовываем пользователя из БД в подготовленного для отправки клиенту
     пользователя и возвращаем его.*/
     return UserOutputDTO.mapFromUserDocumentTypeToUserOutputDTO(user);
   }
@@ -114,17 +104,6 @@ export class UsersService {
   public async findByLoginWithoutExceptions(login: string): Promise<UserDocumentType | null> {
     /*Просим репозиторий "UsersRepository" найти пользователя по логину в БД.*/
     return await this.usersRepository.findByLogin(login);
-  }
-
-  /*Метод для поиска пользователя по email.*/
-  public async findByEmail(email: string): Promise<UserOutputDTO> {
-    /*Просим репозиторий "UsersRepository" найти пользователя по email в БД.*/
-    const user: UserDocumentType | null = await this.usersRepository.findByEmail(email);
-    /*Если пользователь не был найден, то выбрасываем исключение с информацией об этом.*/
-    if (!user) throw new NotFoundException('User not found');
-    /*Если пользователь был найден, то преобразовываем пользователя из БД в подготовленного для отправки клиенту
-    пользователя и возвращаем его.*/
-    return UserOutputDTO.mapFromUserDocumentTypeToUserOutputDTO(user);
   }
 
   /*Метод для поиска пользователя по логину или email без выброса исключений.*/
@@ -157,16 +136,35 @@ export class UsersService {
 
     /*Если срок действия кода подтверждения регистрации пользователя истек, то выбрасываем исключение с информацией об
     этом.*/
-    if (emailConfirmation.expirationDate <= new Date()) throw new BadRequestException('Confirmation code is expired');
+    if (emailConfirmation.expirationDate <= new Date())
+      throw new DomainException({
+        code: DomainExceptionCode.ExpiredUserRegistrationConfirmationCode,
+        message: 'Confirmation code is expired',
+        field: 'code',
+      });
+
     /*Если данные о подтверждении регистрации пользователя были найдены и срок действия кода подтверждения регистрации
     пользователя не истек, то получаем ID пользователя.*/
     const userId: string = emailConfirmation.userId;
     /*Просим сервис "UsersService" найти пользователя по ID без выброса исключений.*/
     const user: UserDocumentType | null = await this.findByIdWithoutExceptions(userId);
+
     /*Если пользователь не был найден, то выбрасываем исключение с информацией об этом.*/
-    if (!user) throw new BadRequestException('User not found');
+    if (!user)
+      throw new DomainException({
+        code: DomainExceptionCode.UserNotFoundWhileRegistrationConfirmation,
+        message: 'User to confirm registration not found',
+        field: 'id',
+      });
+
     /*Если регистрация пользователя уже была подтверждена, то выбрасываем исключение с информацией об этом.*/
-    if (user.isConfirmed) throw new BadRequestException('Registration has already been confirmed');
+    if (user.isConfirmed)
+      throw new DomainException({
+        code: DomainExceptionCode.AlreadyConfirmedUserRegistration,
+        message: 'Registration has already been confirmed',
+        field: 'code',
+      });
+
     /*Если пользователь был найден и его регистрация еще не была подтверждена, то подтверждаем регистрацию
     пользователя.*/
     user.confirmUser();
@@ -186,19 +184,35 @@ export class UsersService {
 
     /*Если данные о коде восстановления пароля пользователя не были найдены, то выбрасываем исключение с информацией об
     этом.*/
-    if (!passwordRecoveryCodeData) throw new BadRequestException('Field "recoveryCode" is invalid');
+    if (!passwordRecoveryCodeData)
+      throw new DomainException({
+        code: DomainExceptionCode.InvalidPasswordRecoveryCode,
+        message: 'Password recovery code is invalid',
+        field: 'recoveryCode',
+      });
 
     /*Если срок действия кода восстановления пароля пользователя истек, то выбрасываем исключение с информацией об
     этом.*/
     if (passwordRecoveryCodeData.expirationDate <= new Date())
-      throw new BadRequestException('Password recovery code is expired');
+      throw new DomainException({
+        code: DomainExceptionCode.ExpiredPasswordRecoveryCode,
+        message: 'Password recovery code is expired',
+        field: 'recoveryCode',
+      });
 
     /*Если данные о коде восстановления пароля пользователя были найдены, то получаем ID пользователя.*/
     const userId: string = passwordRecoveryCodeData.userId;
     /*Просим сервис "UsersService" найти пользователя по ID без выброса исключений.*/
     const user: UserDocumentType | null = await this.findByIdWithoutExceptions(userId);
+
     /*Если пользователь не был найден, то выбрасываем исключение с информацией об этом.*/
-    if (!user) throw new BadRequestException('User not found');
+    if (!user)
+      throw new DomainException({
+        code: DomainExceptionCode.UserNotFoundWhilePasswordRecovery,
+        message: 'User to recover password not found',
+        field: 'code',
+      });
+
     /*Если пользователь был найден, то просим сервис "Argon2Service" сгенерировать хеш для пароля.*/
     const passwordHash: string = await this.argon2Service.generatePasswordHash(dto.password);
     /*Изменяем хеш для пароля пользователя.*/
@@ -214,8 +228,15 @@ export class UsersService {
   public async markAsDeleted(id: string) {
     /*Просим сервис "UsersService" найти пользователя по ID без выброса исключений.*/
     const user: UserDocumentType | null = await this.findByIdWithoutExceptions(id);
+
     /*Если пользователь не был найден, то выбрасываем исключение с информацией об этом.*/
-    if (!user) throw new NotFoundException('User not found');
+    if (!user)
+      throw new DomainException({
+        code: DomainExceptionCode.UserNotFoundWhileDeleting,
+        message: 'User to delete not found',
+        field: 'code',
+      });
+
     /*Если пользователь был найден, то помечаем его как удаленного.*/
     user.markAsDeleted();
     /*Просим репозиторий "UsersRepository" сохранить удаленного пользователя в БД.*/
@@ -226,8 +247,15 @@ export class UsersService {
   public async delete(id: string): Promise<void> {
     /*Просим сервис "UsersService" найти пользователя по ID без выброса исключений.*/
     const user: UserDocumentType | null = await this.findByIdWithoutExceptions(id);
+
     /*Если пользователь не был найден, то выбрасываем исключение с информацией об этом.*/
-    if (!user) throw new NotFoundException('User not found');
+    if (!user)
+      throw new DomainException({
+        code: DomainExceptionCode.UserNotFoundWhileDeleting,
+        message: 'User to delete not found',
+        field: 'code',
+      });
+
     /*Если пользователь был найден, то просим репозиторий "UsersRepository" удалить пользователя по ID в БД.*/
     await this.usersRepository.deleteById(id);
   }

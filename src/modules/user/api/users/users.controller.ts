@@ -50,9 +50,7 @@ export class UsersController {
   @HttpCode(HttpStatus.CREATED)
   public async createUser(@Body() body: CreateUserInputDTO): Promise<UserOutputDTO> {
     /*Просим сервис "UsersService" создать пользователя.*/
-    const userId: string = await this.usersService.createConfirmedUser(body);
-    /*Просим сервис "UsersService" найти созданного пользователя по ID.*/
-    return await this.usersService.findById(userId);
+    return await this.usersService.createConfirmedUser(body);
   }
 
   /*002. GET-запрос по поиску пользователей с пагинацией, используя query-параметры.*/
@@ -76,7 +74,7 @@ export class UsersController {
 
   /*003. DELETE-запрос по удалению пользователя по ID, используя URI-параметры.*/
   @ApiOperation({ summary: 'Delete a user by ID' })
-  @ApiNoContentResponse({ description: 'No content' })
+  @ApiNoContentResponse({ description: 'The user has been deleted' })
   @ApiNotFoundResponse({ description: 'The user does not exist', type: ErrorsMessagesSwaggerType })
   @ApiUnauthorizedResponse({
     description: 'Wrong authorization type chosen or the basic auth credentials are incorrect',

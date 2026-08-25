@@ -8,7 +8,7 @@ import { Argon2Service } from '../../../../core/security/cryptography/argon2.ser
 import { UsersService } from '../users/users.service';
 import { AuthRepository } from '../../infrastructure/auth/auth.repository';
 import { DomainException, DomainExceptionCode } from '../../../../core/exceptions/domain/domain.exception';
-import { UserLocalAuthContextDTO } from '../../../../core/guards/local/dto/user-local-auth-context.dto';
+import { UserLocalAuthContextDTO } from '../../../../core/guards/local-auth/dto/user-local-auth-context.dto';
 import { SETTINGS } from '../../../../core/settings/settings';
 import { EmailConfirmationDocumentType } from '../../domain/auth/document-types/email-confirmation.document-type';
 import { PasswordRecoveryCodeDataDocumentType } from '../../domain/auth/document-types/password-recovery-code-data.document-type';
@@ -84,15 +84,15 @@ export class AuthService {
     /*Если пользователь не был найден, то выбрасываем исключение с информацией об этом.*/
     if (!user)
       throw new DomainException({
-        code: DomainExceptionCode.UserNotFoundByWrongParameter,
-        message: 'User not found',
+        code: DomainExceptionCode.UserNotFoundWhileResendingConfirmationEmail,
+        message: 'User to confirm not found',
         field: 'email',
       });
 
     /*Если регистрация пользователя уже была подтверждена, то выбрасываем исключение с информацией об этом.*/
     if (user.isConfirmed)
       throw new DomainException({
-        code: DomainExceptionCode.CannotConfirmAlreadyConfirmedUserRegistration,
+        code: DomainExceptionCode.AlreadyConfirmedUserRegistration,
         message: 'Registration has already been confirmed',
         field: 'email',
       });
