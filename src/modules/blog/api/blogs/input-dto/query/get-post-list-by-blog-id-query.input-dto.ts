@@ -1,10 +1,17 @@
+import { ApiPropertyOptional } from '@nestjs/swagger';
 import { IsEnum, IsOptional } from 'class-validator';
 import { DefaultPaginationSettingsInputDTO } from '../../../../../../core/pagination/input-dto/default-pagination-settings.input-dto';
 import { PostSortFieldQueryInputDTO } from '../../../posts/input-dto/query/post-sort-field-query.input-dto';
 
 /*Input DTO для query-параметров при поиске постов по ID блога.*/
 export class GetPostListByBlogIdQueryInputDTO extends DefaultPaginationSettingsInputDTO {
-  @IsOptional()
+  @ApiPropertyOptional({
+    enum: PostSortFieldQueryInputDTO,
+    enumName: 'PostSortFieldQueryInputDTO',
+    default: PostSortFieldQueryInputDTO.CreatedAt,
+    description: 'Term to sort by',
+  })
   @IsEnum(PostSortFieldQueryInputDTO)
+  @IsOptional()
   sortBy: PostSortFieldQueryInputDTO = PostSortFieldQueryInputDTO.CreatedAt;
 }

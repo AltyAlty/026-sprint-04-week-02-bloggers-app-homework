@@ -74,7 +74,7 @@ mongod --dbpath ..\..\..\..\..\DevProjects\IT-IncubatorBackEndProjects\026-sprin
 8. Нажать "Save".
 9. Выбрать соединение и нажать "Connect".
 
-Создание БД MongoDB локально с помощью Docker:
+Создание БД MongoDB локально при помощи Docker:
 0. Просмотреть инструкцию https://docs.google.com/document/d/1VPkumb8yHz6W4SH6suxjstE89qhLWZbHrv6OF8Je_Nc/edit?tab=t.0.
 1. Скачать Docker Desktop с сайта docker.com/products/docker-desktop.
 2. Установить и запустить Docker Desktop.

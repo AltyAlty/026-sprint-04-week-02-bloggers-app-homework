@@ -9,6 +9,6 @@ export function appSetup(app: INestApplication): void {
   pipesSetup(app);
   /*Устанавливаем глобальный префикс ко всем маршрутам приложения.*/
   globalPrefixSetup(app);
-  /*Генерируем документацию Swagger.*/
+  /*Генерируем Swagger-документацию.*/
   swaggerSetup(app);
 }

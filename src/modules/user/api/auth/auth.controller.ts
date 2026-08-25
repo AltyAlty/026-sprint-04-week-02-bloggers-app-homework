@@ -1,7 +1,17 @@
 import { Body, Controller, Get, HttpCode, HttpStatus, Post, UseGuards } from '@nestjs/common';
+import {
+  ApiBadRequestResponse,
+  ApiBearerAuth,
+  ApiNoContentResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+  ApiUnauthorizedResponse,
+} from '@nestjs/swagger';
 import { AuthService } from '../../application/auth/auth.service';
 import { UsersService } from '../../application/users/users.service';
 import { AuthQueryService } from '../../application/auth/auth.query-service';
+import { ErrorsMessagesSwaggerType } from '../../../../core/validation/types/errors-messages.type';
 import { AuthUserByLoginOrEmailInputDTO } from './input-dto/query/auth-user-by-login-or-email.input-dto';
 import { ConfirmUserByCodeInputDTO } from './input-dto/query/confirm-user-by-code.input-dto';
 import { RegisterUserInputDTO } from './input-dto/query/register-user.input-dto';
@@ -18,6 +28,7 @@ import { SETTINGS } from '../../../../core/settings/settings';
 import { ExtractUserDataFromRequest } from './decorators/param-extraction/extract-user-data-from-request.param-decorator';
 
 /*Контроллер для работы с аутентификацией и авторизацией.*/
+@ApiTags('Auth')
 @Controller(SETTINGS.AUTH_PREFIX)
 export class AuthController {
   constructor(
@@ -27,6 +38,15 @@ export class AuthController {
   ) {}
 
   /*001. POST-запрос по регистрации пользователя.*/
+  @ApiOperation({ summary: 'Register a user' })
+  @ApiNoContentResponse({
+    description:
+      'User account has been created. An email with a code to complete the registration will be sent to the user',
+  })
+  @ApiBadRequestResponse({
+    description: 'The input data is invalid or the user already exists',
+    type: ErrorsMessagesSwaggerType,
+  })
   @Post(SETTINGS.REGISTER_USER_PATH)
   @HttpCode(HttpStatus.NO_CONTENT)
   public async registerUser(@Body() body: RegisterUserInputDTO): Promise<void> {
@@ -35,6 +55,12 @@ export class AuthController {
   }
 
   /*002. POST-запрос по повторной отправке письма для подтверждения регистрации пользователя.*/
+  @ApiOperation({ summary: 'Resend an email to confirm a user registration' })
+  @ApiNoContentResponse({ description: 'An email with a code to complete the registration will be resent to the user' })
+  @ApiBadRequestResponse({
+    description: 'The email is invalid, the user has never registered or the user is already registered',
+    type: ErrorsMessagesSwaggerType,
+  })
   @Post(SETTINGS.RESEND_CONFIRMATION_EMAIL_PATH)
   @HttpCode(HttpStatus.NO_CONTENT)
   public async resendConfirmationEmail(@Body() body: ResendConfirmationEmailInputDTO): Promise<void> {
@@ -43,6 +69,13 @@ export class AuthController {
   }
 
   /*003. POST-запрос по подтверждению регистрации пользователя по коду подтверждения регистрации пользователя.*/
+  @ApiOperation({ summary: 'Confirm a user registration by a confirmation code' })
+  @ApiNoContentResponse({ description: 'The user registration has been confirmed' })
+  @ApiBadRequestResponse({
+    description:
+      'The confirmation code is invalid or expired, the user has never registered or the user is already registered',
+    type: ErrorsMessagesSwaggerType,
+  })
   @Post(SETTINGS.CONFIRM_USER_BY_CODE_PATH)
   @HttpCode(HttpStatus.NO_CONTENT)
   public async confirmUserByCode(@Body() body: ConfirmUserByCodeInputDTO): Promise<void> {
@@ -52,6 +85,12 @@ export class AuthController {
   }
 
   /*004. POST-запрос по отправке письма с кодом восстановления пароля пользователя.*/
+  @ApiOperation({ summary: 'Send a password recovery code' })
+  @ApiNoContentResponse({
+    description:
+      'An email with a password recovery code will be sent to the user (even if the user is not registered to prevent email detection)',
+  })
+  @ApiBadRequestResponse({ description: 'The email is invalid', type: ErrorsMessagesSwaggerType })
   @Post(SETTINGS.SEND_PASSWORD_RECOVERY_CODE_PATH)
   @HttpCode(HttpStatus.NO_CONTENT)
   public async sendPasswordRecoveryCode(@Body() body: SendPasswordRecoveryCodeInputDTO): Promise<void> {
@@ -60,6 +99,12 @@ export class AuthController {
   }
 
   /*005. POST-запрос по установлению нового пароля пользователя по коду восстановления пароля пользователя.*/
+  @ApiOperation({ summary: 'Set a new password by a password recovery code' })
+  @ApiNoContentResponse({ description: `The user's password has been updated` })
+  @ApiBadRequestResponse({
+    description: 'The password recovery code is invalid or expired, the password is invalid or the user does not exist',
+    type: ErrorsMessagesSwaggerType,
+  })
   @Post(SETTINGS.SET_NEW_PASSWORD_BY_PASSWORD_RECOVERY_CODE_PATH)
   @HttpCode(HttpStatus.NO_CONTENT)
   public async setNewPasswordByPasswordRecoveryCode(
@@ -70,6 +115,13 @@ export class AuthController {
   }
 
   /*006. POST-запрос по аутентификации пользователя по логину или email и паролю.*/
+  @ApiOperation({ summary: 'Login a user by a login or an email' })
+  @ApiOkResponse({ description: 'An access token has been sent to the user', type: AuthUserByLoginOrEmailOutputDTO })
+  @ApiBadRequestResponse({ description: 'The auth credentials are invalid', type: ErrorsMessagesSwaggerType })
+  @ApiUnauthorizedResponse({
+    description: 'The password is incorrect or the user does not exist',
+    type: ErrorsMessagesSwaggerType,
+  })
   @Post(SETTINGS.AUTH_USER_BY_LOGIN_OR_EMAIL_PATH)
   @HttpCode(HttpStatus.OK)
   /*Подключаем гард для аутентификации по логину и паролю.*/
@@ -83,6 +135,11 @@ export class AuthController {
   }
 
   /*007. GET-запрос по получению данных пользователя по AT.*/
+  @ApiOperation({ summary: 'Get auth user data by access token' })
+  @ApiOkResponse({ description: 'Auth data about the user has been sent to the user' })
+  @ApiBadRequestResponse({ description: 'The user does not exist', type: ErrorsMessagesSwaggerType })
+  @ApiUnauthorizedResponse({ description: 'The access token is invalid', type: ErrorsMessagesSwaggerType })
+  @ApiBearerAuth()
   @Get(SETTINGS.GET_USER_DATA_BY_ACCESS_TOKEN_PATH)
   @HttpCode(HttpStatus.OK)
   /*Подключаем гард для авторизации по JWT.*/

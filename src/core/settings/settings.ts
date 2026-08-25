@@ -7,6 +7,8 @@ export const SETTINGS = {
   DB_NAME: process.env.DB_NAME || '026-s-04-w-02-bloggers-app-hw',
   TEST_DB_NAME: process.env.DB_NAME || '026-s-04-w-02-bloggers-app-hw-test',
 
+  APP_NAME_FOR_SWAGGER: 'Bloggers App Swagger API',
+
   BASIC_AUTH_ADMIN_LOGIN: process.env.BASIC_AUTH_ADMIN_LOGIN,
   BASIC_AUTH_ADMIN_PASSWORD: process.env.BASIC_AUTH_ADMIN_PASSWORD,
   AT_SECRET: String(process.env.AT_SECRET),
@@ -53,6 +55,7 @@ export const SETTINGS = {
   TESTING_PREFIX: 'testing',
   CLEAR_DB_PATH: 'all-data',
 
+  APP_NAME_FOR_NOTIFICATION_MODULE: '"Bloggers App"',
   EMAIL: process.env.EMAIL,
   EMAIL_PASS: process.env.EMAIL_PASS,
   EMAIL_APP_PASS: process.env.EMAIL_APP_PASS,

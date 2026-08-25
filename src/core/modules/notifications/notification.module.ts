@@ -20,11 +20,11 @@ import { SETTINGS } from '../../settings/settings';
       },
       /*Настройка отправителя по умолчанию.*/
       defaults: {
-        from: `"Bloggers Backend App" <${SETTINGS.EMAIL}>`,
+        from: `${SETTINGS.APP_NAME_FOR_NOTIFICATION_MODULE} <${SETTINGS.EMAIL}>`,
       },
     }),
   ],
   providers: [EmailService],
   exports: [EmailService],
 })
-export class NotificationsModule {}
+export class NotificationModule {}

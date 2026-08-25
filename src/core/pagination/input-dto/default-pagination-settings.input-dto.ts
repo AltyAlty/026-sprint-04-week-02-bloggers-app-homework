@@ -1,28 +1,37 @@
+import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsEnum, IsInt, IsOptional, Min } from 'class-validator';
 import { SortDirectionInputDTO } from './sort-direction.input-dto';
 
 /*Input DTO для объекта с настройками пагинации по умолчанию.*/
 export class DefaultPaginationSettingsInputDTO {
-  @Type(() => Number)
-  @IsOptional()
-  @IsInt()
+  @ApiPropertyOptional({ default: 1, description: 'Page number' })
   @Min(1)
+  @IsInt()
+  @Type((): NumberConstructor => Number)
+  @IsOptional()
   pageNumber: number = 1;
 
-  @Type(() => Number)
-  @IsOptional()
-  @IsInt()
+  @ApiPropertyOptional({ default: 10, description: 'Page size' })
   @Min(1)
+  @IsInt()
+  @Type((): NumberConstructor => Number)
+  @IsOptional()
   pageSize: number = 10;
 
-  @IsOptional()
+  @ApiPropertyOptional({
+    enum: SortDirectionInputDTO,
+    enumName: 'SortDirectionInputDTO',
+    default: SortDirectionInputDTO.Desc,
+    description: 'Sorting direction',
+  })
   @IsEnum(SortDirectionInputDTO)
+  @IsOptional()
   sortDirection: SortDirectionInputDTO = SortDirectionInputDTO.Desc;
 
   /*Метод для подсчета сколько записей надо пропустить перед тем, как начать отдавать запрошенную страницу
-  "pageNumber"*/
-  public calculateSkip() {
+  "pageNumber".*/
+  public calculateSkip(): number {
     return (this.pageNumber - 1) * this.pageSize;
   }
 }

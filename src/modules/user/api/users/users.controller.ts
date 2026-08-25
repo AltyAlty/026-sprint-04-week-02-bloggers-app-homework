@@ -1,16 +1,31 @@
 import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, Post, Query, UseGuards } from '@nestjs/common';
-import { ApiParam } from '@nestjs/swagger';
+import {
+  ApiBadRequestResponse,
+  ApiBasicAuth,
+  ApiCreatedResponse,
+  ApiNoContentResponse,
+  ApiNotFoundResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiParam,
+  ApiTags,
+  ApiUnauthorizedResponse,
+} from '@nestjs/swagger';
 import { UsersService } from '../../application/users/users.service';
 import { UsersQueryService } from '../../application/users/users.query-service';
+import { ErrorsMessagesSwaggerType } from '../../../../core/validation/types/errors-messages.type';
 import { CreateUserInputDTO } from './input-dto/create-user.input-dto';
 import { GetUserListQueryInputDTO } from './input-dto/query/get-user-list-query.input-dto';
 import { PaginationMetaDataOutputDTO } from '../../../../core/pagination/output-dto/pagination-meta-data.output-dto';
+import { PaginatedUserListOutputDTO } from './output-dto/paginated-user-list.output-dto';
 import { UserOutputDTO } from './output-dto/user.output-dto';
 import { UserListOutputDTO } from './output-dto/user-list.output-dto';
 import { BasicAuthGuard } from '../../../../core/guards/basic-auth/basic-auth.guard';
 import { SETTINGS } from '../../../../core/settings/settings';
 
 /*Контроллер для пользователей.*/
+@ApiTags('Users')
+@ApiBasicAuth()
 @Controller(SETTINGS.USERS_PREFIX)
 /*Подключаем гард для basic авторизации ко всем методам контроллера.*/
 @UseGuards(BasicAuthGuard)
@@ -21,6 +36,16 @@ export class UsersController {
   ) {}
 
   /*001. POST-запрос по созданию пользователя.*/
+  @ApiOperation({ summary: 'Create a user' })
+  @ApiCreatedResponse({ type: UserOutputDTO, description: 'Returns the created user' })
+  @ApiBadRequestResponse({
+    description: 'The input data is invalid or the user already exists',
+    type: ErrorsMessagesSwaggerType,
+  })
+  @ApiUnauthorizedResponse({
+    description: 'Wrong authorization type chosen or the basic auth credentials are incorrect',
+    type: ErrorsMessagesSwaggerType,
+  })
   @Post(SETTINGS.CREATE_USER_PATH)
   @HttpCode(HttpStatus.CREATED)
   public async createUser(@Body() body: CreateUserInputDTO): Promise<UserOutputDTO> {
@@ -31,7 +56,17 @@ export class UsersController {
   }
 
   /*002. GET-запрос по поиску пользователей с пагинацией, используя query-параметры.*/
+  @ApiOperation({ summary: 'Get a list of users with pagination' })
+  @ApiOkResponse({
+    type: PaginatedUserListOutputDTO,
+    description: 'Returns a list of users with pagination',
+  })
+  @ApiUnauthorizedResponse({
+    description: 'Wrong authorization type chosen or the basic auth credentials are incorrect',
+    type: ErrorsMessagesSwaggerType,
+  })
   @Get(SETTINGS.GET_USER_LIST_PATH)
+  @HttpCode(HttpStatus.OK)
   public async getUserList(
     @Query() query: GetUserListQueryInputDTO
   ): Promise<PaginationMetaDataOutputDTO<UserListOutputDTO>> {
@@ -40,7 +75,14 @@ export class UsersController {
   }
 
   /*003. DELETE-запрос по удалению пользователя по ID, используя URI-параметры.*/
-  @ApiParam({ name: 'id' })
+  @ApiOperation({ summary: 'Delete a user by ID' })
+  @ApiNoContentResponse({ description: 'No content' })
+  @ApiNotFoundResponse({ description: 'The user does not exist', type: ErrorsMessagesSwaggerType })
+  @ApiUnauthorizedResponse({
+    description: 'Wrong authorization type chosen or the basic auth credentials are incorrect',
+    type: ErrorsMessagesSwaggerType,
+  })
+  @ApiParam({ name: 'id', description: `A user's ID`, format: 'ObjectId' })
   @Delete(SETTINGS.DELETE_USER_BY_ID_PATH)
   @HttpCode(HttpStatus.NO_CONTENT)
   public async deleteUserById(@Param('id') id: string): Promise<void> {
