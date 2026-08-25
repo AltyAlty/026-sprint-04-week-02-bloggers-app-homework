@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { BlogsQueryService } from '../blogs/blogs.query-service';
+import { BlogsQueryRepository } from '../../infrastructure/blogs/blogs.query-repository';
 import { PostsQueryRepository } from '../../infrastructure/posts/posts.query-repository';
 import { GetPostListQueryInputDTO } from '../../api/posts/input-dto/query/get-post-list-query.input-dto';
 import { PaginationMetaDataOutputDTO } from '../../../../core/pagination/output-dto/pagination-meta-data.output-dto';
@@ -7,6 +7,7 @@ import { NewestPostLikeListOutputDTO } from '../../api/posts/output-dto/newest-p
 import { PostOutputDTO } from '../../api/posts/output-dto/post.output-dto';
 import { PostLikeStatusOutputDTO } from '../../api/posts/output-dto/post-like-status.output-dto';
 import { PostListOutputDTO } from '../../api/posts/output-dto/post-list.output-dto';
+import { BlogDocumentType } from '../../domain/blogs/document-types/blog.document-type';
 import { PostDocumentType } from '../../domain/posts/document-types/post.document-type';
 import { PostLikeDataDocumentType } from '../../domain/posts/document-types/post-like-data.document-type';
 import { PostListDocumentType } from '../../domain/posts/document-types/post-list.document-type';
@@ -15,7 +16,7 @@ import { PostListDocumentType } from '../../domain/posts/document-types/post-lis
 @Injectable()
 export class PostsQueryService {
   constructor(
-    private readonly blogsQueryService: BlogsQueryService,
+    private readonly blogsQueryRepository: BlogsQueryRepository,
     private readonly postsQueryRepository: PostsQueryRepository
   ) {}
 
@@ -50,8 +51,12 @@ export class PostsQueryService {
     blogId?: string,
     userId?: string
   ): Promise<PaginationMetaDataOutputDTO<PostListOutputDTO>> {
-    /*Если был указан ID блога, то просим query-сервис "BlogsQueryService" найти блог по ID.*/
-    if (blogId) await this.blogsQueryService.findById(blogId);
+    /*Если был указан ID блога, то просим query-репозиторий "BlogsQueryRepository" найти блог по ID.*/
+    if (blogId) {
+      const blog: BlogDocumentType | null = await this.blogsQueryRepository.findById(blogId);
+      /*Если блог не был найден, то выбрасываем исключение с информацией об этом.*/
+      if (!blog) throw new NotFoundException('Blog not found');
+    }
 
     /*Просим query-репозиторий "PostsQueryRepository" найти посты в БД.*/
     const { items, totalCount }: { items: PostListDocumentType; totalCount: number } =

@@ -13,4 +13,16 @@ export class CommentsRepository {
   public async save(comment: CommentDocumentType): Promise<void> {
     await comment.save();
   }
+
+  /*Метод для hard удаления комментариев по ID поста в БД.*/
+  public async deleteAllByPostId(id: string): Promise<void> {
+    /*Просим модель "CommentModel" удалить комментарии по ID поста в БД.*/
+    await this.CommentModel.deleteMany({ postId: id });
+  }
+
+  /*Метод для hard удаления комментариев по ID постов в БД.*/
+  public async deleteAllByPostIds(ids: string[]): Promise<void> {
+    /*Просим модель "CommentModel" удалить комментарии по ID постов в БД.*/
+    await this.CommentModel.deleteMany({ postId: { $in: ids } });
+  }
 }

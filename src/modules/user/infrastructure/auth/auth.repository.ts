@@ -1,6 +1,5 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { DeleteResult } from 'mongoose';
 import { EmailConfirmationDocumentType } from '../../domain/auth/document-types/email-confirmation.document-type';
 import { PasswordRecoveryCodeDataDocumentType } from '../../domain/auth/document-types/password-recovery-code-data.document-type';
 import { EmailConfirmation } from '../../domain/auth/email-confirmation.entity';
@@ -63,22 +62,16 @@ export class AuthRepository {
   }
 
   /*Метод для удаления всех данных о подтверждении регистрации пользователя по ID пользователя в БД.*/
-  public async deleteAllEmailConfirmationsByUserId(userId: string): Promise<boolean> {
+  public async deleteAllEmailConfirmationsByUserId(userId: string): Promise<void> {
     /*Просим модель "EmailConfirmationModel" удалить все данные о подтверждении регистрации пользователя по ID
     пользователя в БД.*/
-    const result: DeleteResult = await this.EmailConfirmationModel.deleteMany({ userId });
-    /*Возращаем статус операции по удалению всех данных о подтверждении регистрации пользователя по ID пользователя в
-    БД.*/
-    return result.deletedCount > 0;
+    await this.EmailConfirmationModel.deleteMany({ userId });
   }
 
   /*Метод для удаления данных о всех кодах восстановления пароля пользователя по ID пользователя в БД.*/
-  public async deleteAllRecoveryCodesDataByUserId(userId: string): Promise<boolean> {
+  public async deleteAllRecoveryCodesDataByUserId(userId: string): Promise<void> {
     /*Просим модель "PasswordRecoveryCodeDataModel" удалить данные о всех кодах восстановления пароля пользователя по ID
     пользователя в БД.*/
-    const result: DeleteResult = await this.PasswordRecoveryCodeDataModel.deleteMany({ userId });
-    /*Возращаем статус операции по удалению всех данных о всех кодах восстановления пароля пользователя по ID
-    пользователя в БД.*/
-    return result.deletedCount > 0;
+    await this.PasswordRecoveryCodeDataModel.deleteMany({ userId });
   }
 }

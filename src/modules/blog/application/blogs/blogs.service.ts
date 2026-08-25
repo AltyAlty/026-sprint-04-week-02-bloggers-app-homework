@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
+import { PostsService } from '../posts/posts.service';
 import { BlogsRepository } from '../../infrastructure/blogs/blogs.repository';
 import { BlogOutputDTO } from '../../api/blogs/output-dto/blog.output-dto';
 import { Blog } from '../../domain/blogs/blog.entity';
@@ -15,6 +16,7 @@ export class BlogsService {
   constructor(
     @InjectModel(Blog.name)
     private readonly BlogModel: BlogModelType,
+    private readonly postsService: PostsService,
     private readonly blogsRepository: BlogsRepository
   ) {}
 
@@ -76,5 +78,7 @@ export class BlogsService {
     if (!blog) throw new NotFoundException('Blog not found');
     /*Если блог был найден, то просим репозиторий "BlogsRepository" удалить блог по ID в БД.*/
     await this.blogsRepository.deleteById(id);
+    /*Просим сервис "PostsService" удалить посты по ID блога.*/
+    await this.postsService.deleteAllByBlogId(id);
   }
 }

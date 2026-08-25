@@ -12,8 +12,9 @@ Input DTO и Output DTO.
 контроллера. Указывается рядом с методом контроллера и внутри указывается описание этого метода.
 
 Декораторы "@ApiCreatedResponse()", "@ApiNotFoundResponse", "@ApiOkResponse()", "@ApiNoContentResponse()",
-"@ApiBadRequestResponse()", "@ApiUnauthorizedResponse()" - это декораторы из модуля @nestjs/swagger, которые позволяют
-описывать ответы в Swagger-документации. Указываются рядом с методом контроллера.
+"@ApiBadRequestResponse()", "@ApiUnauthorizedResponse()", "@ApiForbiddenResponse()", "@ApiInternalServerErrorResponse()"
+и "@ApiResponse()" - это декораторы из модуля @nestjs/swagger, которые позволяют описывать ответы в
+Swagger-документации. Указываются рядом с методом контроллера.
 
 Декоратор "@ApiProperty()" - это декоратор из модуля @nestjs/swagger, который позволяет описывать свойства DTO в
 Swagger-документации. Указывается рядом со свойством в DTO и внутри указывается описание этого свойства.

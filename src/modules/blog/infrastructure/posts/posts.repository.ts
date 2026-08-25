@@ -1,6 +1,5 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { DeleteResult } from 'mongoose';
 import { NewestPostLikeListOutputDTO } from '../../api/posts/output-dto/newest-post-like-list.output-dto';
 import { PostDocumentType } from '../../domain/posts/document-types/post.document-type';
 import { PostLikeDataDocumentType } from '../../domain/posts/document-types/post-like-data.document-type';
@@ -29,6 +28,12 @@ export class PostsRepository {
     return await this.PostModel.findOne({ _id: id, deletedAt: null });
   }
 
+  /*Метод для поиска постов по ID блога в БД.*/
+  public async findAllByBlogId(id: string): Promise<PostDocumentType[]> {
+    /*Просим модель "PostModel" найти посты по ID блога в БД.*/
+    return await this.PostModel.find({ blogId: id, deletedAt: null });
+  }
+
   /*Метод для поиска данных о лайке поста по ID поста и ID пользователя в БД.*/
   public async findPostLikeDataByPostIdAndUserId(
     postId: string,
@@ -54,10 +59,14 @@ export class PostsRepository {
   }
 
   /*Метод для hard удаления поста по ID в БД.*/
-  public async deleteById(id: string): Promise<boolean> {
+  public async deleteById(id: string): Promise<void> {
     /*Просим модель "PostModel" удалить пост по ID в БД.*/
-    const result: DeleteResult = await this.PostModel.deleteOne({ _id: id });
-    /*Возращаем статус операции по удалению поста по ID в БД.*/
-    return result.deletedCount === 1;
+    await this.PostModel.deleteOne({ _id: id });
+  }
+
+  /*Метод для hard удаления постов по ID блога в БД.*/
+  public async deleteAllByBlogId(id: string): Promise<void> {
+    /*Просим модель "PostModel" удалить посты по ID блога в БД.*/
+    await this.PostModel.deleteMany({ blogId: id });
   }
 }

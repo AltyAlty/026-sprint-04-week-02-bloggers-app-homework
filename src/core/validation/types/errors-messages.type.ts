@@ -8,6 +8,7 @@ export class ErrorMessageType {
 /*Тип для формата ошибок, возвращаемых клиенту при валидации входных данных.*/
 export type ErrorsMessagesType = ErrorMessageType[];
 
+/*Аналог типа "ErrorMessageType" в виде класса для Swagger-документации.*/
 class ErrorMessageSwaggerType {
   @ApiProperty()
   field: string;

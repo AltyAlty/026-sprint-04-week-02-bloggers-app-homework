@@ -12,4 +12,16 @@ export class CommentsService {
     private readonly CommentModel: CommentModelType,
     private readonly commentsRepository: CommentsRepository
   ) {}
+
+  /*Метод для hard удаления комментариев по ID поста.*/
+  public async deleteAllByPostId(id: string): Promise<void> {
+    /*Просим репозиторий "CommentsRepository" удалить комментарии по ID поста в БД.*/
+    await this.commentsRepository.deleteAllByPostId(id);
+  }
+
+  /*Метод для hard удаления комментариев по ID постов.*/
+  public async deleteAllByPostIds(ids: string[]): Promise<void> {
+    /*Просим репозиторий "CommentsRepository" удалить комментарии по ID постов в БД.*/
+    await this.commentsRepository.deleteAllByPostIds(ids);
+  }
 }

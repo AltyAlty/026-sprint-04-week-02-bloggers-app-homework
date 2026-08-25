@@ -1,8 +1,8 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { BlogsService } from '../blogs/blogs.service';
+import { CommentsService } from '../comments/comments.service';
+import { BlogsRepository } from '../../infrastructure/blogs/blogs.repository';
 import { PostsRepository } from '../../infrastructure/posts/posts.repository';
-import { BlogOutputDTO } from '../../api/blogs/output-dto/blog.output-dto';
 import { NewestPostLikeListOutputDTO } from '../../api/posts/output-dto/newest-post-like-list.output-dto';
 import { PostOutputDTO } from '../../api/posts/output-dto/post.output-dto';
 import { PostLikeStatusOutputDTO } from '../../api/posts/output-dto/post-like-status.output-dto';
@@ -21,14 +21,15 @@ export class PostsService {
   constructor(
     @InjectModel(Post.name)
     private readonly PostModel: PostModelType,
-    private readonly blogsService: BlogsService,
+    private readonly commentsService: CommentsService,
+    private readonly blogsRepository: BlogsRepository,
     private readonly postsRepository: PostsRepository
   ) {}
 
   /*Метод для создания поста.*/
   public async create(dto: CreatePostDTO): Promise<string> {
-    /*Просим сервис "BlogsService" найти блог по ID.*/
-    const blog: BlogDocumentType | null = await this.blogsService.findByIdWithoutExceptions(dto.blogId);
+    /*Просим репозиторий "BlogsRepository" найти блог по ID.*/
+    const blog: BlogDocumentType | null = await this.blogsRepository.findById(dto.blogId);
     /*Если блог не был найден, то выбрасываем исключение с информацией об этом.*/
     if (!blog) throw new NotFoundException('Blog not found');
     /*Если блог не был найден, то просим модель "PostModel" создать пост.*/
@@ -41,8 +42,8 @@ export class PostsService {
 
   /*Метод для создания поста в блоге.*/
   public async createForBlog(dto: CreatePostForBlogDTO, blogId: string): Promise<string> {
-    /*Просим сервис "BlogsService" найти блог по ID.*/
-    const blog: BlogDocumentType | null = await this.blogsService.findByIdWithoutExceptions(blogId);
+    /*Просим репозиторий "BlogsRepository" найти блог по ID.*/
+    const blog: BlogDocumentType | null = await this.blogsRepository.findById(blogId);
     /*Если блог не был найден, то выбрасываем исключение с информацией об этом.*/
     if (!blog) throw new NotFoundException('Blog not found');
     /*Если блог не был найден, то просим модель "PostModel" создать пост в блоге.*/
@@ -116,5 +117,23 @@ export class PostsService {
     if (!post) throw new NotFoundException('Post not found');
     /*Если пост был найден, то просим репозиторий "PostsRepository" удалить пост по ID в БД.*/
     await this.postsRepository.deleteById(id);
+    /*Просим сервис "CommentsService" удалить комментарии по ID поста.*/
+    await this.commentsService.deleteAllByPostId(id);
+  }
+
+  /*Метод для hard удаления постов по ID блога.*/
+  public async deleteAllByBlogId(id: string): Promise<void> {
+    /*Просим репозиторий "PostsRepository" найти посты по ID блога в БД.*/
+    const posts: PostDocumentType[] = await this.postsRepository.findAllByBlogId(id);
+
+    /*Если посты были найдены, то получаем массив ID постов внутри блога и просим сервис "CommentsService" удалить
+    комментарии по ID постов.*/
+    if (posts.length > 0) {
+      const postIds: string[] = posts.map(post => post._id.toString());
+      await this.commentsService.deleteAllByPostIds(postIds);
+    }
+
+    /*Просим репозиторий "PostsRepository" удалить посты по ID блога в БД.*/
+    await this.postsRepository.deleteAllByBlogId(id);
   }
 }

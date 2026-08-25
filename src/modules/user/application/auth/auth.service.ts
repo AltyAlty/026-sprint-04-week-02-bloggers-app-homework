@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { JwtService, JwtSignOptions } from '@nestjs/jwt';
 import { InjectModel } from '@nestjs/mongoose';
 import { randomUUID } from 'crypto';
@@ -35,8 +35,8 @@ export class AuthService {
     private readonly PasswordRecoveryCodeDataModel: PasswordRecoveryCodeDataModelType,
     private readonly jwtService: JwtService,
     private readonly argon2Service: Argon2Service,
-    private readonly usersService: UsersService,
     private readonly emailService: EmailService,
+    private readonly usersService: UsersService,
     private readonly authRepository: AuthRepository
   ) {}
 

@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { PostsQueryService } from '../posts/posts.query-service';
 import { CommentsQueryRepository } from '../../infrastructure/comments/comments.query-repository';
+import { PostsQueryRepository } from '../../infrastructure/posts/posts.query-repository';
 import { GetCommentListByPostIdQueryInputDTO } from '../../api/posts/input-dto/query/get-comment-list-by-post-id-query.input-dto';
 import { PaginationMetaDataOutputDTO } from '../../../../core/pagination/output-dto/pagination-meta-data.output-dto';
 import { CommentOutputDTO } from '../../api/comments/output-dto/comment.output-dto';
@@ -9,12 +9,13 @@ import { CommentListOutputDTO } from '../../api/comments/output-dto/comment-list
 import { CommentDocumentType } from '../../domain/comments/document-types/comment.document-type';
 import { CommentLikeDataDocumentType } from '../../domain/comments/document-types/comment-like-data.document-type';
 import { CommentListDocumentType } from '../../domain/comments/document-types/comment-list.document-type';
+import { PostDocumentType } from '../../domain/posts/document-types/post.document-type';
 
 /*Query-сервис для комментариев.*/
 @Injectable()
 export class CommentsQueryService {
   constructor(
-    private readonly postsQueryService: PostsQueryService,
+    private readonly postsQueryRepository: PostsQueryRepository,
     private readonly commentsQueryRepository: CommentsQueryRepository
   ) {}
 
@@ -48,9 +49,11 @@ export class CommentsQueryService {
     userId?: string
   ): Promise<PaginationMetaDataOutputDTO<CommentListOutputDTO>> {
     /*Просим query-сервис "PostsQueryService" найти пост по ID.*/
-    await this.postsQueryService.findById(postId);
+    const post: PostDocumentType | null = await this.postsQueryRepository.findById(postId);
+    /*Если пост не был найден, то выбрасываем исключение с информацией об этом.*/
+    if (!post) throw new NotFoundException('Post not found');
 
-    /*Просим query-репозиторий "CommentsQueryRepository" найти комментарии по ID поста в БД.*/
+    /*Если пост был найден, то просим query-репозиторий "CommentsQueryRepository" найти комментарии по ID поста в БД.*/
     const { items, totalCount }: { items: CommentListDocumentType; totalCount: number } =
       await this.commentsQueryRepository.findAllByPostId(postId, dto);
 

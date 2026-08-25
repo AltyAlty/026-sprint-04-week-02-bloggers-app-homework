@@ -1,6 +1,5 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { DeleteResult } from 'mongoose';
 import { normalizeEmail } from '../../../../core/utils/email/normalize-email.util';
 import { UserDocumentType } from '../../domain/users/document-types/user.document-type';
 import type { UserModelType } from '../../domain/users/model-types/user.model-type';
@@ -44,10 +43,8 @@ export class UsersRepository {
   }
 
   /*Метод для hard удаления пользователя по ID в БД.*/
-  public async deleteById(id: string): Promise<boolean> {
+  public async deleteById(id: string): Promise<void> {
     /*Просим модель "UserModel" удалить пользователя по ID в БД.*/
-    const result: DeleteResult = await this.UserModel.deleteOne({ _id: id });
-    /*Возращаем статус операции по удалению пользователя по ID в БД.*/
-    return result.deletedCount === 1;
+    await this.UserModel.deleteOne({ _id: id });
   }
 }
