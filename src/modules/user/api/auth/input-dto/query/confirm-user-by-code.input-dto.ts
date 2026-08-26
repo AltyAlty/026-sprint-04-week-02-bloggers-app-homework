@@ -10,5 +10,5 @@ export class ConfirmUserByCodeInputDTO {
   @IsNotEmpty({ message: 'Field "$property" must not be empty' })
   @IsString({ message: 'Field "$property" must be a string' })
   @Trim()
-  code: string;
+  public code: string;
 }

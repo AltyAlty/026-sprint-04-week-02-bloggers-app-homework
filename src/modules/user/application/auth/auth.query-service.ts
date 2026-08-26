@@ -8,11 +8,11 @@ import { GetAuthUserDataByUserIdDTO } from './dto/get-auth-user-data-by-user-id.
 /*Query-сервис для работы с аутентификацией и авторизацией.*/
 @Injectable()
 export class AuthQueryService {
-  constructor(private readonly usersQueryService: UsersQueryService) {}
+  public constructor(private readonly usersQueryService: UsersQueryService) {}
 
-  /*Метод для получения данных о пользователя по ID пользователя при предоставлении AT.*/
+  /*Метод для получения данных о пользователе по ID пользователя при предоставлении AT.*/
   public async getAuthUserDataByUserId(dto: GetAuthUserDataByUserIdDTO): Promise<AuthUserDataDTO> {
-    /*Просим сервис "UsersService" найти пользователя по ID без выброса исключений.*/
+    /*Просим query-сервис "usersQueryService" найти пользователя по ID без выброса исключений.*/
     const user: UserDocumentType | null = await this.usersQueryService.findByIdWithoutExceptions(dto.id);
 
     /*Если пользователь не был найден, то выбрасываем исключение с информацией об этом.*/

@@ -30,7 +30,7 @@ import { SETTINGS } from '../../../../core/settings/settings';
 /*Подключаем гард для basic авторизации ко всем методам контроллера.*/
 @UseGuards(BasicAuthGuard)
 export class UsersController {
-  constructor(
+  public constructor(
     private readonly usersService: UsersService,
     private readonly usersQueryService: UsersQueryService
   ) {}
@@ -50,7 +50,7 @@ export class UsersController {
   @HttpCode(HttpStatus.CREATED)
   public async createUser(@Body() body: CreateUserInputDTO): Promise<UserOutputDTO> {
     /*Просим сервис "UsersService" создать пользователя.*/
-    return await this.usersService.createConfirmedUser(body);
+    return this.usersService.createConfirmedUser(body);
   }
 
   /*002. GET-запрос по поиску пользователей с пагинацией, используя query-параметры.*/
@@ -69,7 +69,7 @@ export class UsersController {
     @Query() query: GetUserListQueryInputDTO
   ): Promise<PaginationMetaDataOutputDTO<UserListOutputDTO>> {
     /*Просим query-сервис "UsersQueryService" найти пользователей.*/
-    return await this.usersQueryService.findAll(query);
+    return this.usersQueryService.findAll(query);
   }
 
   /*003. DELETE-запрос по удалению пользователя по ID, используя URI-параметры.*/
@@ -84,7 +84,7 @@ export class UsersController {
   @Delete(SETTINGS.DELETE_USER_BY_ID_PATH)
   @HttpCode(HttpStatus.NO_CONTENT)
   public async deleteUserById(@Param('id') id: string): Promise<void> {
-    /*Просим сервис "UsersService" удалить блог по ID.*/
+    /*Просим сервис "UsersService" удалить пользователя по ID.*/
     await this.usersService.delete(id);
   }
 }

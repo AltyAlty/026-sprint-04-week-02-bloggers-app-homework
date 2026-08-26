@@ -1,20 +1,20 @@
 import { CommentsQueryRepository } from '../../../infrastructure/comments/comments.query-repository';
 import { CommentLikeStatusOutputDTO } from './comment-like-status.output-dto';
+import { CommentLikesDataOutputDTO } from './comment-likes-data.output-dto';
+import { CommentLikesDataListOutputDTO } from './comment-likes-data-list.output-dto';
 import { CommentListOutputDTO } from './comment-list.output-dto';
 import { CommentatorInfoOutputDTO } from './commentator-info.output-dto';
 import { LikesInfoOutputDTO } from './likes-info.output-dto';
 import { CommentDocumentType } from '../../../domain/comments/document-types/comment.document-type';
-import { CommentLikeDataDocumentType } from '../../../domain/comments/document-types/comment-like-data.document-type';
-import { CommentLikeDataListDocumentType } from '../../../domain/comments/document-types/comment-like-data-list.document-type';
 import { CommentListDocumentType } from '../../../domain/comments/document-types/comment-list.document-type';
 
 /*Output DTO для комментария.*/
 export class CommentOutputDTO {
-  id: string;
-  content: string;
-  commentatorInfo: CommentatorInfoOutputDTO;
-  createdAt: Date;
-  likesInfo: LikesInfoOutputDTO;
+  public id: string;
+  public content: string;
+  public commentatorInfo: CommentatorInfoOutputDTO;
+  public createdAt: Date;
+  public likesInfo: LikesInfoOutputDTO;
 
   /*Маппер для преобразования комментария из БД в подготовленный для отправки клиенту комментарий.*/
   public static mapFromCommentDocumentTypeToCommentOutputDTO(
@@ -54,12 +54,12 @@ export class CommentOutputDTO {
     if (userId) {
       /*Просим query-репозиторий "CommentsQueryRepository" найти данные о лайках комментариев по ID комментариев и ID
       пользователя в БД.*/
-      const commentLikesData: CommentLikeDataListDocumentType =
+      const commentLikesData: CommentLikesDataListOutputDTO =
         await commentsQueryRepository.findAllCommentLikesDataByCommentIdsAndUserId(commentIds, userId);
 
       /*Заполняем Map статусами лайков пользователя каждого комментария, не обращаясь в БД.*/
       commentLikesDataMap = new Map(
-        commentLikesData.map((commentLikeData: CommentLikeDataDocumentType): [string, CommentLikeStatusOutputDTO] => [
+        commentLikesData.map((commentLikeData: CommentLikesDataOutputDTO): [string, CommentLikeStatusOutputDTO] => [
           commentLikeData.commentId,
           commentLikeData.likeStatus as unknown as CommentLikeStatusOutputDTO,
         ])

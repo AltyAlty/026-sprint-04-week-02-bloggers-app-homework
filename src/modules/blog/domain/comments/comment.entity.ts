@@ -18,7 +18,7 @@ export class Comment {
     minlength: COMMENT_VALIDATION_CONSTRAINTS.CONTENT.MIN_LENGTH,
     maxlength: COMMENT_VALIDATION_CONSTRAINTS.CONTENT.MAX_LENGTH,
   })
-  content: string;
+  public content: string;
 
   @Prop({
     type: String,
@@ -27,19 +27,19 @@ export class Comment {
     minlength: POST_VALIDATION_CONSTRAINTS.ID.MIN_LENGTH,
     maxlength: POST_VALIDATION_CONSTRAINTS.ID.MAX_LENGTH,
   })
-  postId: string;
+  public postId: string;
 
   @Prop({ type: CommentatorInfoSchema })
-  commentatorInfo: CommentatorInfo;
+  public commentatorInfo: CommentatorInfo;
 
-  createdAt: Date;
-  updatedAt: Date;
+  public createdAt: Date;
+  public updatedAt: Date;
 
   @Prop({ type: LikesInfoSchema })
-  likesInfo: LikesInfo;
+  public likesInfo: LikesInfo;
 
   @Prop({ type: Date, default: null })
-  deletedAt: Date | null;
+  public deletedAt: Date | null;
 
   /*Виртуальное свойство для получения ID комментария.*/
   public get id(): string {

@@ -15,24 +15,18 @@ import { USER_VALIDATION_CONSTRAINTS } from '../../../../../../core/validation/c
 Этот интерфейс обязует реализовать метод "validate()", но также можно опционально реализовать метод "defaultMessage()",
 который позволяет переопределить дефолтное сообщение об ошибке.*/
 export class IsEmailOrLoginValidatorConstraint implements ValidatorConstraintInterface {
-  /*Создаем свойство для хранения информации о том, является ли значение свойства email. Это свойство заполняется в
-  методе "validate()" и читается в методе "defaultMessage()", что позволяет избавиться от дублирования логики
-  определения является ли значение свойства email. Библиотека class-validator вызывает методы последовательно для одного
-  свойства: сначала "validate()", и только если он вернул false вызывается метод "defaultMessage()".*/
-  private isEmailValue: boolean = false;
-
   /*Метод "validate()" - это метод, используемый для валидации свойства, значение которого будет передано в параметр
   "value". Этот метод возвращает true, если валидация пройдена успешно, иначе - false.*/
-  validate(value: any): boolean {
+  public validate(value: any): boolean {
     /*Проверяем является ли значение свойства строкой.*/
     if (typeof value !== 'string') return false;
     /*Обрезаем пробелы по бокам в значении свойства.*/
     const trimmedValue: string = value.trim();
     /*Определяем, является ли значение свойства email.*/
-    this.isEmailValue = trimmedValue.includes('@') && trimmedValue.includes('.');
+    const isEmail: boolean = trimmedValue.includes('@') && trimmedValue.includes('.');
 
     /*Если значение свойства похоже на email, то валидируем его по правилам валидации email.*/
-    if (this.isEmailValue) {
+    if (isEmail) {
       /*Нормализуем email перед проверкой.*/
       const normalizedEmail: string = normalizeEmail(trimmedValue);
       /*Регулярное выражение для проверки формата email.*/
@@ -57,10 +51,13 @@ export class IsEmailOrLoginValidatorConstraint implements ValidatorConstraintInt
 
   /*Настраиваем метод "defaultMessage()" так, чтобы возвращались разные сообщения об ошибках в зависимости является ли
   значение свойства логином или email.*/
-  defaultMessage(args: ValidationArguments): string {
-    /*Возвращаем сообщение в зависимости от сохраненного результата.
-    (Параметр "args" здесь не используем, но он доступен: "args.value", "args.property" и т.д.)*/
-    return this.isEmailValue
+  public defaultMessage(args: ValidationArguments): string {
+    /*Получаем значение свойства.*/
+    const value: unknown = args.value;
+    /*Определяем, является ли значение свойства email.*/
+    const isEmail: boolean = typeof value === 'string' && value.includes('@') && value.includes('.');
+    /*Возвращаем разные сообщения об ошибках в зависимости от того чем является значение свойства.*/
+    return isEmail
       ? 'Email is invalid'
       : `Login must be between ${USER_VALIDATION_CONSTRAINTS.LOGIN.MIN_LENGTH} and ${USER_VALIDATION_CONSTRAINTS.LOGIN.MAX_LENGTH} characters and can contain only letters, numbers, underscores and hyphens`;
   }
@@ -68,11 +65,11 @@ export class IsEmailOrLoginValidatorConstraint implements ValidatorConstraintInt
 
 /*Функция "IsEmailOrLogin()" - это фабрика декораторов, которая принимает необязательные настройки валидации, например,
 кастомное сообщение об ошибке в формате "{ message: 'text' }".*/
-export function IsEmailOrLogin(validationOptions?: ValidationOptions) {
+export function IsEmailOrLogin(validationOptions?: ValidationOptions): PropertyDecorator {
   /*Возвращаем функцию-декоратор свойства. TS автоматически применит ее к какому-то свойству, если увидит декоратор
   "@IsEmailOrLogin()" рядом со свойством. TS передаст в эту функцию-декоратор прототип класса, а вторым параметром -
   имя свойства в виде строки.*/
-  return function (object: object, propertyName: string) {
+  return function (object: object, propertyName: string): void {
     /*Вызываем функцию "registerDecorator()", чтобы зарегистрировать кастомный валидационный декоратор свойства во
     внутреннем реестре библиотеки class-validator. В параметрах функции "registerDecorator()" конфигурируем объект с
     настройками этой функции.*/
@@ -91,7 +88,7 @@ export function IsEmailOrLogin(validationOptions?: ValidationOptions) {
       /*Настраиваем объект-валидатор с методом "validate()", который библиотека class-validator будет вызывать для
       проверки значения свойства. Указываем не объект с методами, а сам класс-валидатор
       "IsEmailOrLoginValidatorConstraint". Библиотека class-validator сама будет создавать его экземпляр и вызывать его
-      методы "validate()" и "defaultMessage()"*/
+      методы "validate()" и "defaultMessage()".*/
       validator: IsEmailOrLoginValidatorConstraint,
     });
   };

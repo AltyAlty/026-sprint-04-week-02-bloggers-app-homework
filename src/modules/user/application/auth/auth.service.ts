@@ -28,11 +28,11 @@ import { ValidateUserLocalAuthCredentialsDTO } from './dto/validate-user-local-a
 /*Сервис для работы с аутентификацией и авторизацией.*/
 @Injectable()
 export class AuthService {
-  constructor(
+  public constructor(
     @InjectModel(EmailConfirmation.name)
-    private readonly EmailConfirmationModel: EmailConfirmationModelType,
+    private readonly emailConfirmationModel: EmailConfirmationModelType,
     @InjectModel(PasswordRecoveryCodeData.name)
-    private readonly PasswordRecoveryCodeDataModel: PasswordRecoveryCodeDataModelType,
+    private readonly passwordRecoveryCodeDataModel: PasswordRecoveryCodeDataModelType,
     private readonly jwtService: JwtService,
     private readonly argon2Service: Argon2Service,
     private readonly emailService: EmailService,
@@ -50,7 +50,7 @@ export class AuthService {
     const userId: string = await this.usersService.create(dto);
 
     /*Просим модель "EmailConfirmationModel" создать данные о подтверждении регистрации пользователя.*/
-    const emailConfirmation: EmailConfirmationDocumentType = this.EmailConfirmationModel.createInstance({
+    const emailConfirmation: EmailConfirmationDocumentType = this.emailConfirmationModel.createInstance({
       userId,
       confirmationCode,
       expirationDate,
@@ -73,7 +73,7 @@ export class AuthService {
     Если нужно использовать здесь ключевое слово await, то операцию нужно делать в виде транзакции.*/
     this.emailService
       .sendCompleteRegistrationEmail(dto.email, confirmationCode)
-      .catch(error => console.error('Failed to send a complete registration email: ', error));
+      .catch((error: any): void => console.error('Failed to send a complete registration email: ', error));
   }
 
   /*Метод для повторной отправки письма для подтверждения регистрации пользователя.*/
@@ -116,7 +116,7 @@ export class AuthService {
     } else {
       /*Если данные о подтверждении регистрации пользователя не были найдены, то просим модель "EmailConfirmationModel"
       создать такие данные.*/
-      emailConfirmation = this.EmailConfirmationModel.createInstance({ userId, confirmationCode, expirationDate });
+      emailConfirmation = this.emailConfirmationModel.createInstance({ userId, confirmationCode, expirationDate });
     }
 
     /*Просим репозиторий "AuthRepository" сохранить данные о подтверждении регистрации пользователя в БД.*/
@@ -125,7 +125,7 @@ export class AuthService {
     /*Просим сервис "EmailService" повторно отправить письмо о подтверждении регистрации пользователя.*/
     this.emailService
       .sendCompleteRegistrationEmail(dto.email, confirmationCode)
-      .catch(error => console.error('Failed to resend a complete registration email: ', error));
+      .catch((error: any): void => console.error('Failed to resend a complete registration email: ', error));
   }
 
   /*Метод для отправки письма с кодом восстановления пароля пользователя.*/
@@ -152,7 +152,7 @@ export class AuthService {
     } else {
       /*Если данные о коде восстановления пароля пользователя не были найдены, то просим модель
       "PasswordRecoveryCodeDataModel" создать такие данные.*/
-      passwordRecoveryCodeData = this.PasswordRecoveryCodeDataModel.createInstance({
+      passwordRecoveryCodeData = this.passwordRecoveryCodeDataModel.createInstance({
         userId,
         passwordRecoveryCode,
         expirationDate,
@@ -165,7 +165,7 @@ export class AuthService {
     /*Просим сервис "EmailService" отправить письмо с кодом восстановления пароля пользователя.*/
     this.emailService
       .sendPasswordRecoveryEmail(dto.email, passwordRecoveryCode)
-      .catch(error => console.error('Failed to send a recovery password email: ', error));
+      .catch((error: any): void => console.error('Failed to send a recovery password email: ', error));
   }
 
   /*Метод для валидации учетных данных пользователя при аутентификации по логину или email и паролю.*/

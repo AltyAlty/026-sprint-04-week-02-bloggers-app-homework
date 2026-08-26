@@ -17,9 +17,9 @@ import { UpdatePasswordByPasswordRecoveryCodeDTO } from './dto/update-password-b
 /*Сервис для пользователей.*/
 @Injectable()
 export class UsersService {
-  constructor(
+  public constructor(
     @InjectModel(User.name)
-    private readonly UserModel: UserModelType,
+    private readonly userModel: UserModelType,
     private readonly argon2Service: Argon2Service,
     private readonly authRepository: AuthRepository,
     private readonly usersRepository: UsersRepository
@@ -52,7 +52,7 @@ export class UsersService {
     /*Если пользователь еще не был создан, то просим сервис "Argon2Service" сгенерировать хеш для пароля.*/
     const passwordHash: string = await this.argon2Service.generatePasswordHash(dto.password);
     /*Просим модель "UserModel" создать пользователя.*/
-    user = this.UserModel.createInstance({ login: dto.login, email: dto.email, passwordHash });
+    user = this.userModel.createInstance({ login: dto.login, email: dto.email, passwordHash });
     /*Просим репозиторий "UsersRepository" сохранить пользователя в БД.*/
     await this.usersRepository.save(user);
     /*Возвращаем ID созданного пользователя.*/
@@ -86,7 +86,7 @@ export class UsersService {
     /*Если пользователь еще не был создан, то просим сервис "Argon2Service" сгенерировать хеш для пароля.*/
     const passwordHash: string = await this.argon2Service.generatePasswordHash(dto.password);
     /*Просим модель "UserModel" создать подтвержденного пользователя.*/
-    user = this.UserModel.createInstance({ login: dto.login, email: dto.email, passwordHash }, true);
+    user = this.userModel.createInstance({ login: dto.login, email: dto.email, passwordHash }, true);
     /*Просим репозиторий "UsersRepository" сохранить пользователя в БД.*/
     await this.usersRepository.save(user);
     /*Преобразовываем пользователя из БД в подготовленного для отправки клиенту
@@ -225,7 +225,7 @@ export class UsersService {
   }
 
   /*Метод для soft удаления пользователя по ID.*/
-  public async markAsDeleted(id: string) {
+  public async markAsDeleted(id: string): Promise<void> {
     /*Просим сервис "UsersService" найти пользователя по ID без выброса исключений.*/
     const user: UserDocumentType | null = await this.findByIdWithoutExceptions(id);
 

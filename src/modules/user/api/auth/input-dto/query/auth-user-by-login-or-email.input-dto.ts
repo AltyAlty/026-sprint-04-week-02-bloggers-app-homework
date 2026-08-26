@@ -9,7 +9,7 @@ export class AuthUserByLoginOrEmailInputDTO {
   @IsNotEmpty({ message: 'Field "$property" must not be empty' })
   @IsString({ message: 'Field "$property" must be a string' })
   @Trim()
-  loginOrEmail: string;
+  public loginOrEmail: string;
 
   @Length(USER_VALIDATION_CONSTRAINTS.PASSWORD.MIN_LENGTH, USER_VALIDATION_CONSTRAINTS.PASSWORD.MAX_LENGTH, {
     message: 'Field "$property" must be between $constraint1 and $constraint2 characters',
@@ -17,5 +17,5 @@ export class AuthUserByLoginOrEmailInputDTO {
   @IsNotEmpty({ message: 'Field "$property" must not be empty' })
   @IsString({ message: 'Field "$property" must be a string' })
   @Trim()
-  password: string;
+  public password: string;
 }

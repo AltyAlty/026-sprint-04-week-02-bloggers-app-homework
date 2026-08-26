@@ -14,9 +14,9 @@ import { UpdateBlogDTO } from './dto/update-blog.dto';
 /*Сервис для блогов.*/
 @Injectable()
 export class BlogsService {
-  constructor(
+  public constructor(
     @InjectModel(Blog.name)
-    private readonly BlogModel: BlogModelType,
+    private readonly blogModel: BlogModelType,
     private readonly postsService: PostsService,
     private readonly blogsRepository: BlogsRepository
   ) {}
@@ -24,23 +24,10 @@ export class BlogsService {
   /*Метод для создания блога.*/
   public async create(dto: CreateBlogDTO): Promise<BlogOutputDTO> {
     /*Просим модель "BlogModel" создать блог.*/
-    const blog: BlogDocumentType = this.BlogModel.createInstance(dto);
+    const blog: BlogDocumentType = this.blogModel.createInstance(dto);
     /*Просим репозиторий "BlogsRepository" сохранить блог в БД.*/
     await this.blogsRepository.save(blog);
     /*Преобразовываем блог из БД в подготовленный для отправки клиенту блог и возвращаем его.*/
-    return BlogOutputDTO.mapFromBlogDocumentTypeToBlogOutputDTO(blog);
-  }
-
-  /*Метод для поиска блога по ID.*/
-  public async findById(id: string): Promise<BlogOutputDTO> {
-    /*Просим репозиторий "BlogsRepository" найти блог по ID в БД.*/
-    const blog: BlogDocumentType | null = await this.blogsRepository.findById(id);
-
-    /*Если блог не был найден, то выбрасываем исключение с информацией об этом.*/
-    if (!blog)
-      throw new DomainException({ code: DomainExceptionCode.BlogNotFound, message: 'Blog not found', field: 'id' });
-
-    /*Если блог был найден, то преобразовываем блог из БД в подготовленный для отправки клиенту блог и возвращаем его.*/
     return BlogOutputDTO.mapFromBlogDocumentTypeToBlogOutputDTO(blog);
   }
 
@@ -70,7 +57,7 @@ export class BlogsService {
   }
 
   /*Метод для soft удаления блога по ID.*/
-  public async markAsDeletedById(id: string) {
+  public async markAsDeletedById(id: string): Promise<void> {
     /*Просим сервис "BlogsService" найти блог по ID без выброса исключений.*/
     const blog: BlogDocumentType | null = await this.findByIdWithoutExceptions(id);
 

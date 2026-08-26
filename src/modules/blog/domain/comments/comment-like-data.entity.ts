@@ -13,7 +13,7 @@ export class CommentLikeData {
     minlength: COMMENT_VALIDATION_CONSTRAINTS.ID.MIN_LENGTH,
     maxlength: COMMENT_VALIDATION_CONSTRAINTS.ID.MAX_LENGTH,
   })
-  commentId: string;
+  public commentId: string;
 
   @Prop({
     type: String,
@@ -22,10 +22,10 @@ export class CommentLikeData {
     minlength: USER_VALIDATION_CONSTRAINTS.ID.MIN_LENGTH,
     maxlength: USER_VALIDATION_CONSTRAINTS.ID.MAX_LENGTH,
   })
-  userId: string;
+  public userId: string;
 
   @Prop({ type: String, required: true, enum: Object.values(CommentLikeStatusDomainDTO) })
-  likeStatus: string;
+  public likeStatus: string;
 }
 
 /*Создаем схему для данных о лайке комментария на основе класса для сущности данных о лайке комментария.*/

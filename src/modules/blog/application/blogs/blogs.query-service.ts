@@ -11,7 +11,7 @@ import { BlogListDocumentType } from '../../domain/blogs/document-types/blog-lis
 /*Query-сервис для блогов.*/
 @Injectable()
 export class BlogsQueryService {
-  constructor(private readonly blogsQueryRepository: BlogsQueryRepository) {}
+  public constructor(private readonly blogsQueryRepository: BlogsQueryRepository) {}
 
   /*Метод для поиска блога по ID.*/
   public async findById(id: string): Promise<BlogOutputDTO> {

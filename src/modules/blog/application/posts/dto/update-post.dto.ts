@@ -1,7 +1,7 @@
 /*DTO для изменения поста.*/
 export class UpdatePostDTO {
-  title: string;
-  shortDescription: string;
-  content: string;
-  blogId: string;
+  public title: string;
+  public shortDescription: string;
+  public content: string;
+  public blogId: string;
 }

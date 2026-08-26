@@ -17,7 +17,7 @@ export class Post {
     minlength: POST_VALIDATION_CONSTRAINTS.TITLE.MIN_LENGTH,
     maxlength: POST_VALIDATION_CONSTRAINTS.TITLE.MAX_LENGTH,
   })
-  title: string;
+  public title: string;
 
   @Prop({
     type: String,
@@ -26,7 +26,7 @@ export class Post {
     minlength: POST_VALIDATION_CONSTRAINTS.SHORT_DESCRIPTION.MIN_LENGTH,
     maxlength: POST_VALIDATION_CONSTRAINTS.SHORT_DESCRIPTION.MAX_LENGTH,
   })
-  shortDescription: string;
+  public shortDescription: string;
 
   @Prop({
     type: String,
@@ -35,7 +35,7 @@ export class Post {
     minlength: POST_VALIDATION_CONSTRAINTS.CONTENT.MIN_LENGTH,
     maxlength: POST_VALIDATION_CONSTRAINTS.CONTENT.MAX_LENGTH,
   })
-  content: string;
+  public content: string;
 
   @Prop({
     type: String,
@@ -44,7 +44,7 @@ export class Post {
     minlength: BLOG_VALIDATION_CONSTRAINTS.ID.MIN_LENGTH,
     maxlength: BLOG_VALIDATION_CONSTRAINTS.ID.MAX_LENGTH,
   })
-  blogId: string;
+  public blogId: string;
 
   @Prop({
     type: String,
@@ -53,16 +53,16 @@ export class Post {
     minlength: BLOG_VALIDATION_CONSTRAINTS.NAME.MIN_LENGTH,
     maxlength: BLOG_VALIDATION_CONSTRAINTS.NAME.MAX_LENGTH,
   })
-  blogName: string;
+  public blogName: string;
 
   @Prop({ type: ExtendedLikesInfoSchema })
-  extendedLikesInfo: ExtendedLikesInfo;
+  public extendedLikesInfo: ExtendedLikesInfo;
 
-  createdAt: Date;
-  updatedAt: Date;
+  public createdAt: Date;
+  public updatedAt: Date;
 
   @Prop({ type: Date, default: null })
-  deletedAt: Date | null;
+  public deletedAt: Date | null;
 
   /*Виртуальное свойство для получения ID поста.*/
   public get id(): string {

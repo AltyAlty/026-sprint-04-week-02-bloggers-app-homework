@@ -8,7 +8,7 @@ import { User } from '../../domain/users/user.entity';
 /*Репозиторий для пользователей.*/
 @Injectable()
 export class UsersRepository {
-  constructor(@InjectModel(User.name) private readonly UserModel: UserModelType) {}
+  public constructor(@InjectModel(User.name) private readonly userModel: UserModelType) {}
 
   /*Метод для сохранения пользователя в БД.*/
   public async save(user: UserDocumentType): Promise<void> {
@@ -18,25 +18,25 @@ export class UsersRepository {
   /*Метод для поиска пользователя по ID в БД.*/
   public async findById(id: string): Promise<UserDocumentType | null> {
     /*Просим модель "UserModel" найти пользователя по ID в БД.*/
-    return await this.UserModel.findOne({ _id: id, deletedAt: null });
+    return await this.userModel.findOne({ _id: id, deletedAt: null });
   }
 
   /*Метод для поиска пользователя по логину в БД.*/
   public async findByLogin(login: string): Promise<UserDocumentType | null> {
     /*Просим модель "UserModel" найти пользователя по логину в БД.*/
-    return await this.UserModel.findOne({ login, deletedAt: null });
+    return await this.userModel.findOne({ login, deletedAt: null });
   }
 
   /*Метод для поиска пользователя по email в БД.*/
   public async findByEmail(email: string): Promise<UserDocumentType | null> {
     /*Просим модель "UserModel" найти пользователя по email в БД.*/
-    return await this.UserModel.findOne({ email: normalizeEmail(email), deletedAt: null });
+    return await this.userModel.findOne({ email: normalizeEmail(email), deletedAt: null });
   }
 
   /*Метод для поиска пользователя по логину или email в БД.*/
   public async findByLoginOrEmail(loginOrEmail: string): Promise<UserDocumentType | null> {
     /*Просим модель "UserModel" найти пользователя по логину или email в БД.*/
-    return await this.UserModel.findOne({
+    return await this.userModel.findOne({
       $or: [{ email: normalizeEmail(loginOrEmail) }, { login: loginOrEmail }],
       deletedAt: null,
     });
@@ -45,6 +45,6 @@ export class UsersRepository {
   /*Метод для hard удаления пользователя по ID в БД.*/
   public async deleteById(id: string): Promise<void> {
     /*Просим модель "UserModel" удалить пользователя по ID в БД.*/
-    await this.UserModel.deleteOne({ _id: id });
+    await this.userModel.deleteOne({ _id: id });
   }
 }

@@ -10,12 +10,12 @@ import type { BlogModelType } from '../../domain/blogs/model-types/blog.model-ty
 /*Query-репозиторий для блогов.*/
 @Injectable()
 export class BlogsQueryRepository {
-  constructor(@InjectModel(Blog.name) private readonly BlogModel: BlogModelType) {}
+  public constructor(@InjectModel(Blog.name) private readonly blogModel: BlogModelType) {}
 
   /*Метод для поиска блога по ID в БД.*/
   public async findById(id: string): Promise<BlogDocumentType | null> {
     /*Просим модель "BlogModel" найти блог по ID в БД.*/
-    return await this.BlogModel.findOne({ _id: id, deletedAt: null });
+    return await this.blogModel.findOne({ _id: id, deletedAt: null });
   }
 
   /*Метод для поиска блогов в БД.*/
@@ -33,17 +33,18 @@ export class BlogsQueryRepository {
 
     /*Просим модель "BlogModel" найти блоги в БД:
     1. ".find(filter)": выбираем документы по собранному фильтру.
-    2. ".sort({ [queryDTO.sortBy]: queryDTO.sortDirection })": сортируем по полю сортировки, которое берется
-    динамически из свойства "queryDTO.sortBy", а направление сортировки из свойства "queryDTO.sortDirection".
+    2. ".sort({ [dto.sortBy]: dto.sortDirection })": сортируем по полю сортировки, которое берется динамически из
+    свойства "dto.sortBy", а направление сортировки из свойства "dto.sortDirection".
     3. ".skip(skip)": пропускаем нужное количество записей, чтобы взять записи для запрошенной страницы.
-    4. ".limit(queryDTO.pageSize)": берем записей не больше размера запрошенной страницы.*/
+    4. ".limit(dto.pageSize)": берем записей не больше размера запрошенной страницы.*/
     const [items, totalCount]: [BlogListDocumentType, number] = await Promise.all([
-      this.BlogModel.find(filter)
+      this.blogModel
+        .find(filter)
         .sort({ [dto.sortBy]: dto.sortDirection })
         .skip(skip)
         .limit(dto.pageSize),
       /*Просим модель "BlogModel" подсчитать общее количество документов, подходящих под фильтр, без учета пагинации.*/
-      this.BlogModel.countDocuments(filter),
+      this.blogModel.countDocuments(filter),
     ]);
 
     /*Возвращаем данные по блогам.*/

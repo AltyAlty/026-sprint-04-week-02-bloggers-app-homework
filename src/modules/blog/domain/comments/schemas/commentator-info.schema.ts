@@ -5,22 +5,22 @@ import { USER_VALIDATION_CONSTRAINTS } from '../../../../../core/validation/cons
 @Schema({ _id: false })
 export class CommentatorInfo {
   @Prop({
-    type: Number,
+    type: String,
     required: true,
     trim: true,
     minlength: USER_VALIDATION_CONSTRAINTS.ID.MIN_LENGTH,
     maxlength: USER_VALIDATION_CONSTRAINTS.ID.MAX_LENGTH,
   })
-  userId: string;
+  public userId: string;
 
   @Prop({
-    type: Number,
+    type: String,
     required: true,
     trim: true,
     minlength: USER_VALIDATION_CONSTRAINTS.LOGIN.MIN_LENGTH,
     maxlength: USER_VALIDATION_CONSTRAINTS.LOGIN.MAX_LENGTH,
   })
-  userLogin: string;
+  public userLogin: string;
 }
 
 export const CommentatorInfoSchema = SchemaFactory.createForClass(CommentatorInfo);

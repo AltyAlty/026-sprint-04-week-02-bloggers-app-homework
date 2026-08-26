@@ -10,11 +10,11 @@ import { UserListDocumentType } from '../../domain/users/document-types/user-lis
 /*Query-сервис для пользователей.*/
 @Injectable()
 export class UsersQueryService {
-  constructor(private readonly usersQueryRepository: UsersQueryRepository) {}
+  public constructor(private readonly usersQueryRepository: UsersQueryRepository) {}
 
   /*Метод для поиска пользователя по ID без выброса исключений.*/
   public async findByIdWithoutExceptions(id: string): Promise<UserDocumentType | null> {
-    /*Просим репозиторий "UsersRepository" найти пользователя по ID в БД.*/
+    /*Просим query-репозиторий "usersQueryRepository" найти пользователя по ID в БД.*/
     return await this.usersQueryRepository.findById(id);
   }
 

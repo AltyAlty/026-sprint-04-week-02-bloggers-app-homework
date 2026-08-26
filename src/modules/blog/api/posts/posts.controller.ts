@@ -29,7 +29,7 @@ import { SETTINGS } from '../../../../core/settings/settings';
 @ApiTags('Posts')
 @Controller(SETTINGS.POSTS_PREFIX)
 export class PostsController {
-  constructor(
+  public constructor(
     private readonly postsService: PostsService,
     private readonly postsQueryService: PostsQueryService,
     private readonly commentsQueryService: CommentsQueryService
@@ -44,7 +44,7 @@ export class PostsController {
   @HttpCode(HttpStatus.CREATED)
   public async createPost(@Body() body: CreatePostInputDTO): Promise<PostOutputDTO> {
     /*Просим сервис "PostsService" создать пост.*/
-    return await this.postsService.create(body);
+    return this.postsService.create(body);
   }
 
   /*002. GET-запрос по поиску поста по ID, используя URI-параметры.*/
@@ -56,7 +56,7 @@ export class PostsController {
   @HttpCode(HttpStatus.OK)
   public async getPostById(@Param('id') id: string): Promise<PostOutputDTO> {
     /*Просим query-сервис "PostsQueryService" найти пост по ID.*/
-    return await this.postsQueryService.findById(id);
+    return this.postsQueryService.findById(id);
   }
 
   /*003. GET-запрос по поиску постов с пагинацией, используя query-параметры.*/
@@ -72,7 +72,7 @@ export class PostsController {
     @Query() query: GetPostListQueryInputDTO
   ): Promise<PaginationMetaDataOutputDTO<PostListOutputDTO>> {
     /*Просим query-сервис "PostsQueryService" найти посты.*/
-    return await this.postsQueryService.findAll(query);
+    return this.postsQueryService.findAll(query);
   }
 
   /*004. GET-запрос по поиску комментариев с пагинацией по ID поста, используя query-параметры.*/
@@ -90,7 +90,7 @@ export class PostsController {
     @Query() query: GetCommentListByPostIdQueryInputDTO
   ): Promise<PaginationMetaDataOutputDTO<CommentListOutputDTO>> {
     /*Просим query-сервис "CommentsQueryService" найти комментарии по ID поста.*/
-    return await this.commentsQueryService.findAllByPostId(id, query);
+    return this.commentsQueryService.findAllByPostId(id, query);
   }
 
   /*005. PUT-запрос по изменению поста по ID, используя URI-параметры.*/

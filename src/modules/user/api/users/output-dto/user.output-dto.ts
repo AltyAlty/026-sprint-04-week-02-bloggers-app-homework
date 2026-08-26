@@ -4,16 +4,15 @@ import { UserListDocumentType } from '../../../domain/users/document-types/user-
 
 /*Output DTO для пользователя.*/
 export class UserOutputDTO {
-  id: string;
-  login: string;
-  email: string;
-  createdAt: Date;
+  public id: string;
+  public login: string;
+  public email: string;
+  public createdAt: Date;
 
   /*Маппер для преобразования пользователя из БД в подготовленного для отправки клиенту пользователя.*/
   public static mapFromUserDocumentTypeToUserOutputDTO(user: UserDocumentType): UserOutputDTO {
     const userOutputDTO: UserOutputDTO = new UserOutputDTO();
     userOutputDTO.id = user._id.toString();
-    userOutputDTO.id = user.id;
     userOutputDTO.login = user.login;
     userOutputDTO.email = user.email;
     userOutputDTO.createdAt = user.createdAt;

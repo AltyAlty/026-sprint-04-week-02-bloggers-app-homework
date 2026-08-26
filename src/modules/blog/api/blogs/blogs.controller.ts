@@ -32,7 +32,7 @@ import { SETTINGS } from '../../../../core/settings/settings';
 @ApiTags('Blogs')
 @Controller(SETTINGS.BLOGS_PREFIX)
 export class BlogsController {
-  constructor(
+  public constructor(
     private readonly blogsService: BlogsService,
     private readonly blogsQueryService: BlogsQueryService,
     private readonly postsService: PostsService,
@@ -47,7 +47,7 @@ export class BlogsController {
   @HttpCode(HttpStatus.CREATED)
   public async createBlog(@Body() body: CreateBlogInputDTO): Promise<BlogOutputDTO> {
     /*Просим сервис "BlogsService" создать блог.*/
-    return await this.blogsService.create(body);
+    return this.blogsService.create(body);
   }
 
   /*002. POST-запрос по созданию поста в блоге.*/
@@ -63,7 +63,7 @@ export class BlogsController {
     @Body() body: CreatePostForBlogInputDTO
   ): Promise<PostOutputDTO> {
     /*Просим сервис "PostsService" создать пост в блоге.*/
-    return await this.postsService.createForBlog(body, id);
+    return this.postsService.createForBlog(body, id);
   }
 
   /*003. GET-запрос по поиску блога по ID, используя URI-параметры.*/
@@ -75,7 +75,7 @@ export class BlogsController {
   @HttpCode(HttpStatus.OK)
   public async getBlogById(@Param('id') id: string): Promise<BlogOutputDTO> {
     /*Просим query-сервис "BlogsQueryService" найти блог по ID.*/
-    return await this.blogsQueryService.findById(id);
+    return this.blogsQueryService.findById(id);
   }
 
   /*004. GET-запрос по поиску блогов с пагинацией, используя query-параметры.*/
@@ -90,7 +90,7 @@ export class BlogsController {
     @Query() query: GetBlogListQueryInputDTO
   ): Promise<PaginationMetaDataOutputDTO<BlogListOutputDTO>> {
     /*Просим query-сервис "BlogsQueryService" найти блоги.*/
-    return await this.blogsQueryService.findAll(query);
+    return this.blogsQueryService.findAll(query);
   }
 
   /*005. GET-запрос по поиску постов с пагинацией по ID блога, используя query-параметры.*/
@@ -108,7 +108,7 @@ export class BlogsController {
     @Query() query: GetPostListByBlogIdQueryInputDTO
   ): Promise<PaginationMetaDataOutputDTO<PostListOutputDTO>> {
     /*Просим query-сервис "PostsQueryService" найти посты по ID блога.*/
-    return await this.postsQueryService.findAll(query, id);
+    return this.postsQueryService.findAll(query, id);
   }
 
   /*006. PUT-запрос по изменению блога по ID, используя URI-параметры.*/

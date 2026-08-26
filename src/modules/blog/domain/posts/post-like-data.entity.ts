@@ -13,7 +13,7 @@ export class PostLikeData {
     minlength: POST_VALIDATION_CONSTRAINTS.ID.MIN_LENGTH,
     maxlength: POST_VALIDATION_CONSTRAINTS.ID.MAX_LENGTH,
   })
-  postId: string;
+  public postId: string;
 
   @Prop({
     type: String,
@@ -22,7 +22,7 @@ export class PostLikeData {
     minlength: USER_VALIDATION_CONSTRAINTS.ID.MIN_LENGTH,
     maxlength: USER_VALIDATION_CONSTRAINTS.ID.MAX_LENGTH,
   })
-  userId: string;
+  public userId: string;
 
   @Prop({
     type: String,
@@ -31,13 +31,13 @@ export class PostLikeData {
     minlength: USER_VALIDATION_CONSTRAINTS.LOGIN.MIN_LENGTH,
     maxlength: USER_VALIDATION_CONSTRAINTS.LOGIN.MAX_LENGTH,
   })
-  login: string;
+  public login: string;
 
   @Prop({ type: String, required: true, enum: Object.values(PostLikeStatusDomainDTO) })
-  likeStatus: string;
+  public likeStatus: string;
 
   @Prop({ type: Date, immutable: true, default: Date.now })
-  addedAt: Date;
+  public addedAt: Date;
 }
 
 /*Создаем схему для данных о лайке поста на основе класса для сущности данных о лайке поста.*/

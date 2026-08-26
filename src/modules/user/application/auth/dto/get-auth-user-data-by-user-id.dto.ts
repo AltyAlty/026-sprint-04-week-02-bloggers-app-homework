@@ -1,4 +1,4 @@
-/*DTO для получения данных о пользователя по ID пользователя при предоставлении AT.*/
+/*DTO для получения данных о пользователе по ID пользователя при предоставлении AT.*/
 export class GetAuthUserDataByUserIdDTO {
-  id: string;
+  public id: string;
 }

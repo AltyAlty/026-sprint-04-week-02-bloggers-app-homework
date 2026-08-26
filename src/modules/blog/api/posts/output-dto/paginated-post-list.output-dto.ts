@@ -7,5 +7,5 @@ import { PostListOutputDTO } from './post-list.output-dto';
 просто тип.*/
 export class PaginatedPostListOutputDTO extends PaginationMetaDataOutputDTO<PostListOutputDTO> {
   @ApiProperty({ type: [PostOutputDTO] })
-  items: PostOutputDTO[];
+  public items: PostOutputDTO[];
 }

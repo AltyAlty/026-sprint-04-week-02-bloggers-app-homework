@@ -1,12 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { MailerService } from '@nestjs-modules/mailer';
 
-/*Сервис для работы с библиотекой nodemailer. Подключается в модуле "NotificationsModule".*/
+/*Сервис для работы с библиотекой nodemailer. Подключается в модуле "NotificationModule".*/
 @Injectable()
 export class EmailService {
-  constructor(private readonly mailerService: MailerService) {}
+  public constructor(private readonly mailerService: MailerService) {}
 
-  /*Метод для отправки письма с подтверждением регистрации пользователя.*/
+  /*Метод для отправки письма с кодом подтверждения регистрации пользователя.*/
   public async sendCompleteRegistrationEmail(email: string, code: string): Promise<boolean> {
     try {
       await this.mailerService.sendMail({
@@ -26,7 +26,7 @@ export class EmailService {
     }
   }
 
-  /*Метод для отправки письма с подтверждением регистрации пользователя.*/
+  /*Метод для отправки письма с кодом восстановления пароля пользователя.*/
   public async sendPasswordRecoveryEmail(email: string, code: string): Promise<boolean> {
     try {
       await this.mailerService.sendMail({

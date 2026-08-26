@@ -19,7 +19,7 @@ interface SwaggerMethod {
 }
 
 /*Функция для генерации Swagger-документации.*/
-export function swaggerSetup(app: INestApplication) {
+export function swaggerSetup(app: INestApplication): void {
   const config: Omit<OpenAPIObject, 'paths'> = new DocumentBuilder()
     .setTitle(SETTINGS.APP_NAME_FOR_SWAGGER)
     .addBearerAuth()
@@ -60,7 +60,7 @@ export function swaggerSetup(app: INestApplication) {
       функцию-компаратор. Swagger UI передает в нее две метода контроллера для сравнения, чтобы определить, какой из них
       выставить выше в списке. Если функция возвращает отрицательное число, то "methodA" идет раньше "methodB". Если
       положительное, то "methodB" идет раньше "methodA". Если 0, то порядок не меняется.*/
-      operationsSorter: (methodA: SwaggerMethod, methodB: SwaggerMethod) => {
+      operationsSorter: (methodA: SwaggerMethod, methodB: SwaggerMethod): number => {
         /*Кастомный порядок сортировки методов для контроллера "AuthController".*/
         const authControllerOrder: string[] = [
           'POST /api/auth/registration',

@@ -11,6 +11,10 @@ import type { PostModelType } from '../../modules/blog/domain/posts/model-types/
 import type { PostLikeDataModelType } from '../../modules/blog/domain/posts/model-types/post-like-data.model-type';
 import { Post } from '../../modules/blog/domain/posts/post.entity';
 import { PostLikeData } from '../../modules/blog/domain/posts/post-like-data.entity';
+import { EmailConfirmation } from '../../modules/user/domain/auth/email-confirmation.entity';
+import type { EmailConfirmationModelType } from '../../modules/user/domain/auth/model-types/email-confirmation.model-type';
+import type { PasswordRecoveryCodeDataModelType } from '../../modules/user/domain/auth/model-types/password-recovery-code-data.model-type';
+import { PasswordRecoveryCodeData } from '../../modules/user/domain/auth/password-recovery-code-data.entity';
 import type { UserModelType } from '../../modules/user/domain/users/model-types/user.model-type';
 import { User } from '../../modules/user/domain/users/user.entity';
 
@@ -24,6 +28,9 @@ export class TestingService {
     @InjectModel(Comment.name) private readonly commentModel: CommentModelType,
     @InjectModel(CommentLikeData.name) private readonly commentLikeDataModel: CommentLikeDataModelType,
     @InjectModel(User.name) private readonly userModel: UserModelType,
+    @InjectModel(EmailConfirmation.name) private readonly emailConfirmationModel: EmailConfirmationModelType,
+    @InjectModel(PasswordRecoveryCodeData.name)
+    private readonly passwordRecoveryCodeDataModel: PasswordRecoveryCodeDataModelType,
     @InjectConnection() private readonly connection: Connection
   ) {}
 
@@ -36,6 +43,8 @@ export class TestingService {
       this.commentModel.deleteMany({}),
       this.commentLikeDataModel.deleteMany({}),
       this.userModel.deleteMany({}),
+      this.emailConfirmationModel.deleteMany({}),
+      this.passwordRecoveryCodeDataModel.deleteMany({}),
     ]);
   }
 

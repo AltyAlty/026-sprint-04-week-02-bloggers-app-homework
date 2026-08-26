@@ -15,7 +15,7 @@ export class Blog {
     minlength: BLOG_VALIDATION_CONSTRAINTS.NAME.MIN_LENGTH,
     maxlength: BLOG_VALIDATION_CONSTRAINTS.NAME.MAX_LENGTH,
   })
-  name: string;
+  public name: string;
 
   @Prop({
     type: String,
@@ -24,7 +24,7 @@ export class Blog {
     minlength: BLOG_VALIDATION_CONSTRAINTS.DESCRIPTION.MIN_LENGTH,
     maxlength: BLOG_VALIDATION_CONSTRAINTS.DESCRIPTION.MAX_LENGTH,
   })
-  description: string;
+  public description: string;
 
   @Prop({
     type: String,
@@ -33,18 +33,18 @@ export class Blog {
     minlength: BLOG_VALIDATION_CONSTRAINTS.WEBSITE_URL.MIN_LENGTH,
     maxlength: BLOG_VALIDATION_CONSTRAINTS.WEBSITE_URL.MAX_LENGTH,
   })
-  websiteUrl: string;
+  public websiteUrl: string;
 
   @Prop({ type: Boolean, default: false })
-  isMembership: boolean;
+  public isMembership: boolean;
 
   /*Явно создаем поля "createdAt" и "updatedAt" без декоратора "@Prop()", так как хоть флаг "timestamps" и создает эти
   поля в схеме и документах, но TS о них не знает.*/
-  createdAt: Date;
-  updatedAt: Date;
+  public createdAt: Date;
+  public updatedAt: Date;
 
   @Prop({ type: Date, default: null })
-  deletedAt: Date | null;
+  public deletedAt: Date | null;
 
   /*Виртуальное свойство для получения ID блога.*/
   public get id(): string {

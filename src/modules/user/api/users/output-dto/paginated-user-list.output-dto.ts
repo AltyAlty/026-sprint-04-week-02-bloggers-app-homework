@@ -7,5 +7,5 @@ import { UserListOutputDTO } from './user-list.output-dto';
 не просто тип.*/
 export class PaginatedUserListOutputDTO extends PaginationMetaDataOutputDTO<UserListOutputDTO> {
   @ApiProperty({ type: [UserOutputDTO] })
-  items: UserOutputDTO[];
+  public items: UserOutputDTO[];
 }

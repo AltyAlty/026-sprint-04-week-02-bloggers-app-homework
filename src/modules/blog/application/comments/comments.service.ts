@@ -7,9 +7,9 @@ import type { CommentModelType } from '../../domain/comments/model-types/comment
 /*Сервис для комментариев.*/
 @Injectable()
 export class CommentsService {
-  constructor(
+  public constructor(
     @InjectModel(Comment.name)
-    private readonly CommentModel: CommentModelType,
+    private readonly commentModel: CommentModelType,
     private readonly commentsRepository: CommentsRepository
   ) {}
 

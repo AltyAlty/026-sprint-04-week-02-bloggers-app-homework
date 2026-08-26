@@ -7,5 +7,5 @@ import { BlogListOutputDTO } from './blog-list.output-dto';
 просто тип.*/
 export class PaginatedBlogListOutputDTO extends PaginationMetaDataOutputDTO<BlogListOutputDTO> {
   @ApiProperty({ type: [BlogOutputDTO] })
-  items: BlogOutputDTO[];
+  public items: BlogOutputDTO[];
 }

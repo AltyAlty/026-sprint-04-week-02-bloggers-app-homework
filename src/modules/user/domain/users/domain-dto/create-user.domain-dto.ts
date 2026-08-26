@@ -1,6 +1,6 @@
 /*Domain DTO для создания пользователя.*/
 export class CreateUserDomainDTO {
-  login: string;
-  email: string;
-  passwordHash: string;
+  public login: string;
+  public email: string;
+  public passwordHash: string;
 }

@@ -10,14 +10,14 @@ export class DefaultPaginationSettingsInputDTO {
   @IsInt()
   @Type((): NumberConstructor => Number)
   @IsOptional()
-  pageNumber: number = 1;
+  public pageNumber: number = 1;
 
   @ApiPropertyOptional({ default: 10, description: 'Page size' })
   @Min(1)
   @IsInt()
   @Type((): NumberConstructor => Number)
   @IsOptional()
-  pageSize: number = 10;
+  public pageSize: number = 10;
 
   @ApiPropertyOptional({
     enum: SortDirectionInputDTO,
@@ -27,7 +27,7 @@ export class DefaultPaginationSettingsInputDTO {
   })
   @IsEnum(SortDirectionInputDTO)
   @IsOptional()
-  sortDirection: SortDirectionInputDTO = SortDirectionInputDTO.Desc;
+  public sortDirection: SortDirectionInputDTO = SortDirectionInputDTO.Desc;
 
   /*Метод для подсчета сколько записей надо пропустить перед тем, как начать отдавать запрошенную страницу
   "pageNumber".*/

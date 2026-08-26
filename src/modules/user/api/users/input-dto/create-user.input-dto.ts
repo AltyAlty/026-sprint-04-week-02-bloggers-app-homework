@@ -13,7 +13,7 @@ export class CreateUserInputDTO {
   @IsNotEmpty({ message: 'Field "$property" must not be empty' })
   @IsString({ message: 'Field "$property" must be a string' })
   @Trim()
-  login: string;
+  public login: string;
 
   @Length(USER_VALIDATION_CONSTRAINTS.PASSWORD.MIN_LENGTH, USER_VALIDATION_CONSTRAINTS.PASSWORD.MAX_LENGTH, {
     message: `Field "$property" must be between $constraint1 and $constraint2 characters`,
@@ -21,12 +21,12 @@ export class CreateUserInputDTO {
   @IsNotEmpty({ message: 'Field "$property" must not be empty' })
   @IsString({ message: 'Field "$property" must be a string' })
   @Trim()
-  password: string;
+  public password: string;
 
   @IsEmail({}, { message: 'Field "$property" is invalid' })
   @Matches(USER_VALIDATION_CONSTRAINTS.EMAIL.MATCHES, { message: 'Field "$property" is invalid' })
   @IsNotEmpty({ message: 'Field "$property" must not be empty' })
   @IsString({ message: 'Field "$property" must be a string' })
   @Trim()
-  email: string;
+  public email: string;
 }

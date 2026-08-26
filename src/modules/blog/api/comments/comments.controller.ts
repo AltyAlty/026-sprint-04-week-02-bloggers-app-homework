@@ -9,7 +9,7 @@ import { SETTINGS } from '../../../../core/settings/settings';
 @ApiTags('Comments')
 @Controller(SETTINGS.COMMENTS_PREFIX)
 export class CommentsController {
-  constructor(private readonly commentsQueryService: CommentsQueryService) {}
+  public constructor(private readonly commentsQueryService: CommentsQueryService) {}
 
   /*001. GET-запрос по поиску комментария по ID, используя URI-параметры.*/
   @ApiOperation({ summary: 'Get a comment by ID' })
@@ -18,8 +18,8 @@ export class CommentsController {
   @ApiParam({ name: 'id', description: `A comment's ID`, format: 'ObjectId' })
   @Get(SETTINGS.GET_COMMENT_BY_ID_PATH)
   @HttpCode(HttpStatus.OK)
-  public async getPostById(@Param('id') id: string): Promise<CommentOutputDTO> {
+  public async getCommentById(@Param('id') id: string): Promise<CommentOutputDTO> {
     /*Просим query-сервис "CommentsQueryService" найти комментарий по ID.*/
-    return await this.commentsQueryService.findById(id);
+    return this.commentsQueryService.findById(id);
   }
 }

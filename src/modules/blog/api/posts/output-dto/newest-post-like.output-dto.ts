@@ -1,6 +1,6 @@
 /*Output DTO для данных об одном из последних лайков поста.*/
 export class NewestPostLikeOutputDTO {
-  addedAt: Date;
-  userId: string;
-  login: string;
+  public addedAt: Date;
+  public userId: string;
+  public login: string;
 }

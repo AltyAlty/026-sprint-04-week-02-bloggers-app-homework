@@ -16,6 +16,8 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
   для доступа к объектам запроса и ответа, пятым параметром - HTTP-статус, если стратегия вернула таковой.
   Результат работы этого метода будет помещен в свойство "user" объекта запроса, то есть в объект "req.user".*/
   public handleRequest<TUser = UserJwtAuthContextDTO>(error: any, user: TUser): TUser {
+    if (error instanceof DomainException) throw error;
+
     if (error || !user) {
       throw new DomainException({
         code: DomainExceptionCode.InvalidAccessJwt,

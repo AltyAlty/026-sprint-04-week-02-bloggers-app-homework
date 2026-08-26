@@ -13,5 +13,5 @@ export class GetPostListQueryInputDTO extends DefaultPaginationSettingsInputDTO 
   })
   @IsEnum(PostSortFieldQueryInputDTO)
   @IsOptional()
-  sortBy: PostSortFieldQueryInputDTO = PostSortFieldQueryInputDTO.CreatedAt;
+  public sortBy: PostSortFieldQueryInputDTO = PostSortFieldQueryInputDTO.CreatedAt;
 }

@@ -7,6 +7,11 @@ import { Comment, CommentSchema } from '../modules/blog/domain/comments/comment.
 import { CommentLikeData, CommentLikeDataSchema } from '../modules/blog/domain/comments/comment-like-data.entity';
 import { Post, PostSchema } from '../modules/blog/domain/posts/post.entity';
 import { PostLikeData, PostLikeDataSchema } from '../modules/blog/domain/posts/post-like-data.entity';
+import { EmailConfirmation, EmailConfirmationSchema } from '../modules/user/domain/auth/email-confirmation.entity';
+import {
+  PasswordRecoveryCodeData,
+  PasswordRecoveryCodeDataSchema,
+} from '../modules/user/domain/auth/password-recovery-code-data.entity';
 import { User, UserSchema } from '../modules/user/domain/users/user.entity';
 
 /*Модуль для тестирования приложения.*/
@@ -19,6 +24,8 @@ import { User, UserSchema } from '../modules/user/domain/users/user.entity';
       { name: Comment.name, schema: CommentSchema },
       { name: CommentLikeData.name, schema: CommentLikeDataSchema },
       { name: User.name, schema: UserSchema },
+      { name: EmailConfirmation.name, schema: EmailConfirmationSchema },
+      { name: PasswordRecoveryCodeData.name, schema: PasswordRecoveryCodeDataSchema },
     ]),
   ],
   controllers: [TestingController],

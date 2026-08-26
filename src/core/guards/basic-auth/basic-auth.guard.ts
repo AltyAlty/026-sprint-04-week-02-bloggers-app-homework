@@ -8,9 +8,9 @@ import { SETTINGS } from '../../settings/settings';
 /*Гард для basic авторизации.*/
 @Injectable()
 export class BasicAuthGuard implements CanActivate {
-  private readonly login = SETTINGS.BASIC_AUTH_ADMIN_LOGIN;
-  private readonly password = SETTINGS.BASIC_AUTH_ADMIN_PASSWORD;
-  constructor(private reflector: Reflector) {}
+  private readonly login: string = SETTINGS.BASIC_AUTH_ADMIN_LOGIN;
+  private readonly password: string = SETTINGS.BASIC_AUTH_ADMIN_PASSWORD;
+  public constructor(private readonly reflector: Reflector) {}
 
   /*Реализуем метод "canActivate()" как этого требует интерфейс "CanActivate()".*/
   public canActivate(context: ExecutionContext): boolean {
@@ -51,8 +51,11 @@ export class BasicAuthGuard implements CanActivate {
     const token: string = authHeader.split(' ')[1];
     /*Расшифровываем токен из формата Base64 в обычную строку.*/
     const credentials: string = Buffer.from(token, 'base64').toString('utf-8');
-    /*Разделяем расшифрованный токен на логин и пароль.*/
-    const [username, password]: string[] = credentials.split(':');
+    /*Разделяем расшифрованный токен на логин и пароль так, чтобы, например, вариант "admin:pass:123" был обработан
+    корректно.*/
+    const separatorIndex: number = credentials.indexOf(':');
+    const username: string = credentials.substring(0, separatorIndex);
+    const password: string = credentials.substring(separatorIndex + 1);
 
     /*Если логин или пароль не совпадают с заранее заданными значениями, то сообщаем об отказе в авторизации клиенту.*/
     if (username !== this.login || password !== this.password)

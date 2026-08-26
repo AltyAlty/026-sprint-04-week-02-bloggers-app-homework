@@ -13,5 +13,5 @@ export class GetCommentListByPostIdQueryInputDTO extends DefaultPaginationSettin
   })
   @IsEnum(CommentSortFieldQueryInputDTO)
   @IsOptional()
-  sortBy: CommentSortFieldQueryInputDTO = CommentSortFieldQueryInputDTO.CreatedAt;
+  public sortBy: CommentSortFieldQueryInputDTO = CommentSortFieldQueryInputDTO.CreatedAt;
 }

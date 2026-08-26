@@ -1,6 +1,6 @@
 /*DTO для создания блога.*/
 export class CreateBlogDTO {
-  name: string;
-  description: string;
-  websiteUrl: string;
+  public name: string;
+  public description: string;
+  public websiteUrl: string;
 }

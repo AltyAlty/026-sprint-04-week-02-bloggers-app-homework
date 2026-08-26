@@ -1,6 +1,6 @@
-/*DTO для создания поста.*/
+/*DTO для создания поста в блоге.*/
 export class CreatePostForBlogDTO {
-  title: string;
-  shortDescription: string;
-  content: string;
+  public title: string;
+  public shortDescription: string;
+  public content: string;
 }

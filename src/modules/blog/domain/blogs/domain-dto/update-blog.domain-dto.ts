@@ -1,6 +1,6 @@
 /*Domain DTO для изменения блога.*/
 export class UpdateBlogDomainDTO {
-  name: string;
-  description: string;
-  websiteUrl: string;
+  public name: string;
+  public description: string;
+  public websiteUrl: string;
 }

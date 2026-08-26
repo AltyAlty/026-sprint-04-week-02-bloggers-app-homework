@@ -9,5 +9,5 @@ export class ResendConfirmationEmailInputDTO {
   @IsNotEmpty({ message: 'Field "$property" must not be empty' })
   @IsString({ message: 'Field "$property" must be a string' })
   @Trim()
-  email: string;
+  public email: string;
 }

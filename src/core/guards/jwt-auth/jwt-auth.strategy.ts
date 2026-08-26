@@ -10,7 +10,7 @@ import { UserJwtAuthContextDTO } from './dto/user-jwt-auth-context.dto';
 /*Стратегия для авторизации по JWT, используя библиотеку Passport.js.*/
 @Injectable()
 export class JwtAuthStrategy extends PassportStrategy(Strategy, 'jwt') {
-  constructor(private authService: AuthService) {
+  public constructor(private readonly authService: AuthService) {
     /*Настраиваем как библиотеке Passport.js работать с JWT.*/
     super({
       /*Указываем искать токен в заголовке "Authorization" в формате "Bearer token".*/

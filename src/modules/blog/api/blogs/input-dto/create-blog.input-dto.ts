@@ -8,9 +8,9 @@ export class CreateBlogInputDTO {
     message: 'Field "$property" must be between $constraint1 and $constraint2 characters',
   })
   @IsNotEmpty({ message: 'Field "$property" must not be empty' })
-  @IsString({ message: 'Field "$property$property" must be a string' })
+  @IsString({ message: 'Field "$property" must be a string' })
   @Trim()
-  name: string;
+  public name: string;
 
   @Length(BLOG_VALIDATION_CONSTRAINTS.DESCRIPTION.MIN_LENGTH, BLOG_VALIDATION_CONSTRAINTS.DESCRIPTION.MAX_LENGTH, {
     message: 'Field "$property" must be between $constraint1 and $constraint2 characters',
@@ -18,7 +18,7 @@ export class CreateBlogInputDTO {
   @IsNotEmpty({ message: 'Field "$property" must not be empty' })
   @IsString({ message: 'Field "$property" must be a string' })
   @Trim()
-  description: string;
+  public description: string;
 
   @IsUrl({}, { message: 'Field "$property" is invalid' })
   @Matches(BLOG_VALIDATION_CONSTRAINTS.WEBSITE_URL.MATCHES, {
@@ -30,5 +30,5 @@ export class CreateBlogInputDTO {
   @IsNotEmpty({ message: 'Field "$property" must not be empty' })
   @IsString({ message: 'Field "$property" must be a string' })
   @Trim()
-  websiteUrl: string;
+  public websiteUrl: string;
 }

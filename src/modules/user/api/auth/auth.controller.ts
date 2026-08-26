@@ -31,7 +31,7 @@ import { ExtractUserDataFromRequest } from './decorators/param-extraction/extrac
 @ApiTags('Auth')
 @Controller(SETTINGS.AUTH_PREFIX)
 export class AuthController {
-  constructor(
+  public constructor(
     private readonly authService: AuthService,
     private readonly usersService: UsersService,
     private readonly authQueryService: AuthQueryService
@@ -133,7 +133,7 @@ export class AuthController {
     @ExtractUserDataFromRequest() user: UserLocalAuthContextDTO
   ): Promise<AuthUserByLoginOrEmailOutputDTO> {
     /*Просим сервис "AuthService" создать токены для пользователя.*/
-    return await this.authService.createUserTokensData(user);
+    return this.authService.createUserTokensData(user);
   }
 
   /*007. GET-запрос по получению данных пользователя по AT.*/
@@ -152,6 +152,6 @@ export class AuthController {
     @ExtractUserDataFromRequest() user: UserJwtAuthContextDTO
   ): Promise<GetAuthUserDataByAccessTokenOutputDTO> {
     /*Просим сервис "AuthQueryService" найти данные о пользователе по ID пользователя при предоставлении AT.*/
-    return await this.authQueryService.getAuthUserDataByUserId(user);
+    return this.authQueryService.getAuthUserDataByUserId(user);
   }
 }

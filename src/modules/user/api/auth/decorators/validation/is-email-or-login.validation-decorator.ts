@@ -4,11 +4,11 @@ import { USER_VALIDATION_CONSTRAINTS } from '../../../../../../core/validation/c
 
 /*Функция "IsEmailOrLogin()" - это фабрика декораторов, которая принимает необязательные настройки валидации, например,
 кастомное сообщение об ошибке в формате "{ message: 'text' }".*/
-export function IsEmailOrLogin(validationOptions?: ValidationOptions) {
+export function IsEmailOrLogin(validationOptions?: ValidationOptions): PropertyDecorator {
   /*Возвращаем функцию-декоратор свойства. TS автоматически применит ее к какому-то свойству, если увидит декоратор
   "@IsEmailOrLogin()" рядом со свойством. TS передаст в эту функцию-декоратор прототип класса, а вторым параметром -
   имя свойства в виде строки.*/
-  return function (object: object, propertyName: string) {
+  return function (object: object, propertyName: string): void {
     /*Вызываем функцию "registerDecorator()", чтобы зарегистрировать кастомный валидационный декоратор свойства во
     внутреннем реестре библиотеки class-validator. В параметрах функции "registerDecorator()" конфигурируем объект с
     настройками этой функции.*/
@@ -63,9 +63,9 @@ export function IsEmailOrLogin(validationOptions?: ValidationOptions) {
         логином или email.*/
         defaultMessage(args: ValidationArguments): string {
           /*Получаем значение свойства.*/
-          const value: string = args.value as string;
+          const value: unknown = args.value as string;
           /*Определяем, является ли значение свойства email.*/
-          const isEmail: boolean = value?.includes('@') && value?.includes('.');
+          const isEmail: boolean = typeof value === 'string' && value.includes('@') && value.includes('.');
           /*Возвращаем разные сообщения об ошибках в зависимости от того чем является значение свойства.*/
           if (isEmail) return 'Email is invalid';
           return `Login must be between ${USER_VALIDATION_CONSTRAINTS.LOGIN.MIN_LENGTH} and ${USER_VALIDATION_CONSTRAINTS.LOGIN.MAX_LENGTH} characters and can contain only letters, numbers, underscores and hyphens`;

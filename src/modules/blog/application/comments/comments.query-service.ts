@@ -15,7 +15,7 @@ import { PostDocumentType } from '../../domain/posts/document-types/post.documen
 /*Query-сервис для комментариев.*/
 @Injectable()
 export class CommentsQueryService {
-  constructor(
+  public constructor(
     private readonly postsQueryRepository: PostsQueryRepository,
     private readonly commentsQueryRepository: CommentsQueryRepository
   ) {}
@@ -56,7 +56,7 @@ export class CommentsQueryService {
     dto: GetCommentListByPostIdQueryInputDTO,
     userId?: string
   ): Promise<PaginationMetaDataOutputDTO<CommentListOutputDTO>> {
-    /*Просим query-сервис "PostsQueryService" найти пост по ID.*/
+    /*Просим query-репозиторий "PostsQueryRepository" найти пост по ID в БД.*/
     const post: PostDocumentType | null = await this.postsQueryRepository.findById(postId);
 
     /*Если пост не был найден, то выбрасываем исключение с информацией об этом.*/

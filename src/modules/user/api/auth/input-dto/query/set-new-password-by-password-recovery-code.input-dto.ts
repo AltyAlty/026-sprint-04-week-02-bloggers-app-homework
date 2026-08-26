@@ -10,11 +10,11 @@ export class SetNewPasswordByPasswordRecoveryCodeInputDTO {
   @IsNotEmpty({ message: 'Field "$property" must not be empty' })
   @IsString({ message: 'Field "$property" must be a string' })
   @Trim()
-  password: string;
+  public password: string;
 
   @Matches(USER_VALIDATION_CONSTRAINTS.PASSWORD_RECOVERY_CODE.MATCHES, { message: 'Field "$property" is invalid' })
   @IsNotEmpty({ message: 'Field "$property" must not be empty' })
   @IsString({ message: 'Field "$property" must be a string' })
   @Trim()
-  recoveryCode: string;
+  public recoveryCode: string;
 }

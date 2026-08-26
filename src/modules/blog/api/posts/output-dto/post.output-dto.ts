@@ -11,14 +11,14 @@ import { PostListDocumentType } from '../../../domain/posts/document-types/post-
 
 /*Output DTO для поста.*/
 export class PostOutputDTO {
-  id: string;
-  title: string;
-  shortDescription: string;
-  content: string;
-  blogId: string;
-  blogName: string;
-  createdAt: Date;
-  extendedLikesInfo: ExtendedLikesInfoOutputDTO;
+  public id: string;
+  public title: string;
+  public shortDescription: string;
+  public content: string;
+  public blogId: string;
+  public blogName: string;
+  public createdAt: Date;
+  public extendedLikesInfo: ExtendedLikesInfoOutputDTO;
 
   /*Маппер для преобразования поста из БД в подготовленный для отправки клиенту пост.*/
   public static mapFromPostDocumentTypeToPostOutputDTO(
@@ -49,7 +49,8 @@ export class PostOutputDTO {
     return postOutputDTO;
   }
 
-  /*Маппер для преобразования постов из БД в подготовленные для отправки клиенту посты.*/
+  /*Маппер для преобразования постов из БД в подготовленные для отправки клиенту посты. Использование здесь репозитория
+  нарушает DDD - лучше логику этого маппера делать в сервисах.*/
   public static async mapFromPostListDocumentTypeToPostListOutputDTO(
     posts: PostListDocumentType,
     postsQueryRepository: PostsQueryRepository,
@@ -81,7 +82,7 @@ export class PostOutputDTO {
 
     /*Создаем Map формата "postId: PostLikeDataListDocumentType", чтобы избежать многочисленных запросов в БД для
     получения данных о трех последних лайках каждого поста.*/
-    const newestLikesMap: Map<string, PostLikeDataListDocumentType> =
+    const newestLikesMap: Map<string, NewestPostLikeListOutputDTO> =
       /*Просим query-репозиторий "PostsQueryRepository" найти данные о трех последних лайках постов по ID постов в БД.*/
       await postsQueryRepository.findLastThreeLikesForPostsByPostIds(postIds);
 
@@ -92,7 +93,7 @@ export class PostOutputDTO {
       /*Получаем статус лайка поста.*/
       const likeStatus: PostLikeStatusOutputDTO = postLikesDataMap.get(postId) ?? PostLikeStatusOutputDTO.None;
       /*Получаем данные о трех последних лайках поста.*/
-      const newestLikes: PostLikeDataListDocumentType = newestLikesMap.get(postId) ?? [];
+      const newestLikes: NewestPostLikeListOutputDTO = newestLikesMap.get(postId) ?? [];
       /*Преобразовываем пост из БД в подготовленный для отправки клиенту пост.*/
       return this.mapFromPostDocumentTypeToPostOutputDTO(post, likeStatus, newestLikes);
     });

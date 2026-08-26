@@ -4,12 +4,12 @@ import { BlogListDocumentType } from '../../../domain/blogs/document-types/blog-
 
 /*Output DTO для блога.*/
 export class BlogOutputDTO {
-  id: string;
-  name: string;
-  description: string;
-  websiteUrl: string;
-  createdAt: Date;
-  isMembership: boolean;
+  public id: string;
+  public name: string;
+  public description: string;
+  public websiteUrl: string;
+  public createdAt: Date;
+  public isMembership: boolean;
 
   /*Маппер для преобразования блога из БД в подготовленный для отправки клиенту блог.*/
   public static mapFromBlogDocumentTypeToBlogOutputDTO(blog: BlogDocumentType): BlogOutputDTO {

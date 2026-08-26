@@ -15,7 +15,7 @@ export class EmailConfirmation {
     minlength: USER_VALIDATION_CONSTRAINTS.ID.MIN_LENGTH,
     maxlength: USER_VALIDATION_CONSTRAINTS.ID.MAX_LENGTH,
   })
-  userId: string;
+  public userId: string;
 
   @Prop({
     type: String,
@@ -24,20 +24,20 @@ export class EmailConfirmation {
     minlength: USER_VALIDATION_CONSTRAINTS.CONFIRMATION_REGISTRATION_CODE.MIN_LENGTH,
     maxlength: USER_VALIDATION_CONSTRAINTS.CONFIRMATION_REGISTRATION_CODE.MAX_LENGTH,
   })
-  confirmationCode: string;
+  public confirmationCode: string;
 
   @Prop({
     type: Date,
     required: true,
     expires: SETTINGS.CONFIRMATION_REGISTRATION_CODE_EXPIRATION_TIME_IN_DB_IN_SECONDS,
   })
-  expirationDate: Date;
+  public expirationDate: Date;
 
-  createdAt: Date;
-  updatedAt: Date;
+  public createdAt: Date;
+  public updatedAt: Date;
 
   @Prop({ type: Date, default: null })
-  deletedAt: Date | null;
+  public deletedAt: Date | null;
 
   /*Метод для создания данных о подтверждении регистрации пользователя.*/
   public static createInstance(dto: CreateEmailConfirmationDomainDTO): EmailConfirmationDocumentType {

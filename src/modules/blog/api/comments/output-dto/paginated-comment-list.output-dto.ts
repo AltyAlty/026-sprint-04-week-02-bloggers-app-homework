@@ -7,5 +7,5 @@ import { CommentListOutputDTO } from './comment-list.output-dto';
 просто тип.*/
 export class PaginatedCommentListOutputDTO extends PaginationMetaDataOutputDTO<CommentListOutputDTO> {
   @ApiProperty({ type: [CommentOutputDTO] })
-  items: CommentOutputDTO[];
+  public items: CommentOutputDTO[];
 }

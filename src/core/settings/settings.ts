@@ -9,8 +9,8 @@ export const SETTINGS = {
 
   APP_NAME_FOR_SWAGGER: 'Bloggers App Swagger API',
 
-  BASIC_AUTH_ADMIN_LOGIN: process.env.BASIC_AUTH_ADMIN_LOGIN,
-  BASIC_AUTH_ADMIN_PASSWORD: process.env.BASIC_AUTH_ADMIN_PASSWORD,
+  BASIC_AUTH_ADMIN_LOGIN: String(process.env.BASIC_AUTH_ADMIN_LOGIN),
+  BASIC_AUTH_ADMIN_PASSWORD: String(process.env.BASIC_AUTH_ADMIN_PASSWORD),
   AT_SECRET: String(process.env.AT_SECRET),
   AT_TIME: process.env.AT_TIME,
   RT_SECRET: String(process.env.RT_SECRET),

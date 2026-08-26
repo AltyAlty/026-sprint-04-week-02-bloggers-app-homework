@@ -10,12 +10,12 @@ import { User } from '../../domain/users/user.entity';
 /*Query-репозиторий для пользователей.*/
 @Injectable()
 export class UsersQueryRepository {
-  constructor(@InjectModel(User.name) private readonly UserModel: UserModelType) {}
+  public constructor(@InjectModel(User.name) private readonly userModel: UserModelType) {}
 
   /*Метод для поиска пользователя по ID в БД.*/
   public async findById(id: string): Promise<UserDocumentType | null> {
     /*Просим модель "UserModel" найти пользователя по ID в БД.*/
-    return await this.UserModel.findOne({ _id: id, deletedAt: null });
+    return await this.userModel.findOne({ _id: id, deletedAt: null });
   }
 
   /*Метод для поиска пользователей в БД.*/
@@ -28,16 +28,20 @@ export class UsersQueryRepository {
     const conditions: QueryFilter<UserDocumentType>[] = [];
     if (dto.searchLoginTerm) conditions.push({ login: { $regex: dto.searchLoginTerm, $options: 'i' } });
     if (dto.searchEmailTerm) conditions.push({ email: { $regex: dto.searchEmailTerm, $options: 'i' } });
-    const filter: QueryFilter<UserDocumentType> = conditions.length > 0 ? { $or: conditions } : {};
+    const filter: QueryFilter<UserDocumentType> = {
+      deletedAt: null,
+      ...(conditions.length > 0 ? { $or: conditions } : {}),
+    };
 
     /*Просим модель "UserModel" найти пользователей в БД и подсчитать общее количество документов, подходящих под
     фильтр, без учета пагинации.*/
     const [items, totalCount]: [UserListDocumentType, number] = await Promise.all([
-      this.UserModel.find(filter)
+      this.userModel
+        .find(filter)
         .sort({ [dto.sortBy]: dto.sortDirection })
         .skip(skip)
         .limit(dto.pageSize),
-      this.UserModel.countDocuments(filter),
+      this.userModel.countDocuments(filter),
     ]);
 
     /*Возвращаем данные по пользователям.*/

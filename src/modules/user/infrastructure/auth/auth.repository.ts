@@ -10,10 +10,10 @@ import { PasswordRecoveryCodeData } from '../../domain/auth/password-recovery-co
 /*Репозиторий для работы с аутентификацией и авторизацией в БД.*/
 @Injectable()
 export class AuthRepository {
-  constructor(
-    @InjectModel(EmailConfirmation.name) private readonly EmailConfirmationModel: EmailConfirmationModelType,
+  public constructor(
+    @InjectModel(EmailConfirmation.name) private readonly emailConfirmationModel: EmailConfirmationModelType,
     @InjectModel(PasswordRecoveryCodeData.name)
-    private readonly PasswordRecoveryCodeDataModel: PasswordRecoveryCodeDataModelType
+    private readonly passwordRecoveryCodeDataModel: PasswordRecoveryCodeDataModelType
   ) {}
 
   /*Метод для сохранения данных о подтверждении регистрации пользователя в БД.*/
@@ -32,7 +32,7 @@ export class AuthRepository {
   public async findEmailConfirmationByUserId(userId: string): Promise<EmailConfirmationDocumentType | null> {
     /*Просим модель "EmailConfirmationModel" найти данные о подтверждении регистрации пользователя по ID пользователя в
     БД.*/
-    return await this.EmailConfirmationModel.findOne({ userId });
+    return await this.emailConfirmationModel.findOne({ userId });
   }
 
   /*Метод для поиска данных о подтверждении регистрации пользователя по коду подтверждения регистрации пользователя в
@@ -40,7 +40,7 @@ export class AuthRepository {
   public async findEmailConfirmationByCode(confirmationCode: string): Promise<EmailConfirmationDocumentType | null> {
     /*Просим модель "EmailConfirmationModel" найти данные о подтверждении регистрации пользователя по коду подтверждения
     регистрации пользователя в БД.*/
-    return await this.EmailConfirmationModel.findOne({ confirmationCode });
+    return await this.emailConfirmationModel.findOne({ confirmationCode });
   }
 
   /*Метод для поиска данных о коде восстановления пароля пользователя по ID пользователя в БД.*/
@@ -49,7 +49,7 @@ export class AuthRepository {
   ): Promise<PasswordRecoveryCodeDataDocumentType | null> {
     /*Просим модель "PasswordRecoveryCodeDataModel" найти данные о коде восстановления пароля пользователя по ID
     пользователя в БД.*/
-    return await this.PasswordRecoveryCodeDataModel.findOne({ userId });
+    return await this.passwordRecoveryCodeDataModel.findOne({ userId });
   }
 
   /*Метод для поиска данных о коде восстановления пароля пользователя по коду восстановления пароля пользователя в БД.*/
@@ -58,20 +58,20 @@ export class AuthRepository {
   ): Promise<PasswordRecoveryCodeDataDocumentType | null> {
     /*Просим модель "PasswordRecoveryCodeDataModel" найти данные о коде восстановления пароля пользователя по коду
     восстановления пароля пользователя в БД.*/
-    return await this.PasswordRecoveryCodeDataModel.findOne({ passwordRecoveryCode });
+    return await this.passwordRecoveryCodeDataModel.findOne({ passwordRecoveryCode });
   }
 
   /*Метод для удаления всех данных о подтверждении регистрации пользователя по ID пользователя в БД.*/
   public async deleteAllEmailConfirmationsByUserId(userId: string): Promise<void> {
     /*Просим модель "EmailConfirmationModel" удалить все данные о подтверждении регистрации пользователя по ID
     пользователя в БД.*/
-    await this.EmailConfirmationModel.deleteMany({ userId });
+    await this.emailConfirmationModel.deleteMany({ userId });
   }
 
   /*Метод для удаления данных о всех кодах восстановления пароля пользователя по ID пользователя в БД.*/
   public async deleteAllRecoveryCodesDataByUserId(userId: string): Promise<void> {
     /*Просим модель "PasswordRecoveryCodeDataModel" удалить данные о всех кодах восстановления пароля пользователя по ID
     пользователя в БД.*/
-    await this.PasswordRecoveryCodeDataModel.deleteMany({ userId });
+    await this.passwordRecoveryCodeDataModel.deleteMany({ userId });
   }
 }

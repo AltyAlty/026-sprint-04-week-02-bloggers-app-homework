@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { BlogsQueryRepository } from '../../infrastructure/blogs/blogs.query-repository';
 import { PostsQueryRepository } from '../../infrastructure/posts/posts.query-repository';
 import { GetPostListQueryInputDTO } from '../../api/posts/input-dto/query/get-post-list-query.input-dto';
@@ -16,7 +16,7 @@ import { PostListDocumentType } from '../../domain/posts/document-types/post-lis
 /*Query-сервис для постов.*/
 @Injectable()
 export class PostsQueryService {
-  constructor(
+  public constructor(
     private readonly blogsQueryRepository: BlogsQueryRepository,
     private readonly postsQueryRepository: PostsQueryRepository
   ) {}

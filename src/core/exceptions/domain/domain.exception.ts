@@ -42,13 +42,14 @@ export enum DomainExceptionCode {
 
 /*Кастомный класс исключений для доменного слоя.*/
 export class DomainException extends Error {
-  code: DomainExceptionCode;
-  message: string;
-  field?: string;
+  public readonly code: DomainExceptionCode;
+  public readonly message: string;
+  public readonly field?: string | undefined;
 
-  constructor(errorInfo: { code: DomainExceptionCode; message: string; field?: string }) {
+  public constructor(errorInfo: { code: DomainExceptionCode; message: string; field?: string }) {
     /*Встроенный родительский класс "Error" может принимать текст сообщения об ошибке.*/
     super(errorInfo.message);
+    this.name = DomainException.name;
     this.code = errorInfo.code;
     this.message = errorInfo.message;
     this.field = errorInfo.field || '';

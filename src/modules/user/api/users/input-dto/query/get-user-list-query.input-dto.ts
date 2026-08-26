@@ -1,8 +1,8 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { Transform } from 'class-transformer';
 import { IsEnum, IsOptional, IsString } from 'class-validator';
 import { DefaultPaginationSettingsInputDTO } from '../../../../../../core/pagination/input-dto/default-pagination-settings.input-dto';
 import { UserSortFieldQueryInputDTO } from './user-sort-field-query.input-dto';
+import { Trim } from '../../../../../../core/decorators/transformation/trim.transformation-decorator';
 
 /*Input DTO для query-параметров при поиске пользователей.*/
 export class GetUserListQueryInputDTO extends DefaultPaginationSettingsInputDTO {
@@ -14,17 +14,17 @@ export class GetUserListQueryInputDTO extends DefaultPaginationSettingsInputDTO 
   })
   @IsEnum(UserSortFieldQueryInputDTO)
   @IsOptional()
-  sortBy: UserSortFieldQueryInputDTO = UserSortFieldQueryInputDTO.CreatedAt;
+  public sortBy: UserSortFieldQueryInputDTO = UserSortFieldQueryInputDTO.CreatedAt;
 
   @ApiPropertyOptional({ default: null, description: 'Term to search by' })
   @IsString()
-  @Transform(({ value }: { value: string }) => value?.trim())
+  @Trim()
   @IsOptional()
-  searchLoginTerm: string | null = null;
+  public searchLoginTerm: string | null = null;
 
   @ApiPropertyOptional({ default: null, description: 'Term to search by' })
   @IsString()
-  @Transform(({ value }: { value: string }) => value?.trim())
+  @Trim()
   @IsOptional()
-  searchEmailTerm: string | null = null;
+  public searchEmailTerm: string | null = null;
 }

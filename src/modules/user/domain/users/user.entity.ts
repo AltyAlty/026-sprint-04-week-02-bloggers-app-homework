@@ -17,7 +17,7 @@ export class User {
     minlength: USER_VALIDATION_CONSTRAINTS.LOGIN.MIN_LENGTH,
     maxlength: USER_VALIDATION_CONSTRAINTS.LOGIN.MAX_LENGTH,
   })
-  login: string;
+  public login: string;
 
   @Prop({
     type: String,
@@ -27,7 +27,7 @@ export class User {
     minlength: USER_VALIDATION_CONSTRAINTS.EMAIL.MIN_LENGTH,
     maxlength: USER_VALIDATION_CONSTRAINTS.EMAIL.MAX_LENGTH,
   })
-  originalEmail: string;
+  public originalEmail: string;
 
   @Prop({
     type: String,
@@ -37,7 +37,7 @@ export class User {
     minlength: USER_VALIDATION_CONSTRAINTS.EMAIL.MIN_LENGTH,
     maxlength: USER_VALIDATION_CONSTRAINTS.EMAIL.MAX_LENGTH,
   })
-  email: string;
+  public email: string;
 
   @Prop({
     type: String,
@@ -45,16 +45,16 @@ export class User {
     minlength: USER_VALIDATION_CONSTRAINTS.PASSWORD_HASH.MIN_LENGTH,
     maxlength: USER_VALIDATION_CONSTRAINTS.PASSWORD_HASH.MAX_LENGTH,
   })
-  passwordHash: string;
+  public passwordHash: string;
 
   @Prop({ type: Boolean, default: false })
-  isConfirmed: boolean;
+  public isConfirmed: boolean;
 
-  createdAt: Date;
-  updatedAt: Date;
+  public createdAt: Date;
+  public updatedAt: Date;
 
   @Prop({ type: Date, default: null })
-  deletedAt: Date | null;
+  public deletedAt: Date | null;
 
   /*Виртуальное свойство для получения ID пользователя.*/
   public get id(): string {

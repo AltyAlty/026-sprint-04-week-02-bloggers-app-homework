@@ -19,9 +19,9 @@ import { UpdatePostDTO } from './dto/update-post.dto';
 /*Сервис для постов.*/
 @Injectable()
 export class PostsService {
-  constructor(
+  public constructor(
     @InjectModel(Post.name)
-    private readonly PostModel: PostModelType,
+    private readonly postModel: PostModelType,
     private readonly commentsService: CommentsService,
     private readonly blogsRepository: BlogsRepository,
     private readonly postsRepository: PostsRepository
@@ -40,8 +40,8 @@ export class PostsService {
         field: 'blogId',
       });
 
-    /*Если блог не был найден, то просим модель "PostModel" создать пост.*/
-    const post: PostDocumentType = this.PostModel.createInstance({ ...dto, blogName: blog.name });
+    /*Если блог был найден, то просим модель "PostModel" создать пост.*/
+    const post: PostDocumentType = this.postModel.createInstance({ ...dto, blogName: blog.name });
     /*Просим репозиторий "PostsRepository" сохранить пост в БД.*/
     await this.postsRepository.save(post);
     /*Преобразовываем пост из БД в подготовленный для отправки клиенту пост и возвращаем его.*/
@@ -61,45 +61,17 @@ export class PostsService {
         field: 'blogId',
       });
 
-    /*Если блог не был найден, то просим модель "PostModel" создать пост в блоге.*/
-    const post: PostDocumentType = this.PostModel.createInstance({ ...dto, blogId, blogName: blog.name });
+    /*Если блог был найден, то просим модель "PostModel" создать пост в блоге.*/
+    const post: PostDocumentType = this.postModel.createInstance({ ...dto, blogId, blogName: blog.name });
     /*Просим репозиторий "PostsRepository" сохранить пост в БД.*/
     await this.postsRepository.save(post);
     /*Преобразовываем пост из БД в подготовленный для отправки клиенту пост и возвращаем его.*/
     return PostOutputDTO.mapFromPostDocumentTypeToPostOutputDTO(post, PostLikeStatusOutputDTO.None, []);
   }
 
-  /*Метод для поиска поста по ID.*/
-  public async findById(id: string, userId?: string): Promise<PostOutputDTO> {
-    /*Просим репозиторий "PostsRepository" найти пост по ID в БД.*/
-    const post: PostDocumentType | null = await this.postsRepository.findById(id);
-
-    /*Если пост не был найден, то выбрасываем исключение с информацией об этом.*/
-    if (!post)
-      throw new DomainException({ code: DomainExceptionCode.PostNotFound, message: 'Post not found', field: 'id' });
-
-    /*Если пост был найден, то формируем статус лайка поста.*/
-    let likeStatus: PostLikeStatusOutputDTO = PostLikeStatusOutputDTO.None;
-
-    /*Если в запросе был указан AT.*/
-    if (userId) {
-      /*Просим репозиторий "PostsRepository" найти данные о лайке поста по ID поста и ID пользователя в БД.*/
-      const postLikeData: PostLikeDataDocumentType | null =
-        await this.postsRepository.findPostLikeDataByPostIdAndUserId(id, userId);
-
-      /*Если данные о лайке поста были найдены, то получаем статус лайка.*/
-      if (postLikeData) likeStatus = postLikeData.likeStatus as unknown as PostLikeStatusOutputDTO;
-    }
-
-    /*Просим репозиторий "PostsRepository" найти данные о трех последних лайках поста по ID поста в БД.*/
-    const newestLikes: NewestPostLikeListOutputDTO = await this.postsRepository.findLastThreePostLikes(id);
-    /*Преобразовываем пост из БД в подготовленный для отправки клиенту пост и возвращаем его.*/
-    return PostOutputDTO.mapFromPostDocumentTypeToPostOutputDTO(post, likeStatus, newestLikes);
-  }
-
   /*Метод для поиска поста по ID без выброса исключений.*/
   public async findByIdWithoutExceptions(id: string): Promise<PostDocumentType | null> {
-    /*Просим репозиторий "PostsRepository" найти поста по ID в БД.*/
+    /*Просим репозиторий "PostsRepository" найти пост по ID в БД.*/
     return this.postsRepository.findById(id);
   }
 
@@ -123,7 +95,7 @@ export class PostsService {
   }
 
   /*Метод для soft удаления поста по ID.*/
-  public async markAsDeletedByID(id: string) {
+  public async markAsDeletedById(id: string): Promise<void> {
     /*Просим сервис "PostsService" найти пост по ID в БД.*/
     const post: PostDocumentType | null = await this.findByIdWithoutExceptions(id);
 

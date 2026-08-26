@@ -15,7 +15,7 @@ export class PasswordRecoveryCodeData {
     minlength: USER_VALIDATION_CONSTRAINTS.ID.MIN_LENGTH,
     maxlength: USER_VALIDATION_CONSTRAINTS.ID.MAX_LENGTH,
   })
-  userId: string;
+  public userId: string;
 
   @Prop({
     type: String,
@@ -24,16 +24,16 @@ export class PasswordRecoveryCodeData {
     minlength: USER_VALIDATION_CONSTRAINTS.PASSWORD_RECOVERY_CODE.MIN_LENGTH,
     maxlength: USER_VALIDATION_CONSTRAINTS.PASSWORD_RECOVERY_CODE.MAX_LENGTH,
   })
-  passwordRecoveryCode: string;
+  public passwordRecoveryCode: string;
 
   @Prop({ type: Date, required: true, expires: SETTINGS.PASSWORD_RECOVERY_CODE_EXPIRATION_TIME_IN_DB_IN_SECONDS })
-  expirationDate: Date;
+  public expirationDate: Date;
 
-  createdAt: Date;
-  updatedAt: Date;
+  public createdAt: Date;
+  public updatedAt: Date;
 
   @Prop({ type: Date, default: null })
-  deletedAt: Date | null;
+  public deletedAt: Date | null;
 
   /*Метод для создания данных о коде восстановления пароля пользователя.*/
   public static createInstance(dto: CreatePasswordRecoveryCodeDataDomainDTO): PasswordRecoveryCodeDataDocumentType {

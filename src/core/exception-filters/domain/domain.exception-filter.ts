@@ -6,7 +6,7 @@ import { DomainException, DomainExceptionCode } from '../../exceptions/domain/do
 /*Фильтр исключений "DomainException".*/
 @Catch(DomainException)
 export class DomainExceptionFilter implements ExceptionFilter {
-  catch(exception: DomainException, host: ArgumentsHost): void {
+  public catch(exception: DomainException, host: ArgumentsHost): void {
     /*Переключаем на контекст работы с протоколом HTTP.*/
     const ctx: HttpArgumentsHost = host.switchToHttp();
     /*Получаем объект ответа.*/
@@ -27,6 +27,7 @@ export class DomainExceptionFilter implements ExceptionFilter {
       case DomainExceptionCode.InvalidAccessJwtPayload:
       case DomainExceptionCode.InvalidAccessJwt:
       case DomainExceptionCode.UserNotFoundWhileGettingAuthData:
+      case DomainExceptionCode.NoUserDataToExtractInRequest:
         return HttpStatus.UNAUTHORIZED;
 
       case DomainExceptionCode.InvalidUserRegistrationConfirmationCode:
