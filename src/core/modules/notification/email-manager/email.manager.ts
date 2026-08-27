@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { MailerService } from '@nestjs-modules/mailer';
 
-/*Сервис для работы с библиотекой nodemailer. Подключается в модуле "NotificationModule".*/
+/*Менеджер для работы с библиотекой nodemailer. Подключается в модуле "NotificationModule".*/
 @Injectable()
-export class EmailService {
+export class EmailManager {
   public constructor(private readonly mailerService: MailerService) {}
 
   /*Метод для отправки письма с кодом подтверждения регистрации пользователя.*/

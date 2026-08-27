@@ -412,16 +412,26 @@
 0.1 "/src/main.ts" - точка входа приложения.
 0.2 "/src/app.module.ts" - главный обязательный модуль "AppModule".
 0.3 "/src/app.controller.ts" - необязательный контроллер для модуля "AppModule".
+0.4 "/src/app.service.ts" - необязательный сервис для модуля "AppModule".
 
 1. "/src/core/" - общий код для всего приложения.
 1.1 "/src/core/core.module.ts" - глобальный модуль, предоставляющий общий функционал для всего приложения.
-1.2 "/src/core/pagiantion/input-dto/" - Input DTO для пагинации.
-1.3 "/src/core/pagiantion/output-dto/" - Output DTO для пагинации.
-1.4 "/src/core/security/argon2.service.ts" - сервис для работы с библиотекой @node-rs/argon2.
-1.5 "/src/core/security/bcrypt.service.ts" - сервис для работы с библиотекой bcrypt.
-1.6 "/src/core/settings/settings.ts" - глобальные настройки приложения.
-1.7 "/src/core/utils/email/normalize-email.util.ts" - утилита для нормализации email домена Google.
-1.8 "/src/core/validation/types/" - типы для валидации.
+1.2 "/src/core/decorators/transforamtion" - декораторы, использующие библиотеку class-transformer.
+1.3 "/src/core/exception-filters/domain" - фильтр исключений "DomainException".
+1.4 "/src/core/exceptions/domain/" - класс исключений "DomainException".
+1.5 "/src/core/guards/basic-auth/" - гард для basic авторизации.
+1.6 "/src/core/guards/jwt-auth/" - гард для авторизации по JWT.
+1.7 "/src/core/guards/local-auth/" - гард для авторизации по логину и паролю.
+1.8 "/src/core/modules/notification/" - модуль для отправки уведомлений.
+1.9 "/src/core/modules/notification/email-manager" - менеджер для работы с библиотекой nodemailer.
+1.10 "/src/core/pagiantion/input-dto/" - Input DTO для пагинации.
+1.11 "/src/core/pagiantion/output-dto/" - Output DTO для пагинации.
+1.12 "/src/core/security/argon2.adapter.ts" - адаптер для работы с библиотекой @node-rs/argon2.
+1.13 "/src/core/security/bcrypt.adapter.ts" - адаптер для работы с библиотекой bcrypt.
+1.14 "/src/core/settings/settings.ts" - глобальные настройки приложения.
+1.15 "/src/core/utils/email/normalize-email.util.ts" - утилита для нормализации email домена Google.
+1.16 "/src/core/validation/constraints/" - параметры ограничений для валидации.
+1.17 "/src/core/validation/types/" - типы для валидации.
 
 2. "/src/db/mongodb/data/db/" - локальная БД MongoDB.
 
@@ -445,9 +455,13 @@
 3.2 "/src/modules/user/" - код для модуля для пользователей.
 3.2.1 "/src/modules/user/user.module.ts" - модуль для пользователей.
 3.2.2 "/src/modules/blog/api/blogs" - контроллер, Input DTO и Output DTO для пользователей.
-3.2.3 "/src/modules/blog/application/blogs" - сервисы для пользователей.
-3.2.4 "/src/modules/blog/domain/blogs" - схемы, модели, типы документов, Domain DTO, типы моделей для пользователей и сущность пользователя.
-3.2.5 "/src/modules/blog/infrastructure/blogs" - репозитории для пользователей.
+3.2.3 "/src/modules/blog/api/auth" - контроллер, Input DTO и Output DTO для работы с аутентификацией и авторизацией.
+3.2.4 "/src/modules/blog/application/blogs" - сервисы для пользователей.
+3.2.5 "/src/modules/blog/application/auth" - сервисы для для работы с аутентификацией и авторизацией.
+3.2.6 "/src/modules/blog/domain/blogs" - схемы, модели, типы документов, Domain DTO, типы моделей для пользователей и сущность пользователя.
+3.2.7 "/src/modules/blog/domain/auth" - схемы, модели, типы документов, Domain DTO, типы моделей и сущности для работы с аутентификацией и авторизацией.
+3.2.8 "/src/modules/blog/infrastructure/blogs" - репозитории для пользователей.
+3.2.9 "/src/modules/blog/infrastructure/auth" - репозитории для работы с аутентификацией и авторизацией.
 
 4. "/src/setup/" - код для конфигурирования приложения.
 4.1 "/src/setup/app.setup.ts" - функция для конфигурирования экземпляров приложения NestJS.

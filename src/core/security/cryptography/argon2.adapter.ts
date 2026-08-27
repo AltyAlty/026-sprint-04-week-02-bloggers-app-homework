@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { Algorithm, hash, verify, Version } from '@node-rs/argon2';
 
-/*Сервис для работы с библиотекой @node-rs/argon2.*/
+/*Адаптер для работы с библиотекой @node-rs/argon2.*/
 @Injectable()
-export class Argon2Service {
+export class Argon2Adapter {
   /*Метод для генерации хеша пароля.*/
   public async generatePasswordHash(password: string): Promise<string> {
     return hash(password, {

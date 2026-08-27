@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { MailerModule } from '@nestjs-modules/mailer';
-import { EmailService } from './application/email.service';
 import { SETTINGS } from '../../settings/settings';
+import { EmailManager } from './email-manager/email.manager';
 
 /*Модуль для отправки уведомлений.*/
 @Module({
@@ -24,7 +24,7 @@ import { SETTINGS } from '../../settings/settings';
       },
     }),
   ],
-  providers: [EmailService],
-  exports: [EmailService],
+  providers: [EmailManager],
+  exports: [EmailManager],
 })
 export class NotificationModule {}

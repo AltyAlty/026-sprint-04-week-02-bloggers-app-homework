@@ -1,12 +1,12 @@
 import { Module } from '@nestjs/common';
-import { Argon2Service } from './security/cryptography/argon2.service';
-import { BcryptService } from './security/cryptography/bcrypt.service';
-import { NotificationModule } from './modules/notifications/notification.module';
+import { Argon2Adapter } from './security/cryptography/argon2.adapter';
+import { BcryptAdapter } from './security/cryptography/bcrypt.adapter';
+import { NotificationModule } from './modules/notification/notification.module';
 
 /*Переиспользуемый модуль, предоставляющий общий функционал для всего приложения.*/
 @Module({
   imports: [NotificationModule],
-  providers: [Argon2Service, BcryptService],
-  exports: [Argon2Service, BcryptService, NotificationModule],
+  providers: [Argon2Adapter, BcryptAdapter],
+  exports: [Argon2Adapter, BcryptAdapter, NotificationModule],
 })
 export class CoreModule {}

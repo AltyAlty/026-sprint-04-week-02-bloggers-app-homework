@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Argon2Service } from '../../../../core/security/cryptography/argon2.service';
+import { Argon2Adapter } from '../../../../core/security/cryptography/argon2.adapter';
 import { AuthRepository } from '../../infrastructure/auth/auth.repository';
 import { UsersRepository } from '../../infrastructure/users/users.repository';
 import { UserOutputDTO } from '../../api/users/output-dto/user.output-dto';
@@ -20,7 +20,7 @@ export class UsersService {
   public constructor(
     @InjectModel(User.name)
     private readonly userModel: UserModelType,
-    private readonly argon2Service: Argon2Service,
+    private readonly argon2Adapter: Argon2Adapter,
     private readonly authRepository: AuthRepository,
     private readonly usersRepository: UsersRepository
   ) {}
@@ -49,8 +49,8 @@ export class UsersService {
         field: 'email',
       });
 
-    /*Если пользователь еще не был создан, то просим сервис "Argon2Service" сгенерировать хеш для пароля.*/
-    const passwordHash: string = await this.argon2Service.generatePasswordHash(dto.password);
+    /*Если пользователь еще не был создан, то просим адаптер "Argon2Adapter" сгенерировать хеш для пароля.*/
+    const passwordHash: string = await this.argon2Adapter.generatePasswordHash(dto.password);
     /*Просим модель "UserModel" создать пользователя.*/
     user = this.userModel.createInstance({ login: dto.login, email: dto.email, passwordHash });
     /*Просим репозиторий "UsersRepository" сохранить пользователя в БД.*/
@@ -83,8 +83,8 @@ export class UsersService {
         field: 'email',
       });
 
-    /*Если пользователь еще не был создан, то просим сервис "Argon2Service" сгенерировать хеш для пароля.*/
-    const passwordHash: string = await this.argon2Service.generatePasswordHash(dto.password);
+    /*Если пользователь еще не был создан, то просим адаптер "Argon2Adapter" сгенерировать хеш для пароля.*/
+    const passwordHash: string = await this.argon2Adapter.generatePasswordHash(dto.password);
     /*Просим модель "UserModel" создать подтвержденного пользователя.*/
     user = this.userModel.createInstance({ login: dto.login, email: dto.email, passwordHash }, true);
     /*Просим репозиторий "UsersRepository" сохранить пользователя в БД.*/
@@ -213,8 +213,8 @@ export class UsersService {
         field: 'code',
       });
 
-    /*Если пользователь был найден, то просим сервис "Argon2Service" сгенерировать хеш для пароля.*/
-    const passwordHash: string = await this.argon2Service.generatePasswordHash(dto.password);
+    /*Если пользователь был найден, то просим адаптер "Argon2Adapter" сгенерировать хеш для пароля.*/
+    const passwordHash: string = await this.argon2Adapter.generatePasswordHash(dto.password);
     /*Изменяем хеш для пароля пользователя.*/
     user.updateUserPasswordHash({ passwordHash });
     /*Просим репозиторий "UsersRepository" сохранить измененного пользователя в БД.*/

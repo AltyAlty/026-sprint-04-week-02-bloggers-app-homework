@@ -3,12 +3,12 @@ import { JwtService, JwtSignOptions } from '@nestjs/jwt';
 import { InjectModel } from '@nestjs/mongoose';
 import { randomUUID } from 'crypto';
 import { add } from 'date-fns';
-import { EmailService } from '../../../../core/modules/notifications/application/email.service';
-import { Argon2Service } from '../../../../core/security/cryptography/argon2.service';
+import { Argon2Adapter } from '../../../../core/security/cryptography/argon2.adapter';
 import { UsersService } from '../users/users.service';
 import { AuthRepository } from '../../infrastructure/auth/auth.repository';
 import { DomainException, DomainExceptionCode } from '../../../../core/exceptions/domain/domain.exception';
 import { UserLocalAuthContextDTO } from '../../../../core/guards/local-auth/dto/user-local-auth-context.dto';
+import { EmailManager } from '../../../../core/modules/notification/email-manager/email.manager';
 import { SETTINGS } from '../../../../core/settings/settings';
 import { EmailConfirmationDocumentType } from '../../domain/auth/document-types/email-confirmation.document-type';
 import { PasswordRecoveryCodeDataDocumentType } from '../../domain/auth/document-types/password-recovery-code-data.document-type';
@@ -34,8 +34,8 @@ export class AuthService {
     @InjectModel(PasswordRecoveryCodeData.name)
     private readonly passwordRecoveryCodeDataModel: PasswordRecoveryCodeDataModelType,
     private readonly jwtService: JwtService,
-    private readonly argon2Service: Argon2Service,
-    private readonly emailService: EmailService,
+    private readonly argon2Adapter: Argon2Adapter,
+    private readonly emailManager: EmailManager,
     private readonly usersService: UsersService,
     private readonly authRepository: AuthRepository
   ) {}
@@ -59,7 +59,7 @@ export class AuthService {
     /*Просим репозиторий "AuthRepository" сохранить данные о подтверждении регистрации пользователя в БД.*/
     await this.authRepository.saveEmailConfirmation(emailConfirmation);
 
-    /*Просим сервис "EmailService" отправить письмо о подтверждении регистрации пользователя. Если использовать здесь
+    /*Просим менеджер "EmailManager" отправить письмо о подтверждении регистрации пользователя. Если использовать здесь
     ключевое слово await, то при ошибке во время отправки письма будет происходить следующее:
     1. Пользователь успешно сохраняется в БД.
     2. Код подтверждения регистрации пользователя успешно сохраняется в БД.
@@ -71,7 +71,7 @@ export class AuthService {
     регистрации, а не пытаться зарегистрироваться заново.
 
     Если нужно использовать здесь ключевое слово await, то операцию нужно делать в виде транзакции.*/
-    this.emailService
+    this.emailManager
       .sendCompleteRegistrationEmail(dto.email, confirmationCode)
       .catch((error: any): void => console.error('Failed to send a complete registration email: ', error));
   }
@@ -122,8 +122,8 @@ export class AuthService {
     /*Просим репозиторий "AuthRepository" сохранить данные о подтверждении регистрации пользователя в БД.*/
     await this.authRepository.saveEmailConfirmation(emailConfirmation);
 
-    /*Просим сервис "EmailService" повторно отправить письмо о подтверждении регистрации пользователя.*/
-    this.emailService
+    /*Просим менеджер "EmailManager" повторно отправить письмо о подтверждении регистрации пользователя.*/
+    this.emailManager
       .sendCompleteRegistrationEmail(dto.email, confirmationCode)
       .catch((error: any): void => console.error('Failed to resend a complete registration email: ', error));
   }
@@ -162,8 +162,8 @@ export class AuthService {
     /*Просим репозиторий "AuthRepository" сохранить данные о коде восстановления пароля пользователя в БД.*/
     await this.authRepository.savePasswordRecoveryCodeData(passwordRecoveryCodeData);
 
-    /*Просим сервис "EmailService" отправить письмо с кодом восстановления пароля пользователя.*/
-    this.emailService
+    /*Просим менеджер "EmailManager" отправить письмо с кодом восстановления пароля пользователя.*/
+    this.emailManager
       .sendPasswordRecoveryEmail(dto.email, passwordRecoveryCode)
       .catch((error: any): void => console.error('Failed to send a recovery password email: ', error));
   }
@@ -176,8 +176,8 @@ export class AuthService {
     const user: UserDocumentType | null = await this.usersService.findByLoginOrEmailWithoutExceptions(dto.loginOrEmail);
     /*Если пользователь не был найден, то возвращаем null.*/
     if (!user) return null;
-    /*Если пользователь был найден, то просим сервис "Argon2Service" валидировать пароль.*/
-    const isPasswordValid = await this.argon2Service.checkPasswordByHash(dto.password, user.passwordHash);
+    /*Если пользователь был найден, то просим адаптер "Argon2Adapter" валидировать пароль.*/
+    const isPasswordValid = await this.argon2Adapter.checkPasswordByHash(dto.password, user.passwordHash);
     /*Если пароль оказался невалидным, то возвращаем null.*/
     if (!isPasswordValid) return null;
     /*Если пароль оказался валидным, то возвращаем ID пользователя.*/

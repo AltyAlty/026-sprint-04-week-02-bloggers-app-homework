@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import bcrypt from 'bcrypt';
 
-/*Сервис для работы с библиотекой bcrypt.*/
+/*Адаптер для работы с библиотекой bcrypt.*/
 @Injectable()
-export class BcryptService {
+export class BcryptAdapter {
   /*Метод для генерации хеша пароля.*/
   public async generatePasswordHash(password: string): Promise<string> {
     /*Генерируем хеш-соль. В качестве параметра для генерации хеш-соли указываем количество раундов, что является
