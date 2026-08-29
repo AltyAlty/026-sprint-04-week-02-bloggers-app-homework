@@ -416,22 +416,24 @@
 
 1. "/src/core/" - общий код для всего приложения.
 1.1 "/src/core/core.module.ts" - глобальный модуль, предоставляющий общий функционал для всего приложения.
-1.2 "/src/core/decorators/transforamtion" - декораторы, использующие библиотеку class-transformer.
-1.3 "/src/core/exception-filters/domain" - фильтр исключений "DomainException".
-1.4 "/src/core/exceptions/domain/" - класс исключений "DomainException".
+1.2 "/src/core/decorators/transforamtion/" - декораторы, использующие библиотеку class-transformer.
+1.3 "/src/core/exception-filters/domain/domain.exception-filter.ts" - фильтр исключений "DomainException".
+1.4 "/src/core/exceptions/domain/domain.exception.ts" - класс исключений "DomainException".
 1.5 "/src/core/guards/basic-auth/" - гард для basic авторизации.
 1.6 "/src/core/guards/jwt-auth/" - гард для авторизации по JWT.
 1.7 "/src/core/guards/local-auth/" - гард для авторизации по логину и паролю.
-1.8 "/src/core/modules/notification/" - модуль для отправки уведомлений.
-1.9 "/src/core/modules/notification/email-manager" - менеджер для работы с библиотекой nodemailer.
-1.10 "/src/core/pagiantion/input-dto/" - Input DTO для пагинации.
-1.11 "/src/core/pagiantion/output-dto/" - Output DTO для пагинации.
-1.12 "/src/core/security/argon2.adapter.ts" - адаптер для работы с библиотекой @node-rs/argon2.
-1.13 "/src/core/security/bcrypt.adapter.ts" - адаптер для работы с библиотекой bcrypt.
-1.14 "/src/core/settings/settings.ts" - глобальные настройки приложения.
-1.15 "/src/core/utils/email/normalize-email.util.ts" - утилита для нормализации email домена Google.
-1.16 "/src/core/validation/constraints/" - параметры ограничений для валидации.
-1.17 "/src/core/validation/types/" - типы для валидации.
+1.8 "/src/core/guards/optional-jwt-auth/" - гард для опциональной авторизации по JWT.
+1.9 "/src/core/modules/notification/notification.module.ts" - модуль для отправки уведомлений.
+1.10 "/src/core/modules/notification/email-manager/email.manager.ts" - менеджер для работы с библиотекой nodemailer.
+1.11 "/src/core/pagiantion/input-dto/" - Input DTO для пагинации.
+1.12 "/src/core/pagiantion/output-dto/" - Output DTO для пагинации.
+1.13 "/src/core/security/cryptography/argon2.adapter.ts" - адаптер для работы с библиотекой @node-rs/argon2.
+1.14 "/src/core/security/cryptography/bcrypt.adapter.ts" - адаптер для работы с библиотекой bcrypt.
+1.15 "/src/core/settings/settings.ts" - глобальные настройки приложения.
+1.16 "/src/core/swagger/types/swagger-sort-enums.ts" - дополнительный типы для Swagger-документации.
+1.17 "/src/core/utils/email/normalize-email.util.ts" - утилита для нормализации email домена Google.
+1.18 "/src/core/validation/constraints/" - параметры ограничений для валидации.
+1.19 "/src/core/validation/types/" - типы для валидации.
 
 2. "/src/db/mongodb/data/db/" - локальная БД MongoDB.
 
@@ -439,29 +441,29 @@
 
 3.1 "/src/modules/blog/" - код для модуля для блогов, постов и комментариев.
 3.1.1 "/src/modules/blog/blog.module.ts" - модуль для блогов, постов и комментариев.
-3.1.2 "/src/modules/blog/api/blogs" - контроллер, Input DTO и Output DTO для блогов.
-3.1.3 "/src/modules/blog/api/comments" - контроллер, Input DTO и Output DTO для комментариев.
-3.1.4 "/src/modules/blog/api/posts" - контроллер, Input DTO и Output DTO для постов.
-3.1.5 "/src/modules/blog/application/blogs" - сервисы для блогов.
-3.1.6 "/src/modules/blog/application/comments" - сервисы для комментариев.
-3.1.7 "/src/modules/blog/application/posts" - сервисы для постов.
-3.1.8 "/src/modules/blog/domain/blogs" - схемы, модели, типы документов, Domain DTO, типы моделей для блогов и сущность блога.
-3.1.9 "/src/modules/blog/domain/comments" - схемы, модели, типы документов, Domain DTO, типы моделей для комментариев и сущность комментария.
-3.1.10 "/src/modules/blog/domain/posts" - схемы, модели, типы документов, Domain DTO, типы моделей для постов и сущность поста.
-3.1.11 "/src/modules/blog/infrastructure/blogs" - репозитории для блогов.
-3.1.12 "/src/modules/blog/infrastructure/comments" - репозитории для комментариев.
-3.1.13 "/src/modules/blog/infrastructure/posts" - репозитории для постов.
+3.1.2 "/src/modules/blog/api/blogs/" - контроллер, Input DTO и Output DTO для блогов.
+3.1.3 "/src/modules/blog/api/comments/" - контроллер, Input DTO и Output DTO для комментариев.
+3.1.4 "/src/modules/blog/api/posts/" - контроллер, Input DTO и Output DTO для постов.
+3.1.5 "/src/modules/blog/application/blogs/" - сервисы для блогов.
+3.1.6 "/src/modules/blog/application/comments/" - сервисы для комментариев.
+3.1.7 "/src/modules/blog/application/posts/" - сервисы для постов.
+3.1.8 "/src/modules/blog/domain/blogs/" - схемы, модели, типы документов, Domain DTO, типы моделей для блогов и сущность блога.
+3.1.9 "/src/modules/blog/domain/comments/" - схемы, модели, типы документов, Domain DTO, типы моделей для комментариев и сущность комментария.
+3.1.10 "/src/modules/blog/domain/posts/" - схемы, модели, типы документов, Domain DTO, типы моделей для постов и сущность поста.
+3.1.11 "/src/modules/blog/infrastructure/blogs/" - репозитории для блогов.
+3.1.12 "/src/modules/blog/infrastructure/comments/" - репозитории для комментариев.
+3.1.13 "/src/modules/blog/infrastructure/posts/" - репозитории для постов.
 
 3.2 "/src/modules/user/" - код для модуля для пользователей.
 3.2.1 "/src/modules/user/user.module.ts" - модуль для пользователей.
-3.2.2 "/src/modules/blog/api/blogs" - контроллер, Input DTO и Output DTO для пользователей.
-3.2.3 "/src/modules/blog/api/auth" - контроллер, Input DTO и Output DTO для работы с аутентификацией и авторизацией.
-3.2.4 "/src/modules/blog/application/blogs" - сервисы для пользователей.
-3.2.5 "/src/modules/blog/application/auth" - сервисы для для работы с аутентификацией и авторизацией.
-3.2.6 "/src/modules/blog/domain/blogs" - схемы, модели, типы документов, Domain DTO, типы моделей для пользователей и сущность пользователя.
-3.2.7 "/src/modules/blog/domain/auth" - схемы, модели, типы документов, Domain DTO, типы моделей и сущности для работы с аутентификацией и авторизацией.
-3.2.8 "/src/modules/blog/infrastructure/blogs" - репозитории для пользователей.
-3.2.9 "/src/modules/blog/infrastructure/auth" - репозитории для работы с аутентификацией и авторизацией.
+3.2.2 "/src/modules/blog/api/blogs/" - контроллер, Input DTO и Output DTO для пользователей.
+3.2.3 "/src/modules/blog/api/auth/" - контроллер, Input DTO и Output DTO для работы с аутентификацией и авторизацией.
+3.2.4 "/src/modules/blog/application/blogs/" - сервисы для пользователей.
+3.2.5 "/src/modules/blog/application/auth/" - сервисы для для работы с аутентификацией и авторизацией.
+3.2.6 "/src/modules/blog/domain/blogs/" - схемы, модели, типы документов, Domain DTO, типы моделей для пользователей и сущность пользователя.
+3.2.7 "/src/modules/blog/domain/auth/" - схемы, модели, типы документов, Domain DTO, типы моделей и сущности для работы с аутентификацией и авторизацией.
+3.2.8 "/src/modules/blog/infrastructure/blogs/" - репозитории для пользователей.
+3.2.9 "/src/modules/blog/infrastructure/auth/" - репозитории для работы с аутентификацией и авторизацией.
 
 4. "/src/setup/" - код для конфигурирования приложения.
 4.1 "/src/setup/app.setup.ts" - функция для конфигурирования экземпляров приложения NestJS.
