@@ -1,3 +1,4 @@
+import { ApiProperty } from '@nestjs/swagger';
 import { CommentsQueryRepository } from '../../../infrastructure/comments/comments.query-repository';
 import { CommentLikeStatusOutputDTO } from './comment-like-status.output-dto';
 import { CommentLikesDataOutputDTO } from './comment-likes-data.output-dto';
@@ -10,10 +11,19 @@ import { CommentListDocumentType } from '../../../domain/comments/document-types
 
 /*Output DTO для комментария.*/
 export class CommentOutputDTO {
+  @ApiProperty({ example: '60d5ec386f6e5a1b3c9d4e2a', description: 'Comment ID' })
   public id: string;
+
+  @ApiProperty({ example: 'commentContent', description: 'Comment content' })
   public content: string;
+
+  @ApiProperty({ description: 'Post commentator data' })
   public commentatorInfo: CommentatorInfoOutputDTO;
+
+  @ApiProperty({ example: '2026-08-28T04:16:49.315Z', description: 'Comment creation date' })
   public createdAt: Date;
+
+  @ApiProperty({ description: 'Comment likes data' })
   public likesInfo: LikesInfoOutputDTO;
 
   /*Маппер для преобразования комментария из БД в подготовленный для отправки клиенту комментарий.*/

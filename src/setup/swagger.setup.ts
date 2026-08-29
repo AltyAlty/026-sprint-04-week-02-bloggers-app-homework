@@ -1,6 +1,7 @@
 import { INestApplication } from '@nestjs/common';
 import { DocumentBuilder, OpenAPIObject, SwaggerModule } from '@nestjs/swagger';
 import { SETTINGS } from '../core/settings/settings';
+import { SwaggerSortEnums } from '../core/swagger/types/swagger-sort-enums';
 
 /*Интерфейс для типизации контроллеров в Swagger UI.*/
 interface SwaggerController {
@@ -27,7 +28,7 @@ export function swaggerSetup(app: INestApplication): void {
     .setVersion('0.1')
     .build();
 
-  const document: OpenAPIObject = SwaggerModule.createDocument(app, config);
+  const document: OpenAPIObject = SwaggerModule.createDocument(app, config, { extraModels: [SwaggerSortEnums] });
 
   SwaggerModule.setup(SETTINGS.GLOBAL_PREFIX, app, document, {
     customSiteTitle: SETTINGS.APP_NAME_FOR_SWAGGER,

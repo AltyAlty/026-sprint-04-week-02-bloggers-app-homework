@@ -1,14 +1,26 @@
+import { ApiProperty } from '@nestjs/swagger';
 import { BlogListOutputDTO } from './blog-list.output-dto';
 import { BlogDocumentType } from '../../../domain/blogs/document-types/blog.document-type';
 import { BlogListDocumentType } from '../../../domain/blogs/document-types/blog-list.document-type';
 
 /*Output DTO для блога.*/
 export class BlogOutputDTO {
+  @ApiProperty({ example: '60d5ec386f6e5a1b3c9d4e2a', description: 'Blog ID' })
   public id: string;
+
+  @ApiProperty({ example: 'blogName', description: 'Blog name' })
   public name: string;
+
+  @ApiProperty({ example: 'blogDescription', description: 'Blog description' })
   public description: string;
+
+  @ApiProperty({ example: 'https://blog-example.xyz/', description: 'Blog website' })
   public websiteUrl: string;
+
+  @ApiProperty({ example: '2026-08-28T04:16:49.315Z', description: 'Blog creation date' })
   public createdAt: Date;
+
+  @ApiProperty({ example: 'true', description: 'Blog membership status' })
   public isMembership: boolean;
 
   /*Маппер для преобразования блога из БД в подготовленный для отправки клиенту блог.*/

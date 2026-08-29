@@ -5,6 +5,7 @@ import { POST_VALIDATION_CONSTRAINTS } from '../../../../core/validation/constra
 import { CommentDocumentType } from './document-types/comment.document-type';
 import { CreateCommentDomainDTO } from './domain-dto/create-comment.domain-dto';
 import { UpdateCommentDomainDTO } from './domain-dto/update-comment.domain-dto';
+import { UpdateCommentLikesCountDomainDTO } from './domain-dto/update-comment-likes-count.domain-dto';
 import { CommentatorInfo, CommentatorInfoSchema } from './schemas/commentator-info.schema';
 import { LikesInfo, LikesInfoSchema } from './schemas/likes-info.schema';
 
@@ -59,6 +60,12 @@ export class Comment {
   /*Метод для изменения комментария.*/
   public update(dto: UpdateCommentDomainDTO): void {
     this.content = dto.content;
+  }
+
+  /*Метод для изменения количества лайков и дизлайков у комментария.*/
+  public updateCommentLikesCount(dto: UpdateCommentLikesCountDomainDTO): void {
+    this.likesInfo.likesCount += dto.likesCount;
+    this.likesInfo.dislikesCount += dto.dislikesCount;
   }
 
   /*Метод для soft удаления комментария.*/

@@ -8,7 +8,6 @@ import { Trim } from '../../../../../../core/decorators/transformation/trim.tran
 export class GetUserListQueryInputDTO extends DefaultPaginationSettingsInputDTO {
   @ApiPropertyOptional({
     enum: UserSortFieldQueryInputDTO,
-    enumName: 'UserSortFieldQueryInputDTO',
     default: UserSortFieldQueryInputDTO.CreatedAt,
     description: 'Term to sort by',
   })

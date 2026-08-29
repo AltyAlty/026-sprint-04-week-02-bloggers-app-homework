@@ -5,6 +5,7 @@ import { AuthService } from '../../../modules/user/application/auth/auth.service
 import { UserDocumentType } from '../../../modules/user/domain/users/document-types/user.document-type';
 import { DomainException, DomainExceptionCode } from '../../exceptions/domain/domain.exception';
 import { SETTINGS } from '../../settings/settings';
+import { AccessTokenPayloadDTO } from './dto/access-token-payload.dto';
 import { UserJwtAuthContextDTO } from './dto/user-jwt-auth-context.dto';
 
 /*Стратегия для авторизации по JWT, используя библиотеку Passport.js.*/
@@ -24,7 +25,7 @@ export class JwtAuthStrategy extends PassportStrategy(Strategy, 'jwt') {
 
   /*Реализовываем метод "validate()", требуемый библиотекой Passport.js. Этот метод в данном случае принимает
   декодированный payload из JWT.*/
-  public async validate(payload: UserJwtAuthContextDTO): Promise<UserJwtAuthContextDTO> {
+  public async validate(payload: AccessTokenPayloadDTO): Promise<UserJwtAuthContextDTO> {
     /*Просим сервис "AuthService" валидировать payload из JWT.*/
     const user: UserDocumentType | null = await this.authService.validateJwtPayload(payload);
 
@@ -32,12 +33,12 @@ export class JwtAuthStrategy extends PassportStrategy(Strategy, 'jwt') {
     if (!user) {
       throw new DomainException({
         code: DomainExceptionCode.InvalidAccessJwtPayload,
-        message: 'Invalid access JWT payload',
+        message: 'Invalid Access JWT payload',
         field: 'authorization',
       });
     }
 
-    /*Если payload из JWT был валидирован, то возвращаем его.*/
-    return payload;
+    /*Если payload из JWT был валидирован, то возвращаем его и логин пользователя.*/
+    return { id: payload.userId, login: user.login };
   }
 }

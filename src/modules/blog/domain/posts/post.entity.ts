@@ -5,6 +5,7 @@ import { POST_VALIDATION_CONSTRAINTS } from '../../../../core/validation/constra
 import { PostDocumentType } from './document-types/post.document-type';
 import { CreatePostDomainDTO } from './domain-dto/create-post.domain-dto';
 import { UpdatePostDomainDTO } from './domain-dto/update-post.domain-dto';
+import { UpdatePostLikesCountDomainDTO } from './domain-dto/update-post-likes-count.domain-dto';
 import { ExtendedLikesInfo, ExtendedLikesInfoSchema } from './schemas/extended-likes-info.schema';
 
 /*Класс для сущности поста.*/
@@ -87,6 +88,12 @@ export class Post {
     this.shortDescription = dto.shortDescription;
     this.content = dto.content;
     this.blogId = dto.blogId;
+  }
+
+  /*Метод для изменения количества лайков и дизлайков у поста.*/
+  public updatePostLikesCount(dto: UpdatePostLikesCountDomainDTO): void {
+    this.extendedLikesInfo.likesCount += dto.likesCount;
+    this.extendedLikesInfo.dislikesCount += dto.dislikesCount;
   }
 
   /*Метод для soft удаления поста.*/

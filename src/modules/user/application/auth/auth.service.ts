@@ -17,7 +17,6 @@ import type { EmailConfirmationModelType } from '../../domain/auth/model-types/e
 import type { PasswordRecoveryCodeDataModelType } from '../../domain/auth/model-types/password-recovery-code-data.model-type';
 import { PasswordRecoveryCodeData } from '../../domain/auth/password-recovery-code-data.entity';
 import { UserDocumentType } from '../../domain/users/document-types/user.document-type';
-import { CreateUserTokensDataDTO } from './dto/create-user-tokens-data.dto';
 import { RegisterUserDTO } from './dto/register-user.dto';
 import { ResendConfirmationEmailDTO } from './dto/resend-confirmation-email.dto';
 import { SendPasswordRecoveryCodeDTO } from './dto/send-password-recovery-code.dto';
@@ -185,20 +184,26 @@ export class AuthService {
   }
 
   /*Метод для создания токенов для пользователя.*/
-  public async createUserTokensData(dto: CreateUserTokensDataDTO): Promise<UserTokensDataDTO> {
+  public async createUserTokensData(userLocalAuthContext: UserLocalAuthContextDTO): Promise<UserTokensDataDTO> {
     /*Просим сервис "JwtService" создать AT.*/
     const accessToken: string = await this.jwtService.signAsync(
-      { userId: dto.id },
+      { userId: userLocalAuthContext.id },
       { secret: SETTINGS.AT_SECRET, expiresIn: SETTINGS.AT_TIME as JwtSignOptions['expiresIn'] }
     );
 
+    /*Просим сервис "JwtService" создать RT.*/
+    const refreshToken: string = await this.jwtService.signAsync(
+      { userId: userLocalAuthContext.id },
+      { secret: SETTINGS.RT_SECRET, expiresIn: SETTINGS.RT_TIME as JwtSignOptions['expiresIn'] }
+    );
+
     /*Возвращаем AT.*/
-    return { accessToken };
+    return { accessToken, refreshToken };
   }
 
   /*Метод для валидации payload из JWT.*/
   public async validateJwtPayload(dto: ValidateJwtPayloadDTO): Promise<UserDocumentType | null> {
     /*Просим сервис "UsersService" найти пользователя по ID без выброса исключений.*/
-    return await this.usersService.findByIdWithoutExceptions(dto.id);
+    return await this.usersService.findByIdWithoutExceptions(dto.userId);
   }
 }

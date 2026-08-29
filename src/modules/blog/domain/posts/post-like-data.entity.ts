@@ -1,7 +1,10 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { POST_VALIDATION_CONSTRAINTS } from '../../../../core/validation/constraints/post.validation-constraints';
 import { USER_VALIDATION_CONSTRAINTS } from '../../../../core/validation/constraints/user.validation-constraints';
+import { PostLikeDataDocumentType } from './document-types/post-like-data.document-type';
+import { CreatePostLikeDataDomainDTO } from './domain-dto/create-post-like-data.domain-dto';
 import { PostLikeStatusDomainDTO } from './domain-dto/post-like-status.domain-dto';
+import { UpdatePostLikeDataDomainDTO } from './domain-dto/update-post-like-data.domain-dto';
 
 /*Класс для сущности данных о лайке поста.*/
 @Schema()
@@ -34,10 +37,25 @@ export class PostLikeData {
   public login: string;
 
   @Prop({ type: String, required: true, enum: Object.values(PostLikeStatusDomainDTO) })
-  public likeStatus: string;
+  public likeStatus: PostLikeStatusDomainDTO;
 
   @Prop({ type: Date, immutable: true, default: Date.now })
   public addedAt: Date;
+
+  /*Метод для создания данных о лайке поста.*/
+  public static createInstance(dto: CreatePostLikeDataDomainDTO): PostLikeDataDocumentType {
+    const postLikeData = new this();
+    postLikeData.postId = dto.postId;
+    postLikeData.userId = dto.userId;
+    postLikeData.login = dto.login;
+    postLikeData.likeStatus = dto.likeStatus;
+    return postLikeData as PostLikeDataDocumentType;
+  }
+
+  /*Метод для изменения данных о лайке поста.*/
+  public update(dto: UpdatePostLikeDataDomainDTO): void {
+    this.likeStatus = dto.likeStatus;
+  }
 }
 
 /*Создаем схему для данных о лайке поста на основе класса для сущности данных о лайке поста.*/

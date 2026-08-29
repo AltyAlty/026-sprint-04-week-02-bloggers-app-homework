@@ -30,14 +30,21 @@ export enum DomainExceptionCode {
   BlogNotFoundWhileDeleting = 305,
   BlogAlreadyMarkedAsDeleted = 306,
   /*Posts.*/
-  PostNotFound = 401,
-  PostNotFoundWhileCommentSearching = 402,
-  PostNotFoundWhileUpdating = 403,
-  PostNotFoundWhileDeleting = 404,
-  PostAlreadyMarkedAsDeleted = 405,
+  PostNotFoundWhileCommentCreating = 401,
+  PostNotFound = 402,
+  PostNotFoundWhileCommentSearching = 403,
+  PostNotFoundWhileUpdating = 404,
+  PostNotFoundWhileUpdatingLikeStatus = 405,
+  PostNotFoundWhileDeleting = 406,
+  PostAlreadyMarkedAsDeleted = 407,
   /*Comments.*/
   CommentNotFound = 501,
-  CommentAlreadyMarkedAsDeleted = 502,
+  CommentNotFoundWhileUpdating = 502,
+  CommentNotFoundWhileUpdatingLikeStatus = 503,
+  WrongCommentOwnerWhileUpdating = 504,
+  CommentNotFoundWhileDeleting = 505,
+  WrongCommentOwnerWhileDeleting = 506,
+  CommentAlreadyMarkedAsDeleted = 507,
 }
 
 /*Кастомный класс исключений для доменного слоя.*/

@@ -43,5 +43,6 @@ import { User, UserSchema } from './domain/users/user.entity';
     UsersRepository,
     UsersQueryRepository,
   ],
+  exports: [JwtAuthStrategy, AuthService, UsersService],
 })
 export class UserModule {}

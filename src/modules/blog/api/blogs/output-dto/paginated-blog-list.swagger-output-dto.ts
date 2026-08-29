@@ -5,7 +5,7 @@ import { BlogListOutputDTO } from './blog-list.output-dto';
 
 /*Output DTO для списка блогов с пагинацией для Swagger-документации, так как для Swagger нужен именно класс, а не
 просто тип.*/
-export class PaginatedBlogListOutputDTO extends PaginationMetaDataOutputDTO<BlogListOutputDTO> {
+export class PaginatedBlogListSwaggerOutputDTO extends PaginationMetaDataOutputDTO<BlogListOutputDTO> {
   @ApiProperty({ type: [BlogOutputDTO] })
   public items: BlogOutputDTO[];
 }

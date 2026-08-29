@@ -1,3 +1,4 @@
+import { ApiProperty } from '@nestjs/swagger';
 import { PostsQueryRepository } from '../../../infrastructure/posts/posts.query-repository';
 import { ExtendedLikesInfoOutputDTO } from './extended-likes-info.output-dto';
 import { NewestPostLikeOutputDTO } from './newest-post-like.output-dto';
@@ -11,13 +12,28 @@ import { PostListDocumentType } from '../../../domain/posts/document-types/post-
 
 /*Output DTO для поста.*/
 export class PostOutputDTO {
+  @ApiProperty({ example: '60d5ec386f6e5a1b3c9d4e2a', description: 'Post ID' })
   public id: string;
+
+  @ApiProperty({ example: 'postTitle', description: 'Post title' })
   public title: string;
+
+  @ApiProperty({ example: 'shortPostDescription', description: 'Short post description' })
   public shortDescription: string;
+
+  @ApiProperty({ example: 'postContent', description: 'Post content' })
   public content: string;
+
+  @ApiProperty({ example: '60d5ec386f6e5a1b3c9d4e2a', description: 'ID of the blog that contains the post' })
   public blogId: string;
+
+  @ApiProperty({ example: 'blogName', description: 'Name of the blog that contains the post' })
   public blogName: string;
+
+  @ApiProperty({ example: '2026-08-28T04:16:49.315Z', description: 'Post creation date' })
   public createdAt: Date;
+
+  @ApiProperty({ description: 'Post likes data' })
   public extendedLikesInfo: ExtendedLikesInfoOutputDTO;
 
   /*Маппер для преобразования поста из БД в подготовленный для отправки клиенту пост.*/

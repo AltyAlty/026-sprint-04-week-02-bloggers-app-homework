@@ -17,11 +17,11 @@ import { ErrorsMessagesSwaggerType } from '../../../../core/validation/types/err
 import { CreateUserInputDTO } from './input-dto/create-user.input-dto';
 import { GetUserListQueryInputDTO } from './input-dto/query/get-user-list-query.input-dto';
 import { PaginationMetaDataOutputDTO } from '../../../../core/pagination/output-dto/pagination-meta-data.output-dto';
-import { PaginatedUserListOutputDTO } from './output-dto/paginated-user-list.output-dto';
 import { UserOutputDTO } from './output-dto/user.output-dto';
 import { UserListOutputDTO } from './output-dto/user-list.output-dto';
 import { BasicAuthGuard } from '../../../../core/guards/basic-auth/basic-auth.guard';
 import { SETTINGS } from '../../../../core/settings/settings';
+import { PaginatedUserListSwaggerOutputDTO } from './output-dto/paginated-user-list.swagger-output-dto';
 
 /*Контроллер для пользователей.*/
 @ApiTags('Users')
@@ -43,7 +43,7 @@ export class UsersController {
     type: ErrorsMessagesSwaggerType,
   })
   @ApiUnauthorizedResponse({
-    description: 'Wrong authorization type chosen or the basic auth credentials are incorrect',
+    description: 'Wrong authorization type or the basic auth credentials are incorrect',
     type: ErrorsMessagesSwaggerType,
   })
   @Post(SETTINGS.CREATE_USER_PATH)
@@ -54,13 +54,13 @@ export class UsersController {
   }
 
   /*002. GET-запрос по поиску пользователей с пагинацией, используя query-параметры.*/
-  @ApiOperation({ summary: 'Get a list of users with pagination' })
+  @ApiOperation({ summary: 'Get a paginated list of users' })
   @ApiOkResponse({
-    type: PaginatedUserListOutputDTO,
-    description: 'Returns a list of users with pagination',
+    type: PaginatedUserListSwaggerOutputDTO,
+    description: 'Returns a paginated list of users',
   })
   @ApiUnauthorizedResponse({
-    description: 'Wrong authorization type chosen or the basic auth credentials are incorrect',
+    description: 'Wrong authorization type or the basic auth credentials are incorrect',
     type: ErrorsMessagesSwaggerType,
   })
   @Get(SETTINGS.GET_USER_LIST_PATH)
@@ -77,10 +77,10 @@ export class UsersController {
   @ApiNoContentResponse({ description: 'The user has been deleted' })
   @ApiNotFoundResponse({ description: 'The user does not exist', type: ErrorsMessagesSwaggerType })
   @ApiUnauthorizedResponse({
-    description: 'Wrong authorization type chosen or the basic auth credentials are incorrect',
+    description: 'Wrong authorization type or the basic auth credentials are incorrect',
     type: ErrorsMessagesSwaggerType,
   })
-  @ApiParam({ name: 'id', description: `A user's ID`, format: 'ObjectId' })
+  @ApiParam({ name: 'id', description: 'User ID', format: 'ObjectId' })
   @Delete(SETTINGS.DELETE_USER_BY_ID_PATH)
   @HttpCode(HttpStatus.NO_CONTENT)
   public async deleteUserById(@Param('id') id: string): Promise<void> {

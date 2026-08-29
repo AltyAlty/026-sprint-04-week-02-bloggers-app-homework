@@ -9,7 +9,6 @@ import { Trim } from '../../../../../../core/decorators/transformation/trim.tran
 export class GetBlogListQueryInputDTO extends DefaultPaginationSettingsInputDTO {
   @ApiPropertyOptional({
     enum: BlogSortFieldQueryInputDTO,
-    enumName: 'BlogSortFieldQueryInputDTO',
     default: BlogSortFieldQueryInputDTO.CreatedAt,
     description: 'Term to sort by',
   })

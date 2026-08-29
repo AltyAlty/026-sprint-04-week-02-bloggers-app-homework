@@ -5,7 +5,7 @@ import { CommentListOutputDTO } from './comment-list.output-dto';
 
 /*Output DTO для списка комментариев с пагинацией для Swagger-документации, так как для Swagger нужен именно класс, а не
 просто тип.*/
-export class PaginatedCommentListOutputDTO extends PaginationMetaDataOutputDTO<CommentListOutputDTO> {
+export class PaginatedCommentListSwaggerOutputDTO extends PaginationMetaDataOutputDTO<CommentListOutputDTO> {
   @ApiProperty({ type: [CommentOutputDTO] })
   public items: CommentOutputDTO[];
 }

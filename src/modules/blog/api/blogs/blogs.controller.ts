@@ -1,6 +1,20 @@
-import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, Post, Put, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Param,
+  Post,
+  Put,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import {
   ApiBadRequestResponse,
+  ApiBasicAuth,
+  ApiBearerAuth,
   ApiCreatedResponse,
   ApiNoContentResponse,
   ApiNotFoundResponse,
@@ -8,6 +22,7 @@ import {
   ApiOperation,
   ApiParam,
   ApiTags,
+  ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
 import { BlogsService } from '../../application/blogs/blogs.service';
 import { PostsService } from '../../application/posts/posts.service';
@@ -20,13 +35,17 @@ import { GetBlogListQueryInputDTO } from './input-dto/query/get-blog-list-query.
 import { GetPostListByBlogIdQueryInputDTO } from './input-dto/query/get-post-list-by-blog-id-query.input-dto';
 import { UpdateBlogInputDTO } from './input-dto/update-blog.input-dto';
 import { PaginationMetaDataOutputDTO } from '../../../../core/pagination/output-dto/pagination-meta-data.output-dto';
-import { PaginatedPostListOutputDTO } from '../posts/output-dto/paginated-post-list.output-dto';
 import { PostOutputDTO } from '../posts/output-dto/post.output-dto';
 import { PostListOutputDTO } from '../posts/output-dto/post-list.output-dto';
 import { BlogOutputDTO } from './output-dto/blog.output-dto';
 import { BlogListOutputDTO } from './output-dto/blog-list.output-dto';
-import { PaginatedBlogListOutputDTO } from './output-dto/paginated-blog-list.output-dto';
+import { BasicAuthGuard } from '../../../../core/guards/basic-auth/basic-auth.guard';
+import { UserJwtAuthContextDTO } from '../../../../core/guards/jwt-auth/dto/user-jwt-auth-context.dto';
+import { OptionalJwtAuthGuard } from '../../../../core/guards/optional-jwt-auth/optional-jwt-auth.guard';
 import { SETTINGS } from '../../../../core/settings/settings';
+import { ExtractUserDataFromRequest } from '../../../user/api/auth/decorators/param-extraction/extract-user-data-from-request.param-decorator';
+import { PaginatedPostListSwaggerOutputDTO } from '../posts/output-dto/paginated-post-list.swagger-output-dto';
+import { PaginatedBlogListSwaggerOutputDTO } from './output-dto/paginated-blog-list.swagger-output-dto';
 
 /*Контроллер для блогов.*/
 @ApiTags('Blogs')
@@ -43,8 +62,14 @@ export class BlogsController {
   @ApiOperation({ summary: 'Create a blog' })
   @ApiCreatedResponse({ type: BlogOutputDTO, description: 'Returns the created blog' })
   @ApiBadRequestResponse({ description: 'The input data is invalid', type: ErrorsMessagesSwaggerType })
+  @ApiUnauthorizedResponse({
+    description: 'Wrong authorization type or the basic auth credentials are incorrect',
+    type: ErrorsMessagesSwaggerType,
+  })
+  @ApiBasicAuth()
   @Post(SETTINGS.CREATE_BLOG_PATH)
   @HttpCode(HttpStatus.CREATED)
+  @UseGuards(BasicAuthGuard)
   public async createBlog(@Body() body: CreateBlogInputDTO): Promise<BlogOutputDTO> {
     /*Просим сервис "BlogsService" создать блог.*/
     return this.blogsService.create(body);
@@ -55,9 +80,15 @@ export class BlogsController {
   @ApiCreatedResponse({ type: PostOutputDTO, description: 'Returns the created post' })
   @ApiBadRequestResponse({ description: 'The input data is invalid', type: ErrorsMessagesSwaggerType })
   @ApiNotFoundResponse({ description: 'The blog does not exist', type: ErrorsMessagesSwaggerType })
-  @ApiParam({ name: 'blogId', description: `A blog's ID`, format: 'ObjectId' })
+  @ApiUnauthorizedResponse({
+    description: 'Wrong authorization type or the basic auth credentials are incorrect',
+    type: ErrorsMessagesSwaggerType,
+  })
+  @ApiBasicAuth()
+  @ApiParam({ name: 'blogId', description: 'Blog ID', format: 'ObjectId' })
   @Post(SETTINGS.CREATE_POST_FOR_BLOG_PATH)
   @HttpCode(HttpStatus.CREATED)
+  @UseGuards(BasicAuthGuard)
   public async createPostForBlog(
     @Param('blogId') id: string,
     @Body() body: CreatePostForBlogInputDTO
@@ -70,7 +101,7 @@ export class BlogsController {
   @ApiOperation({ summary: 'Get a blog by ID' })
   @ApiOkResponse({ type: BlogOutputDTO, description: 'Returns the blog' })
   @ApiNotFoundResponse({ description: 'The blog does not exist', type: ErrorsMessagesSwaggerType })
-  @ApiParam({ name: 'id', description: `A blog's ID`, format: 'ObjectId' })
+  @ApiParam({ name: 'id', description: 'Blog ID', format: 'ObjectId' })
   @Get(SETTINGS.GET_BLOG_BY_ID_PATH)
   @HttpCode(HttpStatus.OK)
   public async getBlogById(@Param('id') id: string): Promise<BlogOutputDTO> {
@@ -79,11 +110,8 @@ export class BlogsController {
   }
 
   /*004. GET-запрос по поиску блогов с пагинацией, используя query-параметры.*/
-  @ApiOperation({ summary: 'Get a list of blogs with pagination' })
-  @ApiOkResponse({
-    type: PaginatedBlogListOutputDTO,
-    description: 'Returns a list of blogs with pagination',
-  })
+  @ApiOperation({ summary: 'Get a paginated list of blogs' })
+  @ApiOkResponse({ type: PaginatedBlogListSwaggerOutputDTO, description: 'Returns a paginated list of blogs' })
   @Get(SETTINGS.GET_BLOG_LIST_PATH)
   @HttpCode(HttpStatus.OK)
   public async getBlogList(
@@ -94,30 +122,39 @@ export class BlogsController {
   }
 
   /*005. GET-запрос по поиску постов с пагинацией по ID блога, используя query-параметры.*/
-  @ApiOperation({ summary: `Get a list of posts by a blog's ID with pagination` })
-  @ApiOkResponse({
-    type: PaginatedPostListOutputDTO,
-    description: 'Returns a list of posts with pagination',
+  @ApiOperation({
+    summary: 'Get a paginated list of posts by blog ID. Bearer auth is optional to get personalized like statuses',
   })
+  @ApiOkResponse({ type: PaginatedPostListSwaggerOutputDTO, description: 'Returns a paginated list of posts' })
   @ApiNotFoundResponse({ description: 'The blog does not exist', type: ErrorsMessagesSwaggerType })
-  @ApiParam({ name: 'blogId', description: `A blog's ID`, format: 'ObjectId' })
+  @ApiBearerAuth()
+  @ApiParam({ name: 'blogId', description: 'Blog ID', format: 'ObjectId' })
   @Get(SETTINGS.GET_POST_LIST_BY_BLOG_ID_PATH)
   @HttpCode(HttpStatus.OK)
+  @UseGuards(OptionalJwtAuthGuard)
   public async getPostListByBlogId(
     @Param('blogId') id: string,
-    @Query() query: GetPostListByBlogIdQueryInputDTO
+    @Query() query: GetPostListByBlogIdQueryInputDTO,
+    @ExtractUserDataFromRequest() userJwtAuthContext: UserJwtAuthContextDTO | null
   ): Promise<PaginationMetaDataOutputDTO<PostListOutputDTO>> {
     /*Просим query-сервис "PostsQueryService" найти посты по ID блога.*/
-    return this.postsQueryService.findAll(query, id);
+    return this.postsQueryService.findAll(query, id, userJwtAuthContext?.id);
   }
 
   /*006. PUT-запрос по изменению блога по ID, используя URI-параметры.*/
   @ApiOperation({ summary: 'Update a blog by ID' })
   @ApiNoContentResponse({ description: 'The blog has been updated' })
+  @ApiBadRequestResponse({ description: 'The input data is invalid', type: ErrorsMessagesSwaggerType })
   @ApiNotFoundResponse({ description: 'The blog does not exist', type: ErrorsMessagesSwaggerType })
-  @ApiParam({ name: 'id', description: `A blog's ID`, format: 'ObjectId' })
+  @ApiUnauthorizedResponse({
+    description: 'Wrong authorization type or the basic auth credentials are incorrect',
+    type: ErrorsMessagesSwaggerType,
+  })
+  @ApiBasicAuth()
+  @ApiParam({ name: 'id', description: 'Blog ID', format: 'ObjectId' })
   @Put(SETTINGS.UPDATE_BLOG_BY_ID_PATH)
   @HttpCode(HttpStatus.NO_CONTENT)
+  @UseGuards(BasicAuthGuard)
   public async updateBlogById(@Param('id') id: string, @Body() body: UpdateBlogInputDTO): Promise<void> {
     /*Просим сервис "BlogsService" изменить блог по ID.*/
     await this.blogsService.updateById(id, body);
@@ -127,9 +164,15 @@ export class BlogsController {
   @ApiOperation({ summary: 'Delete a blog by ID' })
   @ApiNoContentResponse({ description: 'The blog has been deleted' })
   @ApiNotFoundResponse({ description: 'The blog does not exist', type: ErrorsMessagesSwaggerType })
-  @ApiParam({ name: 'id', description: `A blog's ID`, format: 'ObjectId' })
+  @ApiUnauthorizedResponse({
+    description: 'Wrong authorization type or the basic auth credentials are incorrect',
+    type: ErrorsMessagesSwaggerType,
+  })
+  @ApiBasicAuth()
+  @ApiParam({ name: 'id', description: 'Blog ID', format: 'ObjectId' })
   @Delete(SETTINGS.DELETE_BLOG_BY_ID_PATH)
   @HttpCode(HttpStatus.NO_CONTENT)
+  @UseGuards(BasicAuthGuard)
   public async deleteBlogById(@Param('id') id: string): Promise<void> {
     /*Просим сервис "BlogsService" удалить блог по ID.*/
     await this.blogsService.deleteById(id);

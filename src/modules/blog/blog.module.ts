@@ -15,6 +15,8 @@ import { PostsRepository } from './infrastructure/posts/posts.repository';
 import { BlogsQueryRepository } from './infrastructure/blogs/blogs.query-repository';
 import { CommentsQueryRepository } from './infrastructure/comments/comments.query-repository';
 import { PostsQueryRepository } from './infrastructure/posts/posts.query-repository';
+import { JwtAuthStrategy } from '../../core/guards/jwt-auth/jwt-auth.strategy';
+import { UserModule } from '../user/user.module';
 import { Blog, BlogSchema } from './domain/blogs/blog.entity';
 import { Comment, CommentSchema } from './domain/comments/comment.entity';
 import { CommentLikeData, CommentLikeDataSchema } from './domain/comments/comment-like-data.entity';
@@ -31,9 +33,11 @@ import { PostLikeData, PostLikeDataSchema } from './domain/posts/post-like-data.
       { name: Comment.name, schema: CommentSchema },
       { name: CommentLikeData.name, schema: CommentLikeDataSchema },
     ]),
+    UserModule,
   ],
   controllers: [BlogsController, PostsController, CommentsController],
   providers: [
+    JwtAuthStrategy,
     BlogsService,
     BlogsQueryService,
     BlogsRepository,

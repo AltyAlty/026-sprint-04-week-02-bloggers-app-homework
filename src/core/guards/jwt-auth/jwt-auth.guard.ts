@@ -21,7 +21,7 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
     if (error || !user) {
       throw new DomainException({
         code: DomainExceptionCode.InvalidAccessJwt,
-        message: 'Invalid access JWT',
+        message: 'Invalid Access JWT',
         field: 'authorization',
       });
     }

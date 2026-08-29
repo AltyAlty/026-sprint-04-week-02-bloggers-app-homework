@@ -52,12 +52,21 @@ export class DomainExceptionFilter implements ExceptionFilter {
       case DomainExceptionCode.BlogNotFoundWhilePostSearching:
       case DomainExceptionCode.BlogNotFoundWhileUpdating:
       case DomainExceptionCode.BlogNotFoundWhileDeleting:
+      case DomainExceptionCode.PostNotFoundWhileCommentCreating:
       case DomainExceptionCode.PostNotFound:
       case DomainExceptionCode.PostNotFoundWhileCommentSearching:
       case DomainExceptionCode.PostNotFoundWhileUpdating:
+      case DomainExceptionCode.PostNotFoundWhileUpdatingLikeStatus:
       case DomainExceptionCode.PostNotFoundWhileDeleting:
       case DomainExceptionCode.CommentNotFound:
+      case DomainExceptionCode.CommentNotFoundWhileUpdating:
+      case DomainExceptionCode.CommentNotFoundWhileUpdatingLikeStatus:
+      case DomainExceptionCode.CommentNotFoundWhileDeleting:
         return HttpStatus.NOT_FOUND;
+
+      case DomainExceptionCode.WrongCommentOwnerWhileUpdating:
+      case DomainExceptionCode.WrongCommentOwnerWhileDeleting:
+        return HttpStatus.FORBIDDEN;
 
       default:
         return HttpStatus.I_AM_A_TEAPOT;

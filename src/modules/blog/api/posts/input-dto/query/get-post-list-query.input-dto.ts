@@ -7,7 +7,6 @@ import { PostSortFieldQueryInputDTO } from './post-sort-field-query.input-dto';
 export class GetPostListQueryInputDTO extends DefaultPaginationSettingsInputDTO {
   @ApiPropertyOptional({
     enum: PostSortFieldQueryInputDTO,
-    enumName: 'PostSortFieldQueryInputDTO',
     default: PostSortFieldQueryInputDTO.CreatedAt,
     description: 'Term to sort by',
   })

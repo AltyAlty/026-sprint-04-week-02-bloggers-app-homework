@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, HttpStatus, Post, Res, UseGuards } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
   ApiBearerAuth,
@@ -8,6 +8,7 @@ import {
   ApiTags,
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
+import type { Response } from 'express';
 import { AuthService } from '../../application/auth/auth.service';
 import { UsersService } from '../../application/users/users.service';
 import { AuthQueryService } from '../../application/auth/auth.query-service';
@@ -55,9 +56,9 @@ export class AuthController {
   }
 
   /*002. POST-запрос по повторной отправке письма для подтверждения регистрации пользователя.*/
-  @ApiOperation({ summary: 'Resend an email to confirm a user registration' })
+  @ApiOperation({ summary: 'Resend a registration confirmation email' })
   @ApiNoContentResponse({
-    description: 'An email with a code to complete the registration has beeen resent to the user',
+    description: 'An email with a code to complete the registration has been resent to the user',
   })
   @ApiBadRequestResponse({
     description: 'The email is invalid, the user has never registered or the user is already registered',
@@ -117,8 +118,11 @@ export class AuthController {
   }
 
   /*006. POST-запрос по аутентификации пользователя по логину или email и паролю.*/
-  @ApiOperation({ summary: 'Login a user by login or email' })
-  @ApiOkResponse({ description: 'An access JWT has been sent to the user', type: AuthUserByLoginOrEmailOutputDTO })
+  @ApiOperation({ summary: 'Log in a user by login or email' })
+  @ApiOkResponse({
+    description: 'Access (through body) and refresh (through cookies) JWT have been sent to the user',
+    type: AuthUserByLoginOrEmailOutputDTO,
+  })
   @ApiBadRequestResponse({ description: 'The auth credentials are invalid', type: ErrorsMessagesSwaggerType })
   @ApiUnauthorizedResponse({
     description: 'The auth credentials are incorrect',
@@ -130,17 +134,27 @@ export class AuthController {
   @UseGuards(LocalAuthGuard)
   public async authUserByLoginOrEmail(
     @Body() body: AuthUserByLoginOrEmailInputDTO,
-    @ExtractUserDataFromRequest() user: UserLocalAuthContextDTO
+    @ExtractUserDataFromRequest() userLocalAuthContext: UserLocalAuthContextDTO,
+    @Res({ passthrough: true }) res: Response
   ): Promise<AuthUserByLoginOrEmailOutputDTO> {
-    /*Просим сервис "AuthService" создать токены для пользователя.*/
-    return this.authService.createUserTokensData(user);
+    /*Просим сервис "AuthService" создать AT и RT для пользователя.*/
+    const { accessToken, refreshToken }: { accessToken: string; refreshToken: string } =
+      await this.authService.createUserTokensData(userLocalAuthContext);
+
+    /*Отправляем RT клиенту через cookies, используя метод "res.cookie()" из Express.js.*/
+    res.cookie('refreshToken', refreshToken, { httpOnly: true, secure: true });
+    /*Отправляем AT клиенту через тело ответа.*/
+    return { accessToken };
   }
 
   /*007. GET-запрос по получению данных пользователя по AT.*/
-  @ApiOperation({ summary: 'Get auth user data by access JWT' })
-  @ApiOkResponse({ description: 'Auth data about the user has been sent to the user' })
+  @ApiOperation({ summary: 'Get authenticated user data by Access JWT' })
+  @ApiOkResponse({
+    type: GetAuthUserDataByAccessTokenOutputDTO,
+    description: 'Authenticated user data has been sent to the user',
+  })
   @ApiUnauthorizedResponse({
-    description: 'The access JWT is invalid or the user does not exist',
+    description: 'The Access JWT is invalid or the user does not exist',
     type: ErrorsMessagesSwaggerType,
   })
   @ApiBearerAuth()
@@ -149,9 +163,9 @@ export class AuthController {
   /*Подключаем гард для авторизации по JWT.*/
   @UseGuards(JwtAuthGuard)
   public async getAuthUserDataByAccessToken(
-    @ExtractUserDataFromRequest() user: UserJwtAuthContextDTO
+    @ExtractUserDataFromRequest() userJwtAuthContext: UserJwtAuthContextDTO
   ): Promise<GetAuthUserDataByAccessTokenOutputDTO> {
     /*Просим сервис "AuthQueryService" найти данные о пользователе по ID пользователя при предоставлении AT.*/
-    return this.authQueryService.getAuthUserDataByUserId(user);
+    return this.authQueryService.getAuthUserDataByUserId(userJwtAuthContext);
   }
 }

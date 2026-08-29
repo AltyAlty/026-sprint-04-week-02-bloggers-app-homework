@@ -7,7 +7,6 @@ import { CommentSortFieldQueryInputDTO } from '../../../comments/input-dto/query
 export class GetCommentListByPostIdQueryInputDTO extends DefaultPaginationSettingsInputDTO {
   @ApiPropertyOptional({
     enum: CommentSortFieldQueryInputDTO,
-    enumName: 'CommentSortFieldQueryInputDTO',
     default: CommentSortFieldQueryInputDTO.CreatedAt,
     description: 'Term to sort by',
   })

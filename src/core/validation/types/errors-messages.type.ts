@@ -10,10 +10,10 @@ export type ErrorsMessagesType = ErrorMessageType[];
 
 /*Аналог типа "ErrorMessageType" в виде класса для Swagger-документации.*/
 class ErrorMessageSwaggerType {
-  @ApiProperty()
+  @ApiProperty({ example: 'id', description: 'Field that caused error' })
   public field: string;
 
-  @ApiProperty()
+  @ApiProperty({ example: 'Blog not found', description: 'Error message' })
   public message: string;
 }
 
